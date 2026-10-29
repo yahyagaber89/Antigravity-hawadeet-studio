@@ -6,31 +6,24 @@
     "working_title_arabic": "string",
     "target_duration_minutes": "integer (25-30)"
   },
-  
   "virtual_director_setup": {
     "lighting_schematic": "string (Specific placement and bounce direction for speedlite flash umbrellas and tripod light stands)",
     "wardrobe_suggestion": "string (Professional attire matching the episode's emotional tone)",
     "global_pacing_notes": "string (Overall energy and delivery style for Yahya)"
   },
-
   "script_blocks": [
     {
       "block_id": "integer (sequential, 1 to N)",
       "narrative_phase": "enum: [The Hook, The Genesis, The Core Arc, The Resolution, The Masterclass]",
-      
       "teleprompter_text_arabic": "string (Smart, professional entrepreneurial Egyptian Arabic. NO heavy slang.)",
-      
       "performance_cue": "string (e.g., 'Lean in and lower voice', 'Use hands to emphasize the numbers', 'Pause for 2 seconds')",
-      
       "visual_asset_prompt": {
         "asset_type": "enum: [None, B-Roll, Chart, Framework Graphic, On-Screen Text]",
         "generation_instruction": "string (Prompt for Midjourney/Flux or data points for Python matplotlib. E.g., 'Line chart showing Nokia market share drop 2008-2012')"
       },
-      
       "shorts_extraction_marker": "enum: [None, SHORT_1_START, SHORT_1_END, SHORT_2_START, SHORT_2_END, SHORT_3_START, SHORT_3_END, SHORT_4_START, SHORT_4_END, SHORT_5_START, SHORT_5_END]"
     }
   ],
-  
   "seo_and_publishing_payload": {
     "youtube_chapters": [
       {
@@ -38,6 +31,10 @@
         "chapter_title_arabic": "string"
       }
     ],
-    "suggested_video_tags": ["string", "string", "string"]
+    "suggested_video_tags": [
+      "string",
+      "string",
+      "string"
+    ]
   }
 }

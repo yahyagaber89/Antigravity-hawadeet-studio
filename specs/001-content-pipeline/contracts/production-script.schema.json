@@ -14,18 +14,31 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "enum": ["1.0"]
+      "enum": [
+        "1.0"
+      ]
     },
     "channel": {
       "type": "string",
-      "enum": ["Hawadeet Business"]
+      "enum": [
+        "Hawadeet Business"
+      ]
     },
     "episode_metadata": {
       "type": "object",
-      "required": ["pitch_id", "working_title_arabic", "target_duration_minutes"],
+      "required": [
+        "pitch_id",
+        "working_title_arabic",
+        "target_duration_minutes"
+      ],
       "properties": {
-        "pitch_id": { "type": "string" },
-        "working_title_arabic": { "type": "string", "minLength": 5 },
+        "pitch_id": {
+          "type": "string"
+        },
+        "working_title_arabic": {
+          "type": "string",
+          "minLength": 5
+        },
         "target_duration_minutes": {
           "type": "integer",
           "minimum": 25,
@@ -45,8 +58,12 @@
           "type": "string",
           "description": "Placement and bounce directives for COOPIC speedlite flash umbrellas on tripod stands"
         },
-        "wardrobe_suggestion": { "type": "string" },
-        "global_pacing_notes": { "type": "string" }
+        "wardrobe_suggestion": {
+          "type": "string"
+        },
+        "global_pacing_notes": {
+          "type": "string"
+        }
       }
     },
     "script_blocks": {
@@ -58,24 +75,36 @@
     },
     "seo_and_publishing_payload": {
       "type": "object",
-      "required": ["youtube_chapters", "suggested_video_tags"],
+      "required": [
+        "youtube_chapters",
+        "suggested_video_tags"
+      ],
       "properties": {
         "youtube_chapters": {
           "type": "array",
           "minItems": 4,
           "items": {
             "type": "object",
-            "required": ["timestamp_marker", "chapter_title_arabic"],
+            "required": [
+              "timestamp_marker",
+              "chapter_title_arabic"
+            ],
             "properties": {
-              "timestamp_marker": { "type": "string" },
-              "chapter_title_arabic": { "type": "string" }
+              "timestamp_marker": {
+                "type": "string"
+              },
+              "chapter_title_arabic": {
+                "type": "string"
+              }
             }
           }
         },
         "suggested_video_tags": {
           "type": "array",
           "minItems": 5,
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         }
       }
     }
@@ -92,7 +121,10 @@
         "shorts_extraction_marker"
       ],
       "properties": {
-        "block_id": { "type": "integer", "minimum": 1 },
+        "block_id": {
+          "type": "integer",
+          "minimum": 1
+        },
         "narrative_phase": {
           "type": "string",
           "enum": [
@@ -112,7 +144,10 @@
         },
         "visual_asset_prompt": {
           "type": "object",
-          "required": ["asset_type", "generation_instruction"],
+          "required": [
+            "asset_type",
+            "generation_instruction"
+          ],
           "properties": {
             "asset_type": {
               "type": "string",
@@ -124,7 +159,9 @@
                 "On-Screen Text"
               ]
             },
-            "generation_instruction": { "type": "string" }
+            "generation_instruction": {
+              "type": "string"
+            }
           }
         },
         "shorts_extraction_marker": {
@@ -147,4 +184,3 @@
     }
   }
 }
-
