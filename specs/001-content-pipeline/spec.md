@@ -21,6 +21,7 @@ The system guarantees adherence to the project constitution: rigorous financial 
 - Q: Does your camera capture the JOUNIVO wireless microphone audio directly inside the video container, or do you record audio as a separate external file? → A: Option B (Dual-system audio), requiring the Asset Engine to perform automated audio waveform synchronization between camera scratch audio and the external JOUNIVO `.wav` recording prior to transcription and Filmora XML timeline assembly.
 - Q: How should the thumbnail generation pipeline assemble the final YouTube thumbnail image? → A: Option A (Automated compositing with manual override), programmatically compositing the 3-word Arabic text hook and host cutout onto the generated background into `thumbnail.jpg`, while permitting a manual drop-in `thumbnail_override.jpg` replacement before publishing.
 - Q: What schedule should trigger the weekly topic scan in State 1, and is mid-week execution supported? → A: Friday at 11:00 AM (Cairo time) via scheduled cron to enable Friday review/approval ahead of Saturday filming, supplemented with an on-demand manual CLI trigger for breaking mid-week trending topics.
+- Q: How are the 5 weekday shorts partitioned and sourced across the production cycle? → A: Dual-source architecture (3+2): Exactly 3 shorts (The Hook & Catalyst, Catchy Dramatic Conflict, and Strategic Recommendation) are extracted directly from the main masterclass episode, while 2 shorts (Theory in Simple Language with plain metaphors, and Reflection on a Current Trend) are filmed as bespoke raw takes on set during the same session. A strict anti-duplication directive prohibits content overlap or redundant messaging across all 5 shorts.
 
 ---
 
@@ -123,6 +124,7 @@ As the Executive Producer (Yahya), I want explicit approval checkpoints between 
 - **FR-017**: System MUST support dual-system audio ingestion in State 5, automatically synchronizing external JOUNIVO `.wav` audio with camera video scratch audio via waveform cross-correlation before executing local Whisper transcription on the `medium` model tier.
 - **FR-018**: System MUST provide an automated thumbnail compositing pipeline in State 5 that overlays the 3-word Arabic text hook and host expression cutout onto the background graphic, outputting a default `thumbnail.jpg` while supporting a manual drop-in override (`thumbnail_override.jpg`).
 - **FR-019**: System MUST trigger weekly automated ideation on Friday at 11:00 AM (Cairo time) to support Saturday filming schedules, while supporting an on-demand manual CLI trigger accepting user-provided breaking trending topics.
+- **FR-020**: System MUST enforce a non-duplication and anti-overlap constraint across all 5 shorts: Short 1 (Hook & Catalyst), Short 2 (Catchy Drama), and Short 3 (Strategic Recommendation) MUST be extracted from the main masterclass episode, while Short 4 (Theory in Simple Language) and Short 5 (Current Trend Reflection) MUST be scripted as distinct on-set takes with zero conceptual, verbatim, or example redundancy.
 
 ---
 

@@ -24,13 +24,17 @@
 *   **Phase 3: The Resolution (Year - Year)**
     *   [Factual bullet points of the fallout, bankruptcy, pivot, or acquisition.]
 
-## 5. Micro-Content Extraction Zones (Shorts Pipeline)
-*The Research Agent must identify 5 highly dramatic, self-contained anecdotes from the timeline suitable for 60-second vertical videos.*
-*   **Short 1 (The Catalyst):** [Brief description of a high-tension moment or crazy statistic.]
-*   **Short 2 (The Terrible Decision):** [Brief description of a boardroom fight or specific strategic error.]
-*   **Short 3 (The Wild Card):** [Brief description of an unexpected external factor or competitor move.]
-*   **Short 4 (The Financial Warning):** [Brief description of the first major red flag in the data.]
-*   **Short 5 (The Core Lesson):** [A punchy summary of the strategic takeaway.]
+## 5. Micro-Content Extraction & Standalone Zones (5 Weekday Shorts)
+*The Research Agent must supply 5 distinct, non-overlapping micro-content outlines suitable for 60-second vertical videos. Zero content overlap or redundancy is permitted across the 5 shorts.*
+
+### Group A: In-Episode Extraction Zones (Sourced from Main Masterclass)
+*   **Short 1 (The Hook & Catalyst):** [Brief description of the episode opening paradox, high-tension mystery, or shocking financial stat.]
+*   **Short 2 (The Catchy Dramatic Conflict):** [Brief description of a boardroom fight, disastrous strategic blunder, or wild-card friction point from the Core Arc.]
+*   **Short 3 (The Strategic Recommendation):** [Actionable managerial takeaway or practical recommendation distilled from the Resolution/Masterclass.]
+
+### Group B: Bespoke On-Set Raw Takes (Filmed Separately on Shoot Day)
+*   **Short 4 (Theory in Simple Language):** [A standalone 45-60s breakdown of the academic framework using a simple, relatable everyday metaphor in plain Egyptian Arabic. Must NOT duplicate main episode phrasing.]
+*   **Short 5 (Current Trend Reflection):** [A standalone 45-60s reflection connecting the case study framework to an active, modern business trend or market event in the MENA region or globally.]
 
 ## 6. Framework Application (The Masterclass)
 *   **The Hook:** [Generated from the first part in the episode that will motivate the audience to watch the full episode.]

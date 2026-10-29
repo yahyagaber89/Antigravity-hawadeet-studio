@@ -77,11 +77,12 @@ Audited, empirical research document compiled in State 2 and validated against `
   - `phase_2_core_arc` (`list[string]`): Strategic decisions, blind spots, theoretical links.
   - `phase_3_resolution` (`list[string]`): Fallout, pivot, bankruptcy, or acquisition facts.
 - **`micro_content_extraction_zones`** (`object`):
-  - `short_1_catalyst` (`string`): Description of high-tension moment / insane stat.
-  - `short_2_terrible_decision` (`string`): Boardroom dispute or catastrophic blunder.
-  - `short_3_wild_card` (`string`): External macroeconomic disruption or competitor move.
-  - `short_4_financial_warning` (`string`): First major quantitative red flag in the data.
-  - `short_5_core_lesson` (`string`): Punchy summary of the strategic takeaway for modern Arab professionals.
+  - `short_1_hook_catalyst` (`string`): In-episode: opening paradox, high-tension mystery, or shocking financial stat.
+  - `short_2_catchy_conflict` (`string`): In-episode: boardroom fight, disastrous strategic blunder, or friction point.
+  - `short_3_strategic_recommendation` (`string`): In-episode: actionable managerial takeaway distilled from the Masterclass.
+  - `short_4_theory_simplified` (`string`): Bespoke on-set take: academic framework translated into plain Arabic via an everyday metaphor.
+  - `short_5_trend_reflection` (`string`): Bespoke on-set take: modern reflection connecting the framework to an active business trend.
+  - *Non-Duplication Guard*: Zero verbatim, conceptual, or example redundancy permitted across the 5 shorts.
 - **`framework_masterclass`** (`object`):
   - `primary_hook` (`string`): High-retention episode open teaser.
   - `theory_breakdown` (`string`): Formal academic theory definition.

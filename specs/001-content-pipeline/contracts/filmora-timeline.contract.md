@@ -54,17 +54,22 @@ Each generated timeline XML MUST contain:
 
 ---
 
-## 4. Shorts Secondary Sequences
+## 4. Shorts Secondary Sequences (Dual-Source 3 + 2 Architecture)
 
-In addition to the main 30-minute sequence, the XML project file MUST include five 9:16 vertical sequences scheduled one per weekday:
-- `Short_01_[CATALYST]` (Duration: 45–60s)
-- `Short_02_[DECISION]` (Duration: 45–60s)
-- `Short_03_[WILDCARD]` (Duration: 45–60s)
-- `Short_04_[FINANCIAL_WARNING]` (Duration: 45–60s)
-- `Short_05_[CORE_LESSON]` (Duration: 45–60s)
+In addition to the main 30-minute sequence, the XML project file MUST include five distinct, non-overlapping 9:16 vertical sequences scheduled one per weekday:
+
+### Group A: In-Episode Masterclass Extractions
+- `Short_01_[HOOK_CATALYST]` (Duration: 45–60s): Opening paradox / shocking metric slice.
+- `Short_02_[CATCHY_DRAMA]` (Duration: 45–60s): Boardroom blunder / core conflict slice.
+- `Short_03_[RECOMMENDATION]` (Duration: 45–60s): Masterclass strategic takeaway slice.
+
+### Group B: On-Set Bespoke Bonus Takes (Recorded on Same Shoot Day)
+- `Short_04_[THEORY_SIMPLIFIED]` (Duration: 45–60s): Plain Egyptian Arabic conceptual metaphor.
+- `Short_05_[TREND_REFLECTION]` (Duration: 45–60s): Modern MENA / global business trend commentary.
 
 Each Short sequence features:
 - Resolution: 1080x1920 (9:16 aspect ratio).
 - Center crop on host Yahya with face-tracking centering.
 - Pre-timed dynamic Arabic caption subtitle track (`.srt` / title clips).
+- Non-overlapping narrative rule: Zero duplicated content, lines, or examples across the 5 sequences.
 

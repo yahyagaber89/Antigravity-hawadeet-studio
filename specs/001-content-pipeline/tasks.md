@@ -71,7 +71,7 @@
 ### Implementation for User Story 2
 - [ ] T015 [P] [US2] Implement SEC EDGAR / EGX corporate disclosures and investor relations scraping utility in `studio/agents/research.py`
 - [ ] T016 [US2] Implement research synthesis engine enforcing quantitative financial data points and zero hallucination in `studio/agents/research.py`
-- [ ] T017 [US2] Implement 5-zone micro-content extraction logic (Catalyst, Terrible Decision, Wild Card, Financial Warning, Core Lesson) in `studio/agents/research.py`
+- [ ] T017 [US2] Implement 5-zone dual-source micro-content extraction logic (3 in-episode + 2 on-set bespoke) with anti-overlap checks in `studio/agents/research.py`
 - [ ] T018 [US2] Implement context-grounding audit check verifying quantitative citations before finalizing dossier in `studio/agents/research.py`
 
 **Checkpoint**: User Story 2 generates verified research dossiers ready for production.
@@ -90,7 +90,7 @@
 
 ### Implementation for User Story 3
 - [ ] T021 [P] [US3] Implement Egyptian Arabic dialect linter and street slang lexical blacklist filter in `studio/utils/dialect_linter.py`
-- [ ] T022 [US3] Implement Scriptwriter Agent generating 5-phase teleprompter prose (25–30 min pacing) and 5 paired shorts boundary markers in `studio/agents/scriptwriter.py`
+- [ ] T022 [US3] Implement Scriptwriter Agent generating 5-phase teleprompter prose (25–30 min pacing), 3 in-episode shorts tags, and 2 bespoke shoot blocks with strict anti-duplication linter in `studio/agents/scriptwriter.py`
 - [ ] T023 [P] [US3] Implement Virtual Director calculation engine for COOPIC umbrella angles and JOUNIVO lapel placement in `studio/agents/virtual_director.py`
 - [ ] T024 [US3] Implement parallel execution handler to concurrently dispatch Scriptwriter and Virtual Director agents in `studio/orchestrator/pipeline.py`
 

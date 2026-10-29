@@ -126,32 +126,37 @@
     "micro_content_extraction_zones": {
       "type": "object",
       "required": [
-        "short_1_catalyst",
-        "short_2_terrible_decision",
-        "short_3_wild_card",
-        "short_4_financial_warning",
-        "short_5_core_lesson"
+        "short_1_hook_catalyst",
+        "short_2_catchy_conflict",
+        "short_3_strategic_recommendation",
+        "short_4_theory_simplified",
+        "short_5_trend_reflection"
       ],
       "properties": {
-        "short_1_catalyst": {
+        "short_1_hook_catalyst": {
           "type": "string",
-          "minLength": 20
+          "minLength": 20,
+          "description": "In-episode: Episode opening paradox, mystery, or shocking metric"
         },
-        "short_2_terrible_decision": {
+        "short_2_catchy_conflict": {
           "type": "string",
-          "minLength": 20
+          "minLength": 20,
+          "description": "In-episode: Disastrous strategic blunder, boardroom fight, or friction point"
         },
-        "short_3_wild_card": {
+        "short_3_strategic_recommendation": {
           "type": "string",
-          "minLength": 20
+          "minLength": 20,
+          "description": "In-episode: Distilled managerial takeaway from the Masterclass"
         },
-        "short_4_financial_warning": {
+        "short_4_theory_simplified": {
           "type": "string",
-          "minLength": 20
+          "minLength": 20,
+          "description": "Bespoke on-set take: Framework translated into plain Arabic with a simple metaphor"
         },
-        "short_5_core_lesson": {
+        "short_5_trend_reflection": {
           "type": "string",
-          "minLength": 20
+          "minLength": 20,
+          "description": "Bespoke on-set take: Reflection connecting framework to a modern business trend"
         }
       }
     },
