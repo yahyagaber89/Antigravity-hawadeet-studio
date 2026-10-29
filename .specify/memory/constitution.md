@@ -1,15 +1,11 @@
 <!--
 Sync Impact Report:
-- Version change: Initial template -> v1.0.0
-- Ratified from: Project Constitution.docx (Hawadeet Business Automated Studio)
-- Principles established:
-  - I. Truth Grounding & Zero Hallucination (SEC/EGX & Academic Rigor)
-  - II. Schema Strictness & Contract-First Inter-Agent Architecture
-  - III. Narrative DNA & Flexible Pacing (25-30 Minute Masterclass)
-  - IV. Embedded Micro-Content Pipeline (Shorts & Reels Syndication)
-  - V. Virtual Director & Studio Constraints (Physical Gear Alignment)
-  - VI. Human-in-the-Loop Governance (Executive Producer Gates)
-- Sections added: Production Constraints, Seasonal Theme Protocol, Governance Rules
+- Version change: v1.0.0 -> v1.1.0
+- Ratified from: Project Constitution.docx & Micro-Content Protocol Amendment
+- Principles modified:
+  - IV. Embedded Micro-Content Pipeline (Shorts & Reels Syndication): Expanded extraction quota from 3 to 5 standalone 45-60 second segments, with weekday syndication across TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts.
+- Quality Gates updated:
+  - Gate 2 now requires verification of all 5 tagged Shorts before script sign-off.
 - Follow-up TODOs: None
 -->
 
@@ -33,14 +29,14 @@ Episodes MUST sustain high viewer retention (25-30 minutes) without adopting a r
 
 ### IV. Embedded Micro-Content Pipeline (Shorts & Reels Syndication)
 Short-form content is an intrinsic derivative of the main production, not an afterthought:
-- **Scripting Phase**: The Scriptwriter Agent MUST tag exactly three high-tension, standalone 45-60 second segments (`[SHORT_CUT_1_START]`, etc.).
-- **Asset / Video Engine**: Automatically reframe to 9:16 aspect ratio with burned-in dynamic Arabic captions and visual emphasis.
-- **Publishing Phase**: Syndicate across TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts to drive funnel traffic to the full long-form masterclass.
+- **Scripting Phase**: The Scriptwriter Agent MUST tag exactly five distinct high-tension, standalone 45-60 second segments (`SHORT_1_START`/`END` through `SHORT_5_START`/`END`).
+- **Asset / Video Engine**: Automatically extract these 5 segments, reframe to 9:16 aspect ratio, and burn in dynamic Arabic captions with visual emphasis.
+- **Publishing Phase**: Schedule and distribute one short per weekday across TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts to maintain daily audience engagement and drive funnel traffic to the full long-form masterclass.
 
 ### V. Virtual Director & Studio Constraints (Physical Gear Alignment)
 All production instructions, camera cueing, and set guidance MUST align with the physical studio hardware:
-- **Lighting**: Speedlite flash umbrellas mounted on tripod light stands.
-- **Audio**: Dual-channel wireless microphone system with lapel placement.
+- **Lighting**: Speedlite flash umbrellas mounted on tripod light stands (COOPIC).
+- **Audio**: Dual-channel wireless microphone system with lapel placement (JOUNIVO).
 - **Framing & Camera**: Solo host (Yahya) on a fixed A-camera. Dynamic energy and pacing are driven in post-production via digital punch-ins (1.0x to 1.15x/1.25x cuts) and on-screen educational graphic overlays (charts, matrices, frameworks).
 
 ### VI. Human-in-the-Loop Governance (Executive Producer Gates)
@@ -62,9 +58,9 @@ To eliminate audience fatigue and formulaic repetition, agents MUST align each p
 1. **Supremacy**: This Constitution supersedes all ad-hoc agent behaviors and prompt defaults.
 2. **Quality Gates**:
    - Gate 1: Research dossier validation (SEC/academic source audit).
-   - Gate 2: Long-form script + 3 tagged Shorts approved by Executive Producer Yahya.
+   - Gate 2: Long-form script + 5 tagged Shorts approved by Executive Producer Yahya.
    - Gate 3: Video edit, digital punch-ins, audio sync, and graphic overlays validated.
    - Gate 4: Final distribution sign-off before upload.
 3. **Amendment Process**: Amendments require formal documentation, version increments, and Executive Producer sign-off.
 
-**Version**: 1.0.0 | **Ratified**: 2026-10-29 | **Last Amended**: 2026-10-29
+**Version**: 1.1.0 | **Ratified**: 2026-10-29 | **Last Amended**: 2026-10-29

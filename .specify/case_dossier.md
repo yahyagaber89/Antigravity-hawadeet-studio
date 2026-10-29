@@ -25,10 +25,12 @@
     *   [Factual bullet points of the fallout, bankruptcy, pivot, or acquisition.]
 
 ## 5. Micro-Content Extraction Zones (Shorts Pipeline)
-*The Research Agent must identify 3 highly dramatic, self-contained anecdotes from the timeline suitable for 60-second vertical videos.*
+*The Research Agent must identify 5 highly dramatic, self-contained anecdotes from the timeline suitable for 60-second vertical videos.*
 *   **Short 1 (The Catalyst):** [Brief description of a high-tension moment or crazy statistic.]
 *   **Short 2 (The Terrible Decision):** [Brief description of a boardroom fight or specific strategic error.]
 *   **Short 3 (The Wild Card):** [Brief description of an unexpected external factor or competitor move.]
+*   **Short 4 (The Financial Warning):** [Brief description of the first major red flag in the data.]
+*   **Short 5 (The Core Lesson):** [A punchy summary of the strategic takeaway.]
 
 ## 6. Framework Application (The Masterclass)
 *   **The Hook:** [Generated from the first part in the episode that will motivate the audience to watch the full episode.]

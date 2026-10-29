@@ -80,6 +80,8 @@ Audited, empirical research document compiled in State 2 and validated against `
   - `short_1_catalyst` (`string`): Description of high-tension moment / insane stat.
   - `short_2_terrible_decision` (`string`): Boardroom dispute or catastrophic blunder.
   - `short_3_wild_card` (`string`): External macroeconomic disruption or competitor move.
+  - `short_4_financial_warning` (`string`): First major quantitative red flag in the data.
+  - `short_5_core_lesson` (`string`): Punchy summary of the strategic takeaway for modern Arab professionals.
 - **`framework_masterclass`** (`object`):
   - `primary_hook` (`string`): High-retention episode open teaser.
   - `theory_breakdown` (`string`): Formal academic theory definition.
@@ -114,7 +116,7 @@ Atomic block of spoken teleprompter text and synchronized director cues.
 - **`visual_asset_prompt`** (`object`):
   - `asset_type` (`enum`): `["None", "B-Roll", "Chart", "Framework Graphic", "On-Screen Text"]`.
   - `generation_instruction` (`string`): AI generation prompt or matplotlib plotting specification.
-- **`shorts_extraction_marker`** (`enum`): `["None", "SHORT_1_START", "SHORT_1_END", "SHORT_2_START", "SHORT_2_END", "SHORT_3_START", "SHORT_3_END"]`.
+- **`shorts_extraction_marker`** (`enum`): `["None", "SHORT_1_START", "SHORT_1_END", "SHORT_2_START", "SHORT_2_END", "SHORT_3_START", "SHORT_3_END", "SHORT_4_START", "SHORT_4_END", "SHORT_5_START", "SHORT_5_END"]`.
 
 ### 2.6 PipelineState
 State machine tracker persisted in `.specify/pipeline_state.json`.
@@ -154,3 +156,4 @@ stateDiagram-v2
 
     STATE_6_PUBLISHING --> [*] : Upload Complete (Long-form + Shorts)
 ```
+

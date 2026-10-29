@@ -27,7 +27,7 @@
         "generation_instruction": "string (Prompt for Midjourney/Flux or data points for Python matplotlib. E.g., 'Line chart showing Nokia market share drop 2008-2012')"
       },
       
-      "shorts_extraction_marker": "enum: [None, SHORT_1_START, SHORT_1_END, SHORT_2_START, SHORT_2_END, SHORT_3_START, SHORT_3_END]"
+      "shorts_extraction_marker": "enum: [None, SHORT_1_START, SHORT_1_END, SHORT_2_START, SHORT_2_END, SHORT_3_START, SHORT_3_END, SHORT_4_START, SHORT_4_END, SHORT_5_START, SHORT_5_END]"
     }
   ],
   

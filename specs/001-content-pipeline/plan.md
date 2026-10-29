@@ -11,10 +11,10 @@
 The **Automated Studio Content Pipeline** operationalizes the 6-state workflow topology for the *Hawadeet Business (حواديت بيزنس)* automated YouTube studio. The technical approach couples an event-driven Antigravity agent orchestrator with strict Pydantic v2 / JSON Schema validation across all stage transitions:
 1. **Scheduled Ideation**: Weekly cron scans Google Trends & MENA financial news $\rightarrow$ outputs `episode_pitch.json` (3–5 pitches).
 2. **Empirical Research**: Scraping global stock market disclosures (SEC, EGX) $\rightarrow$ compiles audited `case_dossier.md` enforcing academic DBA-level rigor (no hallucinations).
-3. **Parallel Production**: Concurrently generates `production_script.json` (Egyptian Arabic teleprompter text, delivery cues, 3 tagged shorts) and Virtual Director blueprints (COOPIC speedlite flash umbrellas, JOUNIVO lapel placement, fixed A-cam punch-ins).
+3. **Parallel Production**: Concurrently generates `production_script.json` (Egyptian Arabic teleprompter text, delivery cues, 5 tagged weekday shorts) and Virtual Director blueprints (COOPIC speedlite flash umbrellas, JOUNIVO lapel placement, fixed A-cam punch-ins).
 4. **Physical Shoot**: Host Yahya shoots solo on set $\rightarrow$ drops raw video into watched directory.
-5. **Automated Assembly**: Whisper audio alignment $\rightarrow$ slices 3 vertical 9:16 shorts $\rightarrow$ exports pre-assembled Wondershare Filmora XML timeline (`.xml`) for 15-minute executive review.
-6. **Publishing**: Filmora export detection $\rightarrow$ packages SEO payload $\rightarrow$ automated YouTube upload (30-min episode + 3 shorts) via YouTube Data API.
+5. **Automated Assembly**: Whisper audio alignment $\rightarrow$ slices 5 vertical 9:16 shorts $\rightarrow$ exports pre-assembled Wondershare Filmora XML timeline (`.xml`) for 15-minute executive review.
+6. **Publishing**: Filmora export detection $\rightarrow$ packages SEO payload $\rightarrow$ automated YouTube upload (30-min episode + 5 shorts scheduled one per weekday) via YouTube Data API.
 
 ---
 
@@ -28,7 +28,7 @@ The **Automated Studio Content Pipeline** operationalizes the 6-state workflow t
 **Project Type**: Multi-Agent Orchestrated Pipeline & Studio CLI  
 **Performance Goals**: <5s schema validation, accurate 25–30 min teleprompter pacing calculation, 45–60s bounds per extracted short  
 **Constraints**: Zero financial hallucinations (mandatory audited source citations), strict Egyptian Arabic educator register (zero street slang), exact physical hardware alignment (COOPIC umbrellas, JOUNIVO dual lapels, fixed solo A-cam)  
-**Scale/Scope**: 1 weekly flagship 25–30 min masterclass episode + 3 syndicated vertical shorts per production cycle  
+**Scale/Scope**: 1 weekly flagship 25–30 min masterclass episode + 5 syndicated vertical shorts per production cycle (one per weekday)  
 
 ---
 
@@ -41,7 +41,7 @@ The **Automated Studio Content Pipeline** operationalizes the 6-state workflow t
 | **I. Truth Grounding & Zero Hallucination** | Dossier requires audited SEC/EGX citations in Section 3; automated grounding check verifies quantitative proofs before Gate 2 approval. | **PASS** |
 | **II. Schema Strictness & Inter-Agent Contracts** | All stage interfaces formalized with JSON Schema Draft-07 (`contracts/episode-pitch.schema.json`, `case-dossier.schema.json`, `production-script.schema.json`, `pipeline-state.schema.json`). | **PASS** |
 | **III. Narrative DNA (25–30 Min Arc)** | Script blocks partitioned across all 5 mandatory phases (Hook, Genesis, Core Arc, Resolution, Masterclass) with word-count duration calibration. | **PASS** |
-| **IV. Embedded Micro-Content (Shorts Pipeline)** | Exact pairing of `SHORT_1_START` through `SHORT_3_END` tags for 3 standalone 45–60s vertical segments with 9:16 reframe & captions. | **PASS** |
+| **IV. Embedded Micro-Content (Shorts Pipeline)** | Exact pairing of `SHORT_1_START` through `SHORT_5_END` tags for 5 standalone 45–60s vertical segments with 9:16 reframe & captions scheduled one per weekday. | **PASS** |
 | **V. Virtual Director Studio Constraints** | Call sheet explicitly models COOPIC speedlite flash umbrellas, JOUNIVO lapel placement, and fixed A-cam digital punch-in scaling. | **PASS** |
 | **VI. Human-in-the-Loop Governance** | 5 discrete gates requiring Yahya's sign-off before downstream state progression. | **PASS** |
 

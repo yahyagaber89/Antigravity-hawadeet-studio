@@ -9,7 +9,7 @@
 
 The **Automated Studio Content Pipeline** establishes the core workflow and strict data contracts for the *Hawadeet Business (حواديت بيزنس)* automated YouTube studio. This pipeline orchestrates the transition from high-level seasonal themes into validated episode pitches, audited research dossiers, and production-ready teleprompter scripts tailored for host Yahya (Business Teacher & Strategist). 
 
-The system guarantees adherence to the project constitution: rigorous financial fact-checking (zero hallucinations), strict JSON inter-agent contracts, professional Egyptian Arabic scripting without street slang, a 25–30 minute 5-phase narrative arc, embedded 45–60s vertical shorts tagging, and human-in-the-loop executive producer sign-off gates.
+The system guarantees adherence to the project constitution: rigorous financial fact-checking (zero hallucinations), strict JSON inter-agent contracts, professional Egyptian Arabic scripting without street slang, a 25–30 minute 5-phase narrative arc, embedded 45–60s vertical shorts tagging (5 standalone weekday shorts), and human-in-the-loop executive producer sign-off gates.
 
 ---
 
@@ -36,12 +36,12 @@ As the Research Lead / Executive Producer, I want the system to transform an app
 
 **Why this priority**: Truth-grounding is non-negotiable under Constitution Principle I. Hallucinated numbers destroy credibility. The dossier provides the factual spine for the entire 30-minute episode.
 
-**Independent Test**: Can be tested independently by submitting an approved pitch ID and verifying that a compliant Markdown dossier is generated containing verified financial peaks/troughs, a 3-phase timeline, 3 designated 60-second shorts zones, and two strategic hooks.
+**Independent Test**: Can be tested independently by submitting an approved pitch ID and verifying that a compliant Markdown dossier is generated containing verified financial peaks/troughs, a 3-phase timeline, 5 designated 60-second shorts zones, and two strategic hooks.
 
 **Acceptance Scenarios**:
 1. **Given** an approved pitch ID, **When** the research dossier workflow runs, **Then** a dossier matching `case_dossier.md` is generated featuring an Executive Summary, Key Protagonists/Antagonists, Quantitative Financial Proof, Chronological Timeline, Shorts Zones, Framework Masterclass, and Verified Source links.
 2. **Given** financial claims (peak valuation, revenue drops, market share shifts), **When** compiled into Section 3, **Then** each metric is accompanied by audited filings or verified regulatory disclosures with no speculative projections.
-3. **Given** the chronological timeline, **When** structuring the narrative spine, **Then** the system identifies exactly 3 high-tension micro-content zones (The Catalyst, The Terrible Decision, The Wild Card) suitable for 45–60 second vertical video extraction.
+3. **Given** the chronological timeline, **When** structuring the narrative spine, **Then** the system identifies exactly 5 high-tension micro-content zones (The Catalyst, The Terrible Decision, The Wild Card, The Financial Warning, The Core Lesson) suitable for 45–60 second vertical video extraction.
 4. **Given** the Framework Application section, **When** formulating the Masterclass, **Then** the dossier provides an academic theory definition, case application breakdown, a secondary sharing hook, and an actionable takeaway for modern Arab professionals.
 
 ---
@@ -59,7 +59,7 @@ As the Host and Virtual Director (Yahya), I want to convert an audited Case Doss
 2. **Given** teleprompter text blocks in Arabic, **When** analyzed for dialect and vocabulary, **Then** the text strictly adheres to professional, smart entrepreneurial Egyptian Arabic and contains zero heavy street slang or inappropriate colloquialisms.
 3. **Given** the physical studio constraints, **When** generating the `virtual_director_setup`, **Then** the script specifies umbrella speedlite placement on tripod stands, wardrobe recommendations matching episode tone, and Yahya's vocal/delivery pacing.
 4. **Given** individual script blocks, **When** performance or visual emphasis is required, **Then** the block provides delivery cues (e.g., "Lean in and lower voice", "Pause for 2 seconds") and concrete visual asset generation prompts (charts, matrices, b-roll, or on-screen text).
-5. **Given** the 3 micro-content stories, **When** scripted into the teleprompter timeline, **Then** opening and closing boundary tags (`SHORT_1_START` to `SHORT_3_END`) are placed around standalone 45–60 second segments.
+5. **Given** the 5 micro-content stories, **When** scripted into the teleprompter timeline, **Then** opening and closing boundary tags (`SHORT_1_START`/`END` to `SHORT_5_START`/`END`) are placed around standalone 45–60 second segments for weekday distribution.
 6. **Given** the finalized script, **When** building distribution metadata, **Then** the `seo_and_publishing_payload` contains block-linked YouTube chapter timestamps and suggested discovery tags.
 
 ---
@@ -97,7 +97,7 @@ As the Executive Producer (Yahya), I want explicit approval checkpoints between 
 - **FR-002**: System MUST require each pitch candidate to include: a unique `pitch_id`, `company_or_case_study`, `outcome_type` (restricted to allowed enums), `the_hook_mystery`, `core_theory_or_framework`, `core_business_lesson`, a 3-phase narrative summary, thumbnail concept with host expression and 3-word Arabic hook, search trend score, and research data availability.
 - **FR-003**: System MUST format research outputs into `case_dossier.md` adhering strictly to the 7 canonical sections: Executive Summary & Hook, Protagonists/Antagonists, Quantitative Financial Proof, Chronological Timeline, Micro-Content Extraction Zones, Framework Application (Masterclass), and Verified Sources.
 - **FR-004**: System MUST validate that all metrics in Section 3 of `case_dossier.md` cite verifiable public financial filings (SEC, EGX, quarterly reports, audited disclosures) with exact years and numbers.
-- **FR-005**: System MUST extract exactly three discrete micro-content zones in `case_dossier.md`: Short 1 (The Catalyst), Short 2 (The Terrible Decision), and Short 3 (The Wild Card).
+- **FR-005**: System MUST extract exactly five discrete micro-content zones in `case_dossier.md`: Short 1 (The Catalyst), Short 2 (The Terrible Decision), Short 3 (The Wild Card), Short 4 (The Financial Warning), and Short 5 (The Core Lesson).
 - **FR-006**: System MUST generate two distinct hooks within the Framework Application section of the dossier: an initial episode watch-through hook and a secondary sharing/engagement hook.
 - **FR-007**: System MUST produce production scripts conforming to `production_script.json` schema v1.0.
 - **FR-008**: System MUST calibrate script duration to a target of 25 to 30 minutes, calculated from Arabic teleprompter word counts at standard delivery pacing (125 words/minute).
@@ -106,7 +106,7 @@ As the Executive Producer (Yahya), I want explicit approval checkpoints between 
 - **FR-011**: System MUST include a `virtual_director_setup` object specifying lighting schematics for speedlite flash umbrellas on tripod stands, wardrobe recommendations, and host pacing notes.
 - **FR-012**: System MUST attach delivery/performance cues to individual script blocks (e.g., vocal modulation, physical hand gestures, pauses).
 - **FR-013**: System MUST attach visual asset prompts to script blocks, categorizing assets into `None`, `B-Roll`, `Chart`, `Framework Graphic`, or `On-Screen Text` with concrete generation or plotting instructions.
-- **FR-014**: System MUST mark micro-content boundaries in script blocks using paired markers (`SHORT_1_START` / `SHORT_1_END`, `SHORT_2_START` / `SHORT_2_END`, `SHORT_3_START` / `SHORT_3_END`), ensuring enclosed blocks form self-contained vertical video narratives of 45–60 seconds.
+- **FR-014**: System MUST mark micro-content boundaries in script blocks using paired markers (`SHORT_1_START` / `SHORT_1_END` through `SHORT_5_START` / `SHORT_5_END`), ensuring enclosed blocks form 5 self-contained vertical video narratives of 45–60 seconds scheduled one per weekday across social platforms.
 - **FR-015**: System MUST generate an `seo_and_publishing_payload` containing block-linked Arabic YouTube chapter titles and discovery tags.
 - **FR-016**: System MUST enforce sequential quality gates requiring explicit approval from Executive Producer Yahya before advancing an artifact from Pitch to Dossier, and from Dossier to Production Script.
 
@@ -115,9 +115,9 @@ As the Executive Producer (Yahya), I want explicit approval checkpoints between 
 ### Key Entities
 
 - **Episode Pitch (`episode_pitch.json`)**: High-level candidate specification defining the company case study, narrative hook, academic framework, expected business lesson, thumbnail concept, and search interest score.
-- **Case Dossier (`case_dossier.md`)**: Comprehensive, audited research document containing verified financial metrics, protagonist psychological profiles, 3-phase narrative timeline, 3 designated shorts zones, dual-hook framework analysis, and primary source links.
-- **Production Script (`production_script.json`)**: Master recording asset containing virtual director hardware instructions, block-by-block Egyptian Arabic teleprompter prose, performance cues, visual prompts (charts/graphics), embedded shorts markers, and publishing metadata.
-- **Micro-Content Segment (Short)**: Standalone 45–60 second narrative unit extracted from the primary script, framed around a single catalyst, terrible decision, or wild-card event for 9:16 vertical video syndication.
+- **Case Dossier (`case_dossier.md`)**: Comprehensive, audited research document containing verified financial metrics, protagonist psychological profiles, 3-phase narrative timeline, 5 designated shorts zones, dual-hook framework analysis, and primary source links.
+- **Production Script (`production_script.json`)**: Master recording asset containing virtual director hardware instructions, block-by-block Egyptian Arabic teleprompter prose, performance cues, visual prompts (charts/graphics), 5 embedded shorts markers, and publishing metadata.
+- **Micro-Content Segment (Short)**: Standalone 45–60 second narrative unit extracted from the primary script, framed around a catalyst, terrible decision, wild card, financial warning, or core lesson for 9:16 vertical video weekday syndication.
 - **Virtual Director Configuration**: Studio setup instructions aligning with physical speedlite flash umbrellas, dual wireless lapel microphones, and solo fixed A-cam with digital punch-in staging.
 
 ---
@@ -129,7 +129,7 @@ As the Executive Producer (Yahya), I want explicit approval checkpoints between 
 - **SC-001**: 100% of generated pitch files validate against `episode_pitch.json` schema v1.1 with zero schema syntax or enum errors.
 - **SC-002**: 100% of financial figures cited in the Case Dossier trace directly to verified corporate disclosures, audited statements, or regulatory filings documented in the Verified Sources section.
 - **SC-003**: 100% of generated production scripts match `production_script.json` schema v1.0 and partition cleanly across the 5 narrative phases with an estimated total duration between 25 and 30 minutes.
-- **SC-004**: Each generated production script contains exactly 3 paired, non-overlapping shorts markers (`SHORT_1` through `SHORT_3`) whose estimated spoken duration falls strictly between 45 and 60 seconds per short.
+- **SC-004**: Each generated production script contains exactly 5 paired, non-overlapping shorts markers (`SHORT_1` through `SHORT_5`) whose estimated spoken duration falls strictly between 45 and 60 seconds per short for weekday distribution.
 - **SC-005**: 0 occurrences of flagged Egyptian street slang or inappropriate casual idioms across all generated teleprompter blocks.
 - **SC-006**: 100% of stage transitions (Pitch $\rightarrow$ Dossier $\rightarrow$ Script) require logged Executive Producer confirmation prior to artifact finalization.
 

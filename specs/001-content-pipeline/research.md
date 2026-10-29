@@ -83,7 +83,7 @@ Encode physical studio hardware constraints directly into the Virtual Director r
 The Asset Engine will process raw video footage using:
 1. **OpenAI Whisper (Local or API)**: Produces word-level timestamped transcripts (`.srt` / `.json`).
 2. **Text Alignment Algorithm**: Matches the spoken words to the `block_id` sequence in `production_script.json`.
-3. **Shorts Slicer**: Extracts the 3 designated micro-content segments identified by `SHORT_1_START` ... `SHORT_3_END`, crops/reframes to 9:16 vertical ratio, and generates burned-in dynamic captions.
+3. **Shorts Slicer**: Extracts the 5 designated micro-content segments identified by `SHORT_1_START` ... `SHORT_5_END`, crops/reframes to 9:16 vertical ratio, and generates burned-in dynamic captions.
 4. **Wondershare Filmora XML Project Generator**: Translates script blocks, B-roll cues, punch-in cuts, and graphics into a standard Apple Final Cut Pro XML (`FCPXML` / `xmeml`) timeline readable natively by Wondershare Filmora.
 
 ### Rationale
@@ -97,7 +97,8 @@ The Asset Engine will process raw video footage using:
 Automate distribution via the official **Google API Client for Python (YouTube Data API v3)**:
 - Compiles title, Arabic description, YouTube chapters, and discovery tags directly from the script's `seo_and_publishing_payload`.
 - Uploads the primary 30-minute episode in 16:9 4K/1080p.
-- Uploads the 3 extracted 9:16 shorts as YouTube Shorts with relevant hashtags.
+- Uploads the 5 extracted 9:16 shorts as YouTube Shorts (scheduled one per weekday) with relevant hashtags.
 
 ### Rationale
 - Eliminates manual metadata copy-pasting and ensures chapters and descriptions match the recorded script with 100% fidelity.
+

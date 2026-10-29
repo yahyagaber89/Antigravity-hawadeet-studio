@@ -38,7 +38,7 @@ print('✅ Episode pitch schema validation passed')
 ---
 
 ### Scenario 2: Validate Production Script Schema & Pacing (State 3)
-Verify that a script conforms to `production-script.schema.json` v1.0, includes all 5 narrative phases, and contains exactly 3 paired shorts boundary tags.
+Verify that a script conforms to `production-script.schema.json` v1.0, includes all 5 narrative phases, and contains exactly 5 paired shorts boundary tags.
 
 **Test Command**:
 ```powershell
@@ -53,9 +53,15 @@ expected_phases = {'The Hook', 'The Genesis', 'The Core Arc', 'The Resolution', 
 assert phases == expected_phases, f'Missing phases: {expected_phases - phases}'
 
 markers = [b['shorts_extraction_marker'] for b in data['script_blocks'] if b['shorts_extraction_marker'] != 'None']
-expected_markers = ['SHORT_1_START', 'SHORT_1_END', 'SHORT_2_START', 'SHORT_2_END', 'SHORT_3_START', 'SHORT_3_END']
+expected_markers = [
+    'SHORT_1_START', 'SHORT_1_END',
+    'SHORT_2_START', 'SHORT_2_END',
+    'SHORT_3_START', 'SHORT_3_END',
+    'SHORT_4_START', 'SHORT_4_END',
+    'SHORT_5_START', 'SHORT_5_END'
+]
 assert markers == expected_markers, f'Invalid shorts markers: {markers}'
-print('✅ Production script schema, 5 phases, and 3 shorts markers validated')
+print('✅ Production script schema, 5 phases, and 5 shorts markers validated')
 "
 ```
 **Expected Outcome**: Validates all 5 narrative phases, virtual director hardware attributes, and paired shorts tags.
@@ -117,3 +123,4 @@ print('✅ State machine correctly halts at Gate 1 awaiting Yahya approval')
 "
 ```
 **Expected Outcome**: State machine confirms gate barrier blocks premature advancement.
+
