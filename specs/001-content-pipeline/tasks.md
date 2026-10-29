@@ -18,9 +18,9 @@
 
 **Purpose**: Project initialization, dependency management, and directory scaffolding.
 
-- [ ] T001 Create core project structure per implementation plan in `studio/orchestrator/`, `studio/agents/`, `studio/contracts/`, `studio/utils/`, `tests/unit/`, `tests/contract/`, and `tests/integration/`
-- [ ] T002 Initialize Python environment configuration and dependencies (`pydantic>=2.0`, `jsonschema>=4.0`, `watchdog>=3.0`, `google-api-python-client>=2.0`, `pytest>=8.0`, `openai-whisper`, `matplotlib`) in `pyproject.toml`
-- [ ] T003 [P] Configure code formatting, typing rules, and pytest configurations in `pyproject.toml`
+- [X] T001 Create core project structure per implementation plan in `studio/orchestrator/`, `studio/agents/`, `studio/contracts/`, `studio/utils/`, `tests/unit/`, `tests/contract/`, and `tests/integration/`
+- [X] T002 Initialize Python environment configuration and dependencies (`pydantic>=2.0`, `jsonschema>=4.0`, `watchdog>=3.0`, `google-api-python-client>=2.0`, `pytest>=8.0`, `openai-whisper`, `matplotlib`) in `pyproject.toml`
+- [X] T003 [P] Configure code formatting, typing rules, and pytest configurations in `pyproject.toml`
 
 ---
 
@@ -30,12 +30,12 @@
 
 **⚠️ CRITICAL**: Must be completed before agent logic or state transitions are executed.
 
-- [ ] T004 [P] Implement Pydantic v2 data models for `EpisodePitch` and `PitchCandidate` matching schema v1.1 in `studio/contracts/pitch.py`
-- [ ] T005 [P] Implement Pydantic v2 data models for `CaseDossier` and 5 extraction zones in `studio/contracts/dossier.py`
-- [ ] T006 [P] Implement Pydantic v2 data models for `ProductionScript`, `ScriptBlock`, and 11 `shorts_extraction_marker` enums in `studio/contracts/script.py`
-- [ ] T007 [P] Implement Pydantic v2 data models for `PipelineState` and gate approvals in `studio/contracts/state.py`
-- [ ] T008 Implement unified Draft-07 JSON Schema validation engine in `studio/contracts/validator.py` referencing `specs/001-content-pipeline/contracts/`
-- [ ] T009 Implement state manager with atomic JSON persistence for `.specify/pipeline_state.json` in `studio/orchestrator/state_manager.py`
+- [X] T004 [P] Implement Pydantic v2 data models for `EpisodePitch` and `PitchCandidate` matching schema v1.1 in `studio/contracts/pitch.py`
+- [X] T005 [P] Implement Pydantic v2 data models for `CaseDossier` and 5 extraction zones in `studio/contracts/dossier.py`
+- [X] T006 [P] Implement Pydantic v2 data models for `ProductionScript`, `ScriptBlock`, and 11 `shorts_extraction_marker` enums in `studio/contracts/script.py`
+- [X] T007 [P] Implement Pydantic v2 data models for `PipelineState` and gate approvals in `studio/contracts/state.py`
+- [X] T008 Implement unified Draft-07 JSON Schema validation engine in `studio/contracts/validator.py` referencing `specs/001-content-pipeline/contracts/`
+- [X] T009 Implement state manager with atomic JSON persistence for `.specify/pipeline_state.json` in `studio/orchestrator/state_manager.py`
 
 **Checkpoint**: Foundation ready — contract models and validation engines operational.
 
@@ -48,12 +48,12 @@
 **Independent Test**: Can be tested independently by running `studio/agents/ideation.py` with a sample season theme and validating that the output matches `contracts/episode-pitch.schema.json`.
 
 ### Tests for User Story 1
-- [ ] T010 [P] [US1] Create contract test for `EpisodePitch` validation in `tests/contract/test_pitch_contract.py`
+- [X] T010 [P] [US1] Create contract test for `EpisodePitch` validation in `tests/contract/test_pitch_contract.py`
 
 ### Implementation for User Story 1
-- [ ] T011 [P] [US1] Implement Google Trends and MENA financial RSS news aggregator tool with Friday 11:00 AM cron and manual CLI trigger in `studio/agents/ideation.py`
-- [ ] T012 [US1] Implement Ideation Agent story synthesis logic mapping case studies to academic business frameworks in `studio/agents/ideation.py`
-- [ ] T013 [US1] Add automated pre-save validation hook enforcing `contracts/episode-pitch.schema.json` v1.1 in `studio/agents/ideation.py`
+- [X] T011 [P] [US1] Implement Google Trends and MENA financial RSS news aggregator tool with Friday 11:00 AM cron and manual CLI trigger in `studio/agents/ideation.py`
+- [X] T012 [US1] Implement Ideation Agent story synthesis logic mapping case studies to academic business frameworks in `studio/agents/ideation.py`
+- [X] T013 [US1] Add automated pre-save validation hook enforcing `contracts/episode-pitch.schema.json` v1.1 in `studio/agents/ideation.py`
 
 **Checkpoint**: User Story 1 delivers an independent MVP for weekly ideation.
 
@@ -66,13 +66,13 @@
 **Independent Test**: Can be tested independently by feeding an approved pitch ID to `studio/agents/research.py` and asserting the generated dossier satisfies Section 3 quantitative proofs and 5-zone extraction.
 
 ### Tests for User Story 2
-- [ ] T014 [P] [US2] Create contract test for `CaseDossier` structure and 5 extraction zones in `tests/contract/test_dossier_contract.py`
+- [X] T014 [P] [US2] Create contract test for `CaseDossier` structure and 5 extraction zones in `tests/contract/test_dossier_contract.py`
 
 ### Implementation for User Story 2
-- [ ] T015 [P] [US2] Implement SEC EDGAR / EGX corporate disclosures and investor relations scraping utility in `studio/agents/research.py`
-- [ ] T016 [US2] Implement research synthesis engine enforcing quantitative financial data points and zero hallucination in `studio/agents/research.py`
-- [ ] T017 [US2] Implement 5-zone dual-source micro-content extraction logic (3 in-episode + 2 on-set bespoke) with anti-overlap checks in `studio/agents/research.py`
-- [ ] T018 [US2] Implement context-grounding audit check verifying quantitative citations before finalizing dossier in `studio/agents/research.py`
+- [X] T015 [P] [US2] Implement SEC EDGAR / EGX corporate disclosures and investor relations scraping utility in `studio/agents/research.py`
+- [X] T016 [US2] Implement research synthesis engine enforcing quantitative financial data points and zero hallucination in `studio/agents/research.py`
+- [X] T017 [US2] Implement 5-zone dual-source micro-content extraction logic (3 in-episode + 2 on-set bespoke) with anti-overlap checks in `studio/agents/research.py`
+- [X] T018 [US2] Implement context-grounding audit check verifying quantitative citations before finalizing dossier in `studio/agents/research.py`
 
 **Checkpoint**: User Story 2 generates verified research dossiers ready for production.
 
@@ -85,14 +85,14 @@
 **Independent Test**: Can be tested independently by running `scriptwriter.py` and `virtual_director.py` against a test dossier, verifying dialect purity (zero slang) and schema adherence.
 
 ### Tests for User Story 3
-- [ ] T019 [P] [US3] Create contract test for `ProductionScript` blocks and 5 shorts markers in `tests/contract/test_script_contract.py`
-- [ ] T020 [P] [US3] Create unit tests for Egyptian Arabic dialect linter in `tests/unit/test_dialect_linter.py`
+- [X] T019 [P] [US3] Create contract test for `ProductionScript` blocks and 5 shorts markers in `tests/contract/test_script_contract.py`
+- [X] T020 [P] [US3] Create unit tests for Egyptian Arabic dialect linter in `tests/unit/test_dialect_linter.py`
 
 ### Implementation for User Story 3
-- [ ] T021 [P] [US3] Implement Egyptian Arabic dialect linter and street slang lexical blacklist filter in `studio/utils/dialect_linter.py`
-- [ ] T022 [US3] Implement Scriptwriter Agent generating 5-phase teleprompter prose (25–30 min pacing), 3 in-episode shorts tags, and 2 bespoke shoot blocks with strict anti-duplication linter in `studio/agents/scriptwriter.py`
-- [ ] T023 [P] [US3] Implement Virtual Director calculation engine for COOPIC umbrella angles and JOUNIVO lapel placement in `studio/agents/virtual_director.py`
-- [ ] T024 [US3] Implement parallel execution handler to concurrently dispatch Scriptwriter and Virtual Director agents in `studio/orchestrator/pipeline.py`
+- [X] T021 [P] [US3] Implement Egyptian Arabic dialect linter and street slang lexical blacklist filter in `studio/utils/dialect_linter.py`
+- [X] T022 [US3] Implement Scriptwriter Agent generating 5-phase teleprompter prose (25–30 min pacing), 3 in-episode shorts tags, and 2 bespoke shoot blocks with strict anti-duplication linter in `studio/agents/scriptwriter.py`
+- [X] T023 [P] [US3] Implement Virtual Director calculation engine for COOPIC umbrella angles and JOUNIVO lapel placement in `studio/agents/virtual_director.py`
+- [X] T024 [US3] Implement parallel execution handler to concurrently dispatch Scriptwriter and Virtual Director agents in `studio/orchestrator/pipeline.py`
 
 **Checkpoint**: User Story 3 provides production-ready scripts and studio call sheets.
 
@@ -105,11 +105,11 @@
 **Independent Test**: Can be tested by executing state transitions in `studio/orchestrator/pipeline.py` and asserting that execution halts at unapproved gates.
 
 ### Tests for User Story 4
-- [ ] T025 [P] [US4] Create contract test for pipeline state transitions and gate enforcement in `tests/contract/test_state_contract.py`
+- [X] T025 [P] [US4] Create contract test for pipeline state transitions and gate enforcement in `tests/contract/test_state_contract.py`
 
 ### Implementation for User Story 4
-- [ ] T026 [US4] Implement Directed Acyclic Graph (DAG) state machine in `studio/orchestrator/pipeline.py` defining transitions for States 1 through 6
-- [ ] T027 [US4] Implement interactive CLI approval gates for Gate 1 (Pitch), Gate 2 (Dossier), and Gate 3 (Script) in `studio/orchestrator/pipeline.py`
+- [X] T026 [US4] Implement Directed Acyclic Graph (DAG) state machine in `studio/orchestrator/pipeline.py` defining transitions for States 1 through 6
+- [X] T027 [US4] Implement interactive CLI approval gates for Gate 1 (Pitch), Gate 2 (Dossier), and Gate 3 (Script) in `studio/orchestrator/pipeline.py`
 
 **Checkpoint**: User Story 4 controls safe, validated state progression across the pipeline.
 
@@ -122,13 +122,13 @@
 **Independent Test**: Can be tested independently with a sample video clip, verifying that `filmora_xml.py` outputs a valid FCPXML project file with 16:9 main track and five 9:16 sequences.
 
 ### Tests for User Story 5
-- [ ] T028 [P] [US5] Create unit test for Filmora XML timeline generation in `tests/unit/test_filmora_xml.py`
+- [X] T028 [P] [US5] Create unit test for Filmora XML timeline generation in `tests/unit/test_filmora_xml.py`
 
 ### Implementation for User Story 5
-- [ ] T029 [P] [US5] Implement FCPXML / Filmora project generator in `studio/utils/filmora_xml.py` supporting 16:9 master sequence and 5 vertical 9:16 sequences
-- [ ] T030 [US5] Implement dual-system audio waveform sync (camera scratch to JOUNIVO `.wav`) and Whisper `medium` transcription alignment in `studio/agents/asset_engine.py`
-- [ ] T031 [P] [US5] Implement file system watcher using `watchdog` to detect raw camera video files in `studio/orchestrator/watcher.py`
-- [ ] T032 [US5] Wire automated trigger from raw footage detection to Filmora XML timeline assembly in `studio/agents/asset_engine.py`
+- [X] T029 [P] [US5] Implement FCPXML / Filmora project generator in `studio/utils/filmora_xml.py` supporting 16:9 master sequence and 5 vertical 9:16 sequences
+- [X] T030 [US5] Implement dual-system audio waveform sync (camera scratch to JOUNIVO `.wav`) and Whisper `medium` transcription alignment in `studio/agents/asset_engine.py`
+- [X] T031 [P] [US5] Implement file system watcher using `watchdog` to detect raw camera video files in `studio/orchestrator/watcher.py`
+- [X] T032 [US5] Wire automated trigger from raw footage detection to Filmora XML timeline assembly in `studio/agents/asset_engine.py`
 
 **Checkpoint**: User Story 5 eliminates manual timeline cutting by producing pre-assembled Filmora projects.
 
@@ -141,9 +141,9 @@
 **Independent Test**: Can be tested using mock upload credentials, asserting proper formation of titles, chapters, Arabic tags, and scheduling parameters.
 
 ### Implementation for User Story 6
-- [ ] T033 [P] [US6] Implement YouTube Data API v3 client with OAuth 2.0 authentication and resumable upload support in `studio/utils/youtube_client.py`
-- [ ] T034 [US6] Implement SEO metadata compiler (chapters, tags, descriptions) and thumbnail compositor (`thumbnail.jpg` + override) in `studio/agents/publishing.py`
-- [ ] T035 [US6] Implement publishing watcher detecting final Filmora `.mp4` export and scheduling Friday 3:00 PM long-form + 5 weekday shorts in `studio/agents/publishing.py`
+- [X] T033 [P] [US6] Implement YouTube Data API v3 client with OAuth 2.0 authentication and resumable upload support in `studio/utils/youtube_client.py`
+- [X] T034 [US6] Implement SEO metadata compiler (chapters, tags, descriptions) and thumbnail compositor (`thumbnail.jpg` + override) in `studio/agents/publishing.py`
+- [X] T035 [US6] Implement publishing watcher detecting final Filmora `.mp4` export and scheduling Friday 3:00 PM long-form + 5 weekday shorts in `studio/agents/publishing.py`
 
 **Checkpoint**: User Story 6 completes the end-to-end autonomous distribution loop.
 
@@ -153,9 +153,9 @@
 
 **Purpose**: System integration verification, runbook documentation, and end-to-end rehearsal.
 
-- [ ] T036 [P] Create end-to-end integration test validating multi-stage handoffs in `tests/integration/test_pipeline_flow.py`
-- [ ] T037 Run and verify all scenarios in `specs/001-content-pipeline/quickstart.md`
-- [ ] T038 [P] Create studio operational CLI documentation and runbook in `README.md`
+- [X] T036 [P] Create end-to-end integration test validating multi-stage handoffs in `tests/integration/test_pipeline_flow.py`
+- [X] T037 Run and verify all scenarios in `specs/001-content-pipeline/quickstart.md`
+- [X] T038 [P] Create studio operational CLI documentation and runbook in `README.md`
 
 ---
 

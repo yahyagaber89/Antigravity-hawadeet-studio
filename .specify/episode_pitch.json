@@ -1,32 +1,28 @@
 {
   "schema_version": "1.1",
   "channel": "Hawadeet Business",
-  "season_theme": "string (e.g., Strategic Schools, Disruptive Innovation, Behavioral Economics)",
-  "delivery_date": "YYYY-MM-DD",
+  "season_theme": "Schools of Strategic Management",
+  "delivery_date": "2026-10-29",
   "proposed_pitches": [
     {
-      "pitch_id": "string",
-      "company_or_case_study": "string",
-      "outcome_type": "enum: [Epic Success, Catastrophic Failure, Strategic Pivot, Acquisition]",
-      
-      "the_hook_mystery": "string",
-      "core_theory_or_framework": "string (The specific academic model, theory, or framework used to analyze this case)",
-      "core_business_lesson": "string",
-      
+      "pitch_id": "PITCH-2026-SWVL",
+      "company_or_case_study": "Swvl",
+      "outcome_type": "Strategic Pivot",
+      "the_hook_mystery": "كيف تحولت الشركة الناشئة المصرية الأسرع نمواً من تقييم 1.5 مليار دولار إلى صدمة البورصة الأمريكية؟",
+      "core_theory_or_framework": "Unit Economics & Cash Burn Multipliers",
+      "core_business_lesson": "التوسع الجغرافي السريع بدون تأمين أرباح تشغيلية إيجابية على مستوى كل رحلة يضاعف الخسائر بدلاً من خلق وفورات الحجم.",
       "narrative_arc_summary": {
-        "genesis": "string (1 sentence)",
-        "core_conflict": "string (1 sentence)",
-        "resolution": "string (1 sentence)"
+        "genesis": "انطلقت Swvl من القاهرة بحلم إعادة ابتكار النقل الجماعي الذكي في الأسواق الناشئة وتوسعت في كينيا وباكستان.",
+        "core_conflict": "الاندفاع نحو الاكتتاب عبر شركة شيك على بياض (SPAC) في وول ستريت تزامن مع رفع الفائدة العالمية وتجفيف سيولة المخاطر.",
+        "resolution": "تقليص العمليات غير المربحة والتركيز على نموذج الشركات B2B لإنقاذ السيولة."
       },
-      
       "thumbnail_concept": {
-        "background_visual_prompt": "string (Midjourney/Flux prompt)",
-        "host_expression_required": "string (e.g., Analytical, Shocked, Pointing)",
-        "arabic_text_hook": "string (Max 3 words, professional but highly clickable)"
+        "background_visual_prompt": "A split visual of Cairo crowded microbuses turning into digital Nasdaq stock ticker graph plunging into red candles",
+        "host_expression_required": "Shocked",
+        "arabic_text_hook": "لغز انهيار سويفل"
       },
-      
-      "search_trend_score": "integer (1-100)",
-      "research_data_availability": "enum: [High, Medium, Low]"
+      "search_trend_score": 84,
+      "research_data_availability": "High"
     }
   ]
 }

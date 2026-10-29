@@ -41,3 +41,13 @@ $RECYCLE.BIN/
 *.tmp
 *.bak
 
+# Video & Raw Studio Media
+media/
+raw_footage/
+filmora_exports/
+*.mp4
+*.mov
+*.wav
+*.m4a
+
+

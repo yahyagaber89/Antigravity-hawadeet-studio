@@ -1,0 +1,90 @@
+"""File System Watcher Utility for Hawadeet Business Studio.
+
+Monitors media/raw_footage/ for raw camera video drops (State 4 -> State 5),
+and media/filmora_exports/ for finalized video renders (State 5 -> State 6).
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import time
+from pathlib import Path
+from typing import Callable, Optional, Set
+from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
+
+logger = logging.getLogger("studio.orchestrator.watcher")
+
+
+class MediaFolderEventHandler(FileSystemEventHandler):
+    """Event handler detecting complete, stabilized media file writes."""
+
+    def __init__(
+        self,
+        callback: Callable[[Path], None],
+        allowed_extensions: Optional[Set[str]] = None,
+        stabilization_seconds: float = 2.0,
+    ):
+        super().__init__()
+        self.callback = callback
+        self.allowed_extensions = allowed_extensions or {".mp4", ".mov", ".mkv", ".wav"}
+        self.stabilization_seconds = stabilization_seconds
+        self._processed: Set[str] = set()
+
+    def on_created(self, event) -> None:
+        if event.is_directory:
+            return
+        file_path = Path(event.src_path)
+        if file_path.suffix.lower() not in self.allowed_extensions:
+            return
+
+        str_path = str(file_path.resolve())
+        if str_path in self._processed:
+            return
+
+        logger.info(f"Detected incoming media file: {file_path}")
+        # Wait for file write/transfer stabilization
+        time.sleep(self.stabilization_seconds)
+
+        self._processed.add(str_path)
+        try:
+            self.callback(file_path)
+        except Exception as e:
+            logger.error(f"Error executing callback for {file_path}: {e}", exc_info=True)
+
+
+class StudioFolderWatcher:
+    """Manages directory observation for automated pipeline handoffs."""
+
+    def __init__(
+        self,
+        watch_dir: Path,
+        callback: Callable[[Path], None],
+        allowed_extensions: Optional[Set[str]] = None,
+    ):
+        self.watch_dir = Path(watch_dir)
+        self.watch_dir.mkdir(parents=True, exist_ok=True)
+        self.callback = callback
+        self.allowed_extensions = allowed_extensions
+        self.observer = Observer()
+        self.handler = MediaFolderEventHandler(callback, allowed_extensions)
+
+    def start(self, blocking: bool = False) -> None:
+        """Start directory observer."""
+        self.observer.schedule(self.handler, str(self.watch_dir), recursive=False)
+        self.observer.start()
+        logger.info(f"Studio watcher started on {self.watch_dir}")
+
+        if blocking:
+            try:
+                while True:
+                    time.sleep(1)
+            except KeyboardInterrupt:
+                self.stop()
+
+    def stop(self) -> None:
+        """Stop directory observer."""
+        self.observer.stop()
+        self.observer.join()
+        logger.info(f"Studio watcher stopped on {self.watch_dir}")

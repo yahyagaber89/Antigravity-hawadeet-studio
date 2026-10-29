@@ -1,0 +1,23 @@
+{
+  "episode_id": "PITCH-2026-SWVL",
+  "current_state": "COMPLETED",
+  "created_at": "2026-10-29T17:51:59.813528Z",
+  "last_updated": "2026-10-29T17:59:53.877582Z",
+  "gate_approvals": {
+    "gate_1_pitch_approved": true,
+    "gate_2_dossier_approved": true,
+    "gate_3_script_approved": true,
+    "gate_4_assembly_approved": true,
+    "gate_5_publish_approved": true
+  },
+  "artifacts": {
+    "pitch_file": null,
+    "dossier_file": null,
+    "script_file": null,
+    "raw_video_file": null,
+    "filmora_xml_file": null,
+    "final_render_file": null,
+    "thumbnail_file": null,
+    "youtube_video_id": null
+  }
+}

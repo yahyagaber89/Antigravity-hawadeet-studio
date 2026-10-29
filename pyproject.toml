@@ -1,0 +1,52 @@
+[project]
+name = "hawadeet-business-studio"
+version = "0.1.0"
+description = "Automated Video Production Studio for Hawadeet Business (حواديت بيزنس)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Yahya Gaber", email = "y.gaber@taqa.com.eg" }
+]
+dependencies = [
+    "pydantic>=2.6.0",
+    "jsonschema>=4.20.0",
+    "watchdog>=4.0.0",
+    "google-api-python-client>=2.118.0",
+    "google-auth-oauthlib>=1.2.0",
+    "google-auth-httplib2>=0.2.0",
+    "matplotlib>=3.8.0",
+    "pytz>=2024.1",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+audio = [
+    "scipy>=1.12.0",
+    "numpy>=1.26.0",
+    "openai-whisper>=20231117",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.2.0",
+    "ruff>=0.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
