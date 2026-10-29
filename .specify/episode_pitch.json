@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.1",
+  "channel": "Hawadeet Business",
+  "season_theme": "string (e.g., Strategic Schools, Disruptive Innovation, Behavioral Economics)",
+  "delivery_date": "YYYY-MM-DD",
+  "proposed_pitches": [
+    {
+      "pitch_id": "string",
+      "company_or_case_study": "string",
+      "outcome_type": "enum: [Epic Success, Catastrophic Failure, Strategic Pivot, Acquisition]",
+      
+      "the_hook_mystery": "string",
+      "core_theory_or_framework": "string (The specific academic model, theory, or framework used to analyze this case)",
+      "core_business_lesson": "string",
+      
+      "narrative_arc_summary": {
+        "genesis": "string (1 sentence)",
+        "core_conflict": "string (1 sentence)",
+        "resolution": "string (1 sentence)"
+      },
+      
+      "thumbnail_concept": {
+        "background_visual_prompt": "string (Midjourney/Flux prompt)",
+        "host_expression_required": "string (e.g., Analytical, Shocked, Pointing)",
+        "arabic_text_hook": "string (Max 3 words, professional but highly clickable)"
+      },
+      
+      "search_trend_score": "integer (1-100)",
+      "research_data_availability": "enum: [High, Medium, Low]"
+    }
+  ]
+}
