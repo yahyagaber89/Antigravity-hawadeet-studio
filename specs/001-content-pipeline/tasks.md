@@ -51,7 +51,7 @@
 - [ ] T010 [P] [US1] Create contract test for `EpisodePitch` validation in `tests/contract/test_pitch_contract.py`
 
 ### Implementation for User Story 1
-- [ ] T011 [P] [US1] Implement Google Trends and MENA financial RSS news aggregator tool in `studio/agents/ideation.py`
+- [ ] T011 [P] [US1] Implement Google Trends and MENA financial RSS news aggregator tool with Friday 11:00 AM cron and manual CLI trigger in `studio/agents/ideation.py`
 - [ ] T012 [US1] Implement Ideation Agent story synthesis logic mapping case studies to academic business frameworks in `studio/agents/ideation.py`
 - [ ] T013 [US1] Add automated pre-save validation hook enforcing `contracts/episode-pitch.schema.json` v1.1 in `studio/agents/ideation.py`
 
@@ -126,7 +126,7 @@
 
 ### Implementation for User Story 5
 - [ ] T029 [P] [US5] Implement FCPXML / Filmora project generator in `studio/utils/filmora_xml.py` supporting 16:9 master sequence and 5 vertical 9:16 sequences
-- [ ] T030 [US5] Implement Whisper transcription alignment matching spoken words to script block timestamps in `studio/agents/asset_engine.py`
+- [ ] T030 [US5] Implement dual-system audio waveform sync (camera scratch to JOUNIVO `.wav`) and Whisper `medium` transcription alignment in `studio/agents/asset_engine.py`
 - [ ] T031 [P] [US5] Implement file system watcher using `watchdog` to detect raw camera video files in `studio/orchestrator/watcher.py`
 - [ ] T032 [US5] Wire automated trigger from raw footage detection to Filmora XML timeline assembly in `studio/agents/asset_engine.py`
 
@@ -142,8 +142,8 @@
 
 ### Implementation for User Story 6
 - [ ] T033 [P] [US6] Implement YouTube Data API v3 client with OAuth 2.0 authentication and resumable upload support in `studio/utils/youtube_client.py`
-- [ ] T034 [US6] Implement SEO metadata compiler (Arabic title, chapters, description, tags) from `production_script.json` in `studio/agents/publishing.py`
-- [ ] T035 [US6] Implement publishing watcher detecting final Filmora `.mp4` export and scheduling 30-min episode + 5 weekday shorts in `studio/agents/publishing.py`
+- [ ] T034 [US6] Implement SEO metadata compiler (chapters, tags, descriptions) and thumbnail compositor (`thumbnail.jpg` + override) in `studio/agents/publishing.py`
+- [ ] T035 [US6] Implement publishing watcher detecting final Filmora `.mp4` export and scheduling Friday 3:00 PM long-form + 5 weekday shorts in `studio/agents/publishing.py`
 
 **Checkpoint**: User Story 6 completes the end-to-end autonomous distribution loop.
 
@@ -266,3 +266,4 @@ Phase 7 (User Story 5):
    - Add User Stories 3 & 4. Generates Egyptian Arabic teleprompter prose with zero slang, virtual director lighting, and orchestrates human sign-off gates.
 5. **Milestone 5: Post-Production & Publishing Automation (Phases 7 & 8)**
    - Add User Stories 5 & 6. Automates Whisper transcription, Filmora XML export (16:9 + 5 vertical 9:16 shorts), and YouTube syndication.
+

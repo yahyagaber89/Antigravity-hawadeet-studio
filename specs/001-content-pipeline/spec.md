@@ -13,6 +13,17 @@ The system guarantees adherence to the project constitution: rigorous financial 
 
 ---
 
+## Clarifications
+
+### Session 2026-10-29
+- Q: When should the flagship 25–30 minute long-form episode be published each week on YouTube? → A: Friday at 3:00 PM (Cairo time / GMT+2/3), capturing peak weekend viewing in the Arab world, with the 5 vertical shorts syndicated on subsequent weekdays.
+- Q: Which local Whisper model tier should the Asset Engine default to for Egyptian Arabic speech-to-text alignment in State 5? → A: Option B (`medium` model, ~1.5 GB), prioritizing maximum precision, financial terminology accuracy, and dialect nuance for Egyptian Arabic audio alignment.
+- Q: Does your camera capture the JOUNIVO wireless microphone audio directly inside the video container, or do you record audio as a separate external file? → A: Option B (Dual-system audio), requiring the Asset Engine to perform automated audio waveform synchronization between camera scratch audio and the external JOUNIVO `.wav` recording prior to transcription and Filmora XML timeline assembly.
+- Q: How should the thumbnail generation pipeline assemble the final YouTube thumbnail image? → A: Option A (Automated compositing with manual override), programmatically compositing the 3-word Arabic text hook and host cutout onto the generated background into `thumbnail.jpg`, while permitting a manual drop-in `thumbnail_override.jpg` replacement before publishing.
+- Q: What schedule should trigger the weekly topic scan in State 1, and is mid-week execution supported? → A: Friday at 11:00 AM (Cairo time) via scheduled cron to enable Friday review/approval ahead of Saturday filming, supplemented with an on-demand manual CLI trigger for breaking mid-week trending topics.
+
+---
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Seasonal Pitch Ideation & Candidate Ranking (Priority: P1)
@@ -107,8 +118,11 @@ As the Executive Producer (Yahya), I want explicit approval checkpoints between 
 - **FR-012**: System MUST attach delivery/performance cues to individual script blocks (e.g., vocal modulation, physical hand gestures, pauses).
 - **FR-013**: System MUST attach visual asset prompts to script blocks, categorizing assets into `None`, `B-Roll`, `Chart`, `Framework Graphic`, or `On-Screen Text` with concrete generation or plotting instructions.
 - **FR-014**: System MUST mark micro-content boundaries in script blocks using paired markers (`SHORT_1_START` / `SHORT_1_END` through `SHORT_5_START` / `SHORT_5_END`), ensuring enclosed blocks form 5 self-contained vertical video narratives of 45–60 seconds scheduled one per weekday across social platforms.
-- **FR-015**: System MUST generate an `seo_and_publishing_payload` containing block-linked Arabic YouTube chapter titles and discovery tags.
+- **FR-015**: System MUST generate an `seo_and_publishing_payload` containing block-linked Arabic YouTube chapter titles, discovery tags, and scheduled publishing release configuration targeting Friday at 3:00 PM (Cairo time).
 - **FR-016**: System MUST enforce sequential quality gates requiring explicit approval from Executive Producer Yahya before advancing an artifact from Pitch to Dossier, and from Dossier to Production Script.
+- **FR-017**: System MUST support dual-system audio ingestion in State 5, automatically synchronizing external JOUNIVO `.wav` audio with camera video scratch audio via waveform cross-correlation before executing local Whisper transcription on the `medium` model tier.
+- **FR-018**: System MUST provide an automated thumbnail compositing pipeline in State 5 that overlays the 3-word Arabic text hook and host expression cutout onto the background graphic, outputting a default `thumbnail.jpg` while supporting a manual drop-in override (`thumbnail_override.jpg`).
+- **FR-019**: System MUST trigger weekly automated ideation on Friday at 11:00 AM (Cairo time) to support Saturday filming schedules, while supporting an on-demand manual CLI trigger accepting user-provided breaking trending topics.
 
 ---
 
