@@ -32,3 +32,4 @@
 ## Notes
 
 - All 16 quality criteria reviewed and satisfied. Specification is complete and ready for architectural planning (`/speckit-plan`).
+

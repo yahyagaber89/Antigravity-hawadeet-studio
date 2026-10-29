@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CaseDossierContract",
+  "description": "Structured contract representation for the audited research dossier in State 2",
+  "type": "object",
+  "required": [
+    "pitch_id",
+    "company_or_case_study",
+    "core_theory_or_framework",
+    "executive_summary",
+    "key_protagonists_and_antagonists",
+    "quantitative_financial_proof",
+    "chronological_timeline",
+    "micro_content_extraction_zones",
+    "framework_application_masterclass",
+    "verified_sources"
+  ],
+  "properties": {
+    "pitch_id": { "type": "string" },
+    "company_or_case_study": { "type": "string" },
+    "core_theory_or_framework": { "type": "string" },
+    "executive_summary": {
+      "type": "object",
+      "required": ["paradox_mystery", "thesis"],
+      "properties": {
+        "paradox_mystery": { "type": "string", "minLength": 20 },
+        "thesis": { "type": "string", "minLength": 20 }
+      }
+    },
+    "key_protagonists_and_antagonists": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["name", "role", "profile_or_dynamic"],
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "profile_or_dynamic": { "type": "string" }
+        }
+      }
+    },
+    "quantitative_financial_proof": {
+      "type": "object",
+      "required": [
+        "peak_valuation_or_revenue",
+        "trough_valuation_or_revenue",
+        "key_metric_shift",
+        "filing_citations"
+      ],
+      "properties": {
+        "peak_valuation_or_revenue": { "type": "string" },
+        "trough_valuation_or_revenue": { "type": "string" },
+        "key_metric_shift": { "type": "string" },
+        "filing_citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "chronological_timeline": {
+      "type": "object",
+      "required": ["phase_1_genesis", "phase_2_core_arc", "phase_3_resolution"],
+      "properties": {
+        "phase_1_genesis": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "phase_2_core_arc": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "phase_3_resolution": { "type": "array", "minItems": 2, "items": { "type": "string" } }
+      }
+    },
+    "micro_content_extraction_zones": {
+      "type": "object",
+      "required": ["short_1_catalyst", "short_2_terrible_decision", "short_3_wild_card"],
+      "properties": {
+        "short_1_catalyst": { "type": "string", "minLength": 20 },
+        "short_2_terrible_decision": { "type": "string", "minLength": 20 },
+        "short_3_wild_card": { "type": "string", "minLength": 20 }
+      }
+    },
+    "framework_application_masterclass": {
+      "type": "object",
+      "required": [
+        "primary_hook",
+        "theory_breakdown",
+        "case_application",
+        "second_hook",
+        "actionable_takeaway"
+      ],
+      "properties": {
+        "primary_hook": { "type": "string" },
+        "theory_breakdown": { "type": "string" },
+        "case_application": { "type": "string" },
+        "second_hook": { "type": "string" },
+        "actionable_takeaway": { "type": "string" }
+      }
+    },
+    "verified_sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PipelineStateContract",
+  "description": "Tracking state schema for active episodes and human-in-the-loop gates",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "current_state",
+    "created_at",
+    "last_updated",
+    "gate_approvals",
+    "artifacts"
+  ],
+  "properties": {
+    "episode_id": { "type": "string" },
+    "current_state": {
+      "type": "string",
+      "enum": [
+        "STATE_1_IDEATION",
+        "STATE_2_RESEARCH",
+        "STATE_3_PRODUCTION",
+        "STATE_4_SHOOT",
+        "STATE_5_ASSEMBLY",
+        "STATE_6_PUBLISHING",
+        "COMPLETED"
+      ]
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "last_updated": { "type": "string", "format": "date-time" },
+    "gate_approvals": {
+      "type": "object",
+      "required": [
+        "gate_1_pitch_approved",
+        "gate_2_dossier_approved",
+        "gate_3_script_approved",
+        "gate_4_assembly_approved",
+        "gate_5_publish_approved"
+      ],
+      "properties": {
+        "gate_1_pitch_approved": { "type": "boolean" },
+        "gate_2_dossier_approved": { "type": "boolean" },
+        "gate_3_script_approved": { "type": "boolean" },
+        "gate_4_assembly_approved": { "type": "boolean" },
+        "gate_5_publish_approved": { "type": "boolean" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "pitch_file": { "type": "string" },
+        "dossier_file": { "type": "string" },
+        "script_file": { "type": "string" },
+        "raw_video_file": { "type": "string" },
+        "filmora_xml_file": { "type": "string" },
+        "final_render_file": { "type": "string" },
+        "youtube_video_id": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProductionScriptContract",
+  "description": "Master script, virtual director call sheet, and teleprompter payload for Hawadeet Business",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "channel",
+    "episode_metadata",
+    "virtual_director_setup",
+    "script_blocks",
+    "seo_and_publishing_payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["Hawadeet Business"]
+    },
+    "episode_metadata": {
+      "type": "object",
+      "required": ["pitch_id", "working_title_arabic", "target_duration_minutes"],
+      "properties": {
+        "pitch_id": { "type": "string" },
+        "working_title_arabic": { "type": "string", "minLength": 5 },
+        "target_duration_minutes": {
+          "type": "integer",
+          "minimum": 25,
+          "maximum": 30
+        }
+      }
+    },
+    "virtual_director_setup": {
+      "type": "object",
+      "required": [
+        "lighting_schematic",
+        "wardrobe_suggestion",
+        "global_pacing_notes"
+      ],
+      "properties": {
+        "lighting_schematic": {
+          "type": "string",
+          "description": "Placement and bounce directives for COOPIC speedlite flash umbrellas on tripod stands"
+        },
+        "wardrobe_suggestion": { "type": "string" },
+        "global_pacing_notes": { "type": "string" }
+      }
+    },
+    "script_blocks": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/definitions/ScriptBlock"
+      }
+    },
+    "seo_and_publishing_payload": {
+      "type": "object",
+      "required": ["youtube_chapters", "suggested_video_tags"],
+      "properties": {
+        "youtube_chapters": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["timestamp_marker", "chapter_title_arabic"],
+            "properties": {
+              "timestamp_marker": { "type": "string" },
+              "chapter_title_arabic": { "type": "string" }
+            }
+          }
+        },
+        "suggested_video_tags": {
+          "type": "array",
+          "minItems": 5,
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ScriptBlock": {
+      "type": "object",
+      "required": [
+        "block_id",
+        "narrative_phase",
+        "teleprompter_text_arabic",
+        "performance_cue",
+        "visual_asset_prompt",
+        "shorts_extraction_marker"
+      ],
+      "properties": {
+        "block_id": { "type": "integer", "minimum": 1 },
+        "narrative_phase": {
+          "type": "string",
+          "enum": [
+            "The Hook",
+            "The Genesis",
+            "The Core Arc",
+            "The Resolution",
+            "The Masterclass"
+          ]
+        },
+        "teleprompter_text_arabic": {
+          "type": "string",
+          "minLength": 10
+        },
+        "performance_cue": {
+          "type": "string"
+        },
+        "visual_asset_prompt": {
+          "type": "object",
+          "required": ["asset_type", "generation_instruction"],
+          "properties": {
+            "asset_type": {
+              "type": "string",
+              "enum": [
+                "None",
+                "B-Roll",
+                "Chart",
+                "Framework Graphic",
+                "On-Screen Text"
+              ]
+            },
+            "generation_instruction": { "type": "string" }
+          }
+        },
+        "shorts_extraction_marker": {
+          "type": "string",
+          "enum": [
+            "None",
+            "SHORT_1_START",
+            "SHORT_1_END",
+            "SHORT_2_START",
+            "SHORT_2_END",
+            "SHORT_3_START",
+            "SHORT_3_END"
+          ]
+        }
+      }
+    }
+  }
+}
