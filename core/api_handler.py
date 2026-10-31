@@ -13,6 +13,7 @@ import enum
 import logging
 import os
 import time
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 import requests
@@ -25,6 +26,25 @@ from tenacity import (
 )
 
 logger = logging.getLogger("studio.core.api_handler")
+
+
+def load_env_file(env_path: Optional[str] = None) -> None:
+    """Load key-value pairs from .env into os.environ if present."""
+    path = Path(env_path or ".env")
+    if not path.exists():
+        return
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if "=" in line and not line.startswith("#"):
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'")
+                if k not in os.environ or not os.environ[k]:
+                    os.environ[k] = v
+
+
+load_env_file()
 
 
 class ModelTier(str, enum.Enum):
@@ -190,3 +210,4 @@ class GeminiAPIHandler:
         if "defamation" in prompt.lower() or "compliance" in prompt.lower():
             return "The Guardian Compliance: Defamation neutralized using SEC filing disclosures."
         return f"Simulation response from {model} for prompt: {prompt[:80]}..."
+

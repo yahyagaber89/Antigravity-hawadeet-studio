@@ -34,11 +34,13 @@ class DidaAgent:
         api_handler: Optional[GeminiAPIHandler] = None,
         state_manager: Optional[StateManager] = None,
         telegram_bot_token: Optional[str] = None,
+        telegram_chat_id: Optional[str] = None,
     ):
         self.api_handler = api_handler or GeminiAPIHandler(test_mode=True)
         self.state_manager = state_manager or StateManager()
         self.validator = SchemaValidator()
-        self.telegram_bot_token = telegram_bot_token
+        self.telegram_bot_token = telegram_bot_token or os.getenv("TELEGRAM_BOT_TOKEN", "")
+        self.telegram_chat_id = telegram_chat_id or os.getenv("TELEGRAM_CHAT_ID", "")
 
     def transcribe_voice_note(self, ogg_bytes: bytes) -> str:
         """Transcribe .ogg voice note from WhatsApp/Telegram using Gemini multimodal."""
@@ -197,17 +199,18 @@ class DidaAgent:
             return "🚨 تنبيه جدول الإنتاج: لم يتم اعتماد السكريبت النهائي بعد! جلسة التصوير المقررة السبت تتطلب تدقيق الجارديان واعتمادك الفوري."
         return None
 
-    def send_telegram_briefing(self, chat_id: str, message_text: str) -> Dict[str, Any]:
+    def send_telegram_briefing(self, chat_id: Optional[str] = None, message_text: str = "") -> Dict[str, Any]:
         """Send message via Telegram Bot API or mock."""
-        logger.info("Sending Telegram briefing to chat %s", chat_id)
-        if self.telegram_bot_token:
+        target_chat = chat_id or self.telegram_chat_id
+        logger.info("Sending Telegram briefing to chat %s", target_chat)
+        if self.telegram_bot_token and target_chat:
             url = f"https://api.telegram.org/bot{self.telegram_bot_token}/sendMessage"
             try:
                 import requests
-                resp = requests.post(url, json={"chat_id": chat_id, "text": message_text, "parse_mode": "Markdown"}, timeout=10)
+                resp = requests.post(url, json={"chat_id": target_chat, "text": message_text, "parse_mode": "Markdown"}, timeout=10)
                 if resp.status_code == 200:
-                    return {"status": "sent", "chat_id": chat_id}
+                    return {"status": "sent", "chat_id": target_chat}
             except Exception as e:
                 logger.warning("Telegram API post failed: %s", e)
 
-        return {"status": "simulated_sent", "chat_id": chat_id, "preview": message_text[:100]}
+        return {"status": "simulated_sent", "chat_id": target_chat, "preview": message_text[:100]}
