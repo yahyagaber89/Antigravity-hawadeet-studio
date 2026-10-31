@@ -1,9 +1,11 @@
 """State Manager managing persistent pipeline state machine transitions and gate approvals."""
 
-from datetime import datetime
+from __future__ import annotations
+
 import json
+from datetime import datetime
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional
 from studio.contracts.state import PipelineStateModel, PipelineStage, GateApprovals, ArtifactManifest
 
 
@@ -55,6 +57,33 @@ class StateManager:
         elif gate_number == 5:
             state.gate_approvals.gate_5_publish_approved = True
             state.current_state = PipelineStage.COMPLETED
+        else:
+            raise ValueError(f"Invalid gate number: {gate_number}")
+
+        self.save_state(state)
+        return state
+
+    def reject_gate(self, gate_number: int, reason: str = "") -> PipelineStateModel:
+        """Enforces Founder's HITL Veto (Constitution Law 5). Halts pipeline for revisions."""
+        state = self.load_state()
+        if not state:
+            raise ValueError("No active pipeline state found")
+
+        if gate_number == 1:
+            state.gate_approvals.gate_1_pitch_approved = False
+            state.current_state = PipelineStage.STATE_1_IDEATION
+        elif gate_number == 2:
+            state.gate_approvals.gate_2_dossier_approved = False
+            state.current_state = PipelineStage.STATE_2_RESEARCH
+        elif gate_number == 3:
+            state.gate_approvals.gate_3_script_approved = False
+            state.current_state = PipelineStage.STATE_3_PRODUCTION
+        elif gate_number == 4:
+            state.gate_approvals.gate_4_assembly_approved = False
+            state.current_state = PipelineStage.STATE_5_ASSEMBLY
+        elif gate_number == 5:
+            state.gate_approvals.gate_5_publish_approved = False
+            state.current_state = PipelineStage.STATE_6_PUBLISHING
         else:
             raise ValueError(f"Invalid gate number: {gate_number}")
 
