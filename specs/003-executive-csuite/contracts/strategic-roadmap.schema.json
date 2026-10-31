@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StrategicRoadmap",
+  "description": "Defines the quarterly strategic roadmap produced by the Chief Strategy Officer (CSO) Agent for Hawadeet Business.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "quarter",
+    "season_theme",
+    "societal_value_assessment",
+    "upcoming_strategic_initiatives",
+    "quarterly_okrs_and_revenue_targets",
+    "the_kaizen_directive",
+    "the_differentiation_play",
+    "innovation_experiment"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "quarter": {
+      "type": "string",
+      "pattern": "^Q[1-4]-[0-9]{4}$"
+    },
+    "season_theme": {
+      "type": "string",
+      "minLength": 5
+    },
+    "societal_value_assessment": {
+      "type": "object",
+      "required": ["north_star_educational_thesis", "target_skills_developed"],
+      "additionalProperties": false,
+      "properties": {
+        "north_star_educational_thesis": {
+          "type": "string",
+          "minLength": 20
+        },
+        "target_skills_developed": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2
+        }
+      }
+    },
+    "upcoming_strategic_initiatives": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["initiative_id", "category", "target_partner_or_entity", "strategic_objective"],
+        "additionalProperties": false,
+        "properties": {
+          "initiative_id": {
+            "type": "string",
+            "pattern": "^INIT-[0-9]{4}-[A-Z0-9_-]+$"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["Strategic Partnership", "Offline/Educational Expansion", "Format Innovation"]
+          },
+          "target_partner_or_entity": {
+            "type": "string",
+            "minLength": 2
+          },
+          "strategic_objective": {
+            "type": "string",
+            "minLength": 15
+          }
+        }
+      }
+    },
+    "quarterly_okrs_and_revenue_targets": {
+      "type": "object",
+      "required": ["audience_growth_okr", "societal_reach_okr", "annual_revenue_target_usd"],
+      "additionalProperties": false,
+      "properties": {
+        "audience_growth_okr": {
+          "type": "string",
+          "minLength": 10
+        },
+        "societal_reach_okr": {
+          "type": "string",
+          "minLength": 10
+        },
+        "annual_revenue_target_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "the_kaizen_directive": {
+      "type": "object",
+      "required": ["diagnosed_retention_issue", "scriptwriter_micro_optimization", "director_asset_optimization"],
+      "additionalProperties": false,
+      "properties": {
+        "diagnosed_retention_issue": {
+          "type": "string",
+          "minLength": 10
+        },
+        "scriptwriter_micro_optimization": {
+          "type": "string",
+          "minLength": 15
+        },
+        "director_asset_optimization": {
+          "type": "string",
+          "minLength": 15
+        }
+      }
+    },
+    "the_differentiation_play": {
+      "type": "object",
+      "required": ["macro_competitor_evaluated", "observed_format_limitation", "our_blue_ocean_advantage"],
+      "additionalProperties": false,
+      "properties": {
+        "macro_competitor_evaluated": {
+          "type": "string",
+          "minLength": 2
+        },
+        "observed_format_limitation": {
+          "type": "string",
+          "minLength": 10
+        },
+        "our_blue_ocean_advantage": {
+          "type": "string",
+          "minLength": 15
+        }
+      }
+    },
+    "innovation_experiment": {
+      "type": "object",
+      "required": ["experiment_name", "hypothesis", "execution_parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "experiment_name": {
+          "type": "string",
+          "minLength": 5
+        },
+        "hypothesis": {
+          "type": "string",
+          "minLength": 15
+        },
+        "execution_parameters": {
+          "type": "string",
+          "minLength": 15
+        }
+      }
+    }
+  }
+}
+

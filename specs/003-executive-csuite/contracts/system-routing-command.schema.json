@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SystemRoutingCommand",
+  "description": "Defines the backend command routing array produced by Dida (Executive Assistant) to dispatch instructions to studio agents.",
+  "type": "object",
+  "required": [
+    "command_id",
+    "timestamp",
+    "source_input",
+    "target_agent",
+    "action",
+    "payload_parameters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "command_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "source_input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_agent": {
+      "type": "string",
+      "enum": ["CSO", "CDO", "Guardian", "CMO", "Engagement", "Monetization", "Orchestrator", "Ideation", "Scriptwriter"]
+    },
+    "action": {
+      "type": "string",
+      "enum": ["UPDATE_PARAMETERS", "TRIGGER_PIPELINE", "APPROVE_GATE", "REJECT_GATE", "REQUEST_BRIEFING", "DISPATCH_COMMUNICATION"]
+    },
+    "payload_parameters": {
+      "type": "object"
+    }
+  }
+}
+

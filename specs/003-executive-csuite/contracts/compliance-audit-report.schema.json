@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ComplianceAuditReport",
+  "description": "Defines the legal compliance and Fair Use audit report produced by The Guardian Agent.",
+  "type": "object",
+  "required": [
+    "script_id",
+    "audit_timestamp",
+    "approved",
+    "societal_value_passed",
+    "defamation_flags",
+    "fair_use_audit",
+    "mandatory_edits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "script_id": {
+      "type": "string"
+    },
+    "audit_timestamp": {
+      "type": "string"
+    },
+    "approved": {
+      "type": "boolean"
+    },
+    "societal_value_passed": {
+      "type": "boolean"
+    },
+    "defamation_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["block_id", "flagged_text", "risk_level", "neutralized_rewrite", "verified_regulatory_source"],
+        "additionalProperties": false,
+        "properties": {
+          "block_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "flagged_text": {
+            "type": "string",
+            "minLength": 5
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": ["High", "Medium", "Low"]
+          },
+          "neutralized_rewrite": {
+            "type": "string",
+            "minLength": 10
+          },
+          "verified_regulatory_source": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "fair_use_audit": {
+      "type": "object",
+      "required": ["all_broll_open_source", "founder_portraits_static_slideshow", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "all_broll_open_source": {
+          "type": "boolean"
+        },
+        "founder_portraits_static_slideshow": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "mandatory_edits": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
+
