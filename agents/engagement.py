@@ -123,3 +123,4 @@ class EngagementAgent:
         path.write_text(model.model_dump_json(indent=2), encoding="utf-8")
         logger.info("Saved community pulse to %s", path)
         return str(path)
+

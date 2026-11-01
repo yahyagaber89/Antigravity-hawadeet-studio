@@ -1,0 +1,13 @@
+{
+  "script_id": "SCRIPT-PITCH-2026-SWVL",
+  "audit_timestamp": "2026-11-01T05:06:38.923892Z",
+  "approved": true,
+  "societal_value_passed": true,
+  "defamation_flags": [],
+  "fair_use_audit": {
+    "all_broll_open_source": true,
+    "founder_portraits_static_slideshow": true,
+    "notes": "All media prompts conform to educational Fair Use and Wikimedia public domain."
+  },
+  "mandatory_edits": []
+}

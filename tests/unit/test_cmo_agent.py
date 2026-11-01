@@ -38,3 +38,4 @@ def test_cmo_write_artifacts_and_competitor_report(tmp_path):
     assert Path(out_rep).exists()
     assert "تقرير استخبارات التسويق والتغليف التنافسي" in report
     assert "Al-Daheeh" in report
+

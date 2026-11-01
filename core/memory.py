@@ -151,3 +151,4 @@ class ChannelMemory:
         except Exception as e:
             # If corrupted, start clean
             self.documents = {}
+

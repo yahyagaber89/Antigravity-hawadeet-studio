@@ -69,3 +69,4 @@ Automated Video Production Studio/
 $env:PYTHONPATH="." ; $env:PYTHONIOENCODING="utf-8"
 .venv\Scripts\pytest
 ```
+

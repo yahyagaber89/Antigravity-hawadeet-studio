@@ -25,3 +25,4 @@ def test_cso_write_roadmap_artifact(tmp_path):
     saved = cso.write_strategic_roadmap(output_path=str(out_file), quarter="Q1-2027")
     assert Path(saved).exists()
     assert Path(saved).stat().st_size > 0
+

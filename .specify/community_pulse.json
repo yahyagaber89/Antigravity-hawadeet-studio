@@ -1,0 +1,69 @@
+{
+  "reporting_window": "2026-W44",
+  "sentiment_overview": {
+    "inspired_percent": 45.0,
+    "debating_percent": 30.0,
+    "confused_percent": 18.0,
+    "requesting_percent": 7.0,
+    "dominant_community_topic": "فهم اقتصاديات الوحدة وهوامش الربح التشغيلية"
+  },
+  "drafted_replies": [
+    {
+      "comment_id": "COMM-01",
+      "platform": "YouTube",
+      "commenter_name": "User_1",
+      "commenter_text": "هو إزاي شركة ناشئة مبيعاتها بتزيد وتفلس في نفس الوقت؟",
+      "draft_reply_arabic": "سؤال ممتاز جداً! السر في 'اقتصاديات الوحدة'... لما تكون تكلفة التوصيل أعلى من هامش الربح، كل عملية بيع زيادة بتكبر الخسارة مش العكس.",
+      "approved": false
+    },
+    {
+      "comment_id": "COMM-02",
+      "platform": "YouTube",
+      "commenter_name": "User_2",
+      "commenter_text": "هو إزاي شركة ناشئة مبيعاتها بتزيد وتفلس في نفس الوقت؟",
+      "draft_reply_arabic": "سؤال ممتاز جداً! السر في 'اقتصاديات الوحدة'... لما تكون تكلفة التوصيل أعلى من هامش الربح، كل عملية بيع زيادة بتكبر الخسارة مش العكس.",
+      "approved": false
+    },
+    {
+      "comment_id": "COMM-03",
+      "platform": "YouTube",
+      "commenter_name": "User_3",
+      "commenter_text": "هو إزاي شركة ناشئة مبيعاتها بتزيد وتفلس في نفس الوقت؟",
+      "draft_reply_arabic": "سؤال ممتاز جداً! السر في 'اقتصاديات الوحدة'... لما تكون تكلفة التوصيل أعلى من هامش الربح، كل عملية بيع زيادة بتكبر الخسارة مش العكس.",
+      "approved": false
+    },
+    {
+      "comment_id": "COMM-04",
+      "platform": "YouTube",
+      "commenter_name": "User_4",
+      "commenter_text": "هو إزاي شركة ناشئة مبيعاتها بتزيد وتفلس في نفس الوقت؟",
+      "draft_reply_arabic": "سؤال ممتاز جداً! السر في 'اقتصاديات الوحدة'... لما تكون تكلفة التوصيل أعلى من هامش الربح، كل عملية بيع زيادة بتكبر الخسارة مش العكس.",
+      "approved": false
+    },
+    {
+      "comment_id": "COMM-05",
+      "platform": "YouTube",
+      "commenter_name": "User_5",
+      "commenter_text": "هو إزاي شركة ناشئة مبيعاتها بتزيد وتفلس في نفس الوقت؟",
+      "draft_reply_arabic": "سؤال ممتاز جداً! السر في 'اقتصاديات الوحدة'... لما تكون تكلفة التوصيل أعلى من هامش الربح، كل عملية بيع زيادة بتكبر الخسارة مش العكس.",
+      "approved": false
+    }
+  ],
+  "ideation_seeds": [
+    {
+      "seed_id": "SEED-01",
+      "extracted_from_debate": "الخلط بين إجمالي حجم المعاملات (GMV) والإيرادات الحقيقية (Net Revenue)",
+      "suggested_short_concept": "شورت 45 ثانية: إزاي تفرق بين المبيعات الوهمية والإيرادات الحقيقية في شركتك؟"
+    },
+    {
+      "seed_id": "SEED-02",
+      "extracted_from_debate": "متى يجب أن توقف حرق الكاش في شركتك الناشئة؟",
+      "suggested_short_concept": "شورت 50 ثانية: قاعدة الـ 18 شهراً للنجاة من جفاف التمويل الاستثماري."
+    },
+    {
+      "seed_id": "SEED-03",
+      "extracted_from_debate": "كيف تقرأ ميزانية شركة تطرح أسهمها في البورصة؟",
+      "suggested_short_concept": "شورت 60 ثانية: 3 أرقام لازم تبص عليهم قبل ما تشتري سهم في أي اكتتاب."
+    }
+  ]
+}

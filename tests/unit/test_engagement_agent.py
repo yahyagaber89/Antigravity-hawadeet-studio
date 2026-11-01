@@ -31,3 +31,4 @@ def test_engagement_write_pulse_artifact(tmp_path):
     saved = agent.write_community_pulse(output_path=str(out_file), reporting_window="2026-W44")
     assert Path(saved).exists()
     assert Path(saved).stat().st_size > 0
+

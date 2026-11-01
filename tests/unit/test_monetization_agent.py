@@ -37,3 +37,4 @@ def test_monetization_write_campaign_artifact(tmp_path):
     saved = agent.write_monetization_campaign(output_path=str(out_file), campaign_id="MONET-2026-W44")
     assert Path(saved).exists()
     assert Path(saved).stat().st_size > 0
+

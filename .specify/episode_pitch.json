@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "channel": "Hawadeet Business",
   "season_theme": "Schools of Strategic Management",
-  "delivery_date": "2026-10-29",
+  "delivery_date": "2026-11-01",
   "proposed_pitches": [
     {
       "pitch_id": "PITCH-2026-SWVL",
@@ -21,7 +21,7 @@
         "host_expression_required": "Shocked",
         "arabic_text_hook": "لغز انهيار سويفل"
       },
-      "search_trend_score": 84,
+      "search_trend_score": 92,
       "research_data_availability": "High"
     }
   ]

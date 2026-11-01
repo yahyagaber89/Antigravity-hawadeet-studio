@@ -54,3 +54,4 @@ class ScriptwriterAgent:
             "kaizen_applied": bool(kaizen_directive),
             "script_text": response_text,
         }
+

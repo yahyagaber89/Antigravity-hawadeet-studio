@@ -53,3 +53,4 @@ class ResearchAgent:
             "search_references": search_res,
             "core_thesis": f"تحليل هيكلي لأزمة {company_name} المالية وسرعة استنزاف السيولة النقدية.",
         }
+

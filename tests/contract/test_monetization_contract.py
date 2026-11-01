@@ -57,3 +57,4 @@ def test_monetization_campaign_schema():
     assert model.campaign_id == "MONET-2026-W44"
     assert len(model.target_leads) == 3
     assert len(model.outreach_emails) == 3
+

@@ -36,3 +36,4 @@ def test_guardian_compliance_audit_report_schema():
     assert model.script_id == "SCRIPT-2026-SWVL"
     assert model.approved is False
     assert len(model.defamation_flags) == 1
+

@@ -53,3 +53,4 @@ class IdeationAgent:
                 "societal_value": "High - Macroeconomic education",
             })
         return topics
+

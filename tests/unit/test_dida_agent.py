@@ -71,3 +71,4 @@ def test_dida_voice_transcription():
     dida = DidaAgent()
     text = dida.transcribe_voice_note(b"fake_ogg_bytes")
     assert len(text) > 0
+

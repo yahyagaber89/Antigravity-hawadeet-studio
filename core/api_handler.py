@@ -53,6 +53,12 @@ class ModelTier(str, enum.Enum):
     FLASH = "gemini-1.5-flash"
 
 
+MODEL_ALIASES = {
+    "gemini-1.5-flash": "gemini-3.8-flash",
+    "gemini-1.5-pro": "gemini-3.1-pro-preview",
+}
+
+
 class RateLimitExceeded(Exception):
     """Raised when an API endpoint returns HTTP 429."""
     pass
@@ -143,7 +149,8 @@ class GeminiAPIHandler:
             return self._simulate_response(prompt, model, multimodal_parts)
 
         # 3. Build live REST payload
-        endpoint = f"{self.base_url}/{model}:generateContent?key={self.api_key}"
+        resolved_model = MODEL_ALIASES.get(model, model)
+        endpoint = f"{self.base_url}/{resolved_model}:generateContent?key={self.api_key}"
         parts: List[Dict[str, Any]] = [{"text": prompt}]
         if multimodal_parts:
             parts.extend(multimodal_parts)

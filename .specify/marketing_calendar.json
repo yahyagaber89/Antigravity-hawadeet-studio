@@ -1,0 +1,49 @@
+{
+  "campaign_week": "2026-W44",
+  "main_episode_title": "فخ اقتصاديات الوحدة | حواديت بيزنس",
+  "social_campaigns": [
+    {
+      "platform": "LinkedIn",
+      "post_format": "5_Slide_Carousel",
+      "content_copy": "خريطة فخ اقتصاديات الوحدة: لماذا تفشل أسرع الشركات نمواً عندما تتجاهل هوامش الربحية التشغيلية؟ تصفح الشرائح الخمسة للتعرف على التحليل الاستراتيجي بالأرقام.",
+      "hashtags": [
+        "#إدارة_أعمال",
+        "#ريادة_أعمال",
+        "#حواديت_بيزنس"
+      ],
+      "scheduled_timestamp": "2026-11-02T13:00:00Z",
+      "related_short_id": "SHORT_2"
+    },
+    {
+      "platform": "X_Twitter",
+      "post_format": "Thread",
+      "content_copy": "ثريد استراتيجي (1/5): كيف تحولت شركة ناشئة بمليار دولار إلى أزمة سيولة حادة في أقل من عام؟ إليك 5 أخطاء قاتلة في إدارة رأس المال:",
+      "hashtags": [
+        "#بيزنس",
+        "#اقتصاد",
+        "#حواديت_بيزنس"
+      ],
+      "scheduled_timestamp": "2026-11-02T13:00:00Z",
+      "related_short_id": "SHORT_2"
+    },
+    {
+      "platform": "Facebook",
+      "post_format": "Video_Teaser",
+      "content_copy": "الدرس الإداري الحاسم لكل رائد أعمال عربي: متتخدعش بأرقام النمو السريعة قبل ما تحسب تكلفة الوحدة الحقيقية! شاهد الفيديو القصير.",
+      "hashtags": [
+        "#حواديت_بيزنس",
+        "#يحيى"
+      ],
+      "scheduled_timestamp": "2026-11-03T13:00:00Z",
+      "related_short_id": "SHORT_3"
+    },
+    {
+      "platform": "Newsletter",
+      "post_format": "Deep_Dive_Essay",
+      "content_copy": "نشرة نهاية الأسبوع: قراءة نقدية معمقة في إفصاحات الشركات المقيدة ونماذج التوسع الإقليمي للمنصات الرقمية في الشرق الأوسط.",
+      "hashtags": [],
+      "scheduled_timestamp": "2026-11-05T08:00:00Z",
+      "related_short_id": "None"
+    }
+  ]
+}

@@ -58,3 +58,4 @@ def test_guardian_approves_rigorous_compliant_script(tmp_path):
     assert report.approved is True
     assert report.societal_value_passed is True
     assert len(report.defamation_flags) == 0
+

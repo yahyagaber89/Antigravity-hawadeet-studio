@@ -55,3 +55,4 @@ def test_cso_strategic_roadmap_schema():
     model = StrategicRoadmap.model_validate(payload)
     assert model.quarter == "Q1-2027"
     assert len(model.upcoming_strategic_initiatives) == 2
+

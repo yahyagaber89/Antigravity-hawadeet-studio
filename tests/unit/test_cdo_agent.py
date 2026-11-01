@@ -26,3 +26,4 @@ def test_cdo_write_and_format_dashboard(tmp_path):
     assert Path(out_md).exists()
     assert "لوحة القيادة الرقمية والأداء التحليلي" in dashboard
     assert "Al-Daheeh" in dashboard
+

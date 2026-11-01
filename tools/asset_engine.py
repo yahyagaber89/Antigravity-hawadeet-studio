@@ -159,3 +159,4 @@ def start_hawadeet_raw_observer(
     engine = AssetEngineObserver(watch_dir=watch_dir, output_dir=output_dir)
     engine.start()
     return engine
+

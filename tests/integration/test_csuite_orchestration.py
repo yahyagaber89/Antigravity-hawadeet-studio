@@ -64,3 +64,4 @@ def test_guardian_veto_halts_pipeline_on_defamation(orchestrator, tmp_path):
     report = orchestrator.guardian.audit_production_script(data, script_id="SCRIPT-TEST-RISK")
     assert report.approved is False
     assert len(report.defamation_flags) >= 1
+

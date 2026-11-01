@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime
 import logging
+import os
 import re
 import uuid
 from pathlib import Path
@@ -94,7 +95,7 @@ class DidaAgent:
             if "linkedin" in lower or "لينكد" in lower:
                 payload_params["priority_platform"] = "LinkedIn"
 
-        elif "cso" in lower or "استراتيجية" in lower or "roadmap" in lower or "خطة" in lower:
+        elif any(w in lower for w in ["cso", "استراتيجية", "roadmap", "خطة", "شركات", "مواضيع", "مواسم", "موسم", "أجنبية", "مصرية"]):
             target_agent = "CSO"
             payload_params["focus"] = "Strategic roadmap synthesis"
 

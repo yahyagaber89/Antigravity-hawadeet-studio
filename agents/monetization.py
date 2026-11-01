@@ -143,3 +143,4 @@ class MonetizationAgent:
         path.write_text(model.model_dump_json(indent=2), encoding="utf-8")
         logger.info("Saved monetization campaign to %s", path)
         return str(path)
+
