@@ -180,10 +180,10 @@ class CSOAgent:
                 },
             ],
             "year_1_okrs": {
-                "audience_growth": "بلوغ 500,000 مشترك نوعي على يوتيوب، و 150,000 متابع تنفيذي على لينكد إن.",
-                "retention_standard": "المحافظة على معدل إكمال ومشاهدة (APV) يتجاوز 55% لحلقات الماستركلاس الطويلة (25-30 دقيقة).",
-                "revenue_milestone": "تحقيق 250,000 دولار من عقود الرعاية المؤسسية B2B وعقود الاستشارات الاستراتيجية في التحول الرقمي.",
-                "societal_impact": "تمكين وتدريب 100,000 رائد أعمال ومدير تنفيذي عربي على أدوات الحوكمة والتحليل المالي المتقدم.",
+                "audience_growth": "بلوغ 35,000 إلى 50,000 مشترك نوعي عالي القيمة على يوتيوب، و 15,000 إلى 25,000 متابع تنفيذي على لينكد إن (التركيز على صناع القرار ورواد الأعمال لا الأرقام الجوفاء).",
+                "retention_standard": "المحافظة على معدل إكمال ومشاهدة (APV) يتجاوز 50% ومتوسط مدة مشاهدة 12-15 دقيقة لحلقات الماستركلاس الطويلة (25 دقيقة).",
+                "revenue_milestone": "تحقيق 25,000 إلى 40,000 دولار كبداية واقعية ومستدامة عبر 2-3 عقود رعاية B2B نوعية واستشارات استراتيجية في التحول الرقمي (إثبات جدوى النموذج).",
+                "societal_impact": "بناء مجتمع نخبوي تفاعلي يضم 10,000 رائد أعمال ومدير تنفيذي وطالب دراسات عليا في مصر والشرق الأوسط.",
             },
         }
         return master_strategy
@@ -228,9 +228,9 @@ class CSOAgent:
                 },
             ],
             "quarterly_okrs_and_revenue_targets": {
-                "audience_growth_okr": "Reach 500,000 subscribers and maintain 60% Average Percentage Viewed.",
-                "societal_reach_okr": "Empower 100,000 Arab entrepreneurs through MBA-level case breakdowns.",
-                "annual_revenue_target_usd": 250000.0,
+                "audience_growth_okr": "Reach 35,000 to 50,000 executive subscribers and maintain 50% Average Percentage Viewed.",
+                "societal_reach_okr": "Empower 10,000 Arab entrepreneurs through MBA-level case breakdowns.",
+                "annual_revenue_target_usd": 35000.0,
             },
             "the_kaizen_directive": {
                 "diagnosed_retention_issue": diagnosed_issue,
