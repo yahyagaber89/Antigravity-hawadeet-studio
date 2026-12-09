@@ -34,8 +34,11 @@ from tools.asset_engine import find_ffmpeg_executable
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_CHANNEL_VIDEOS_DIR = Path(
-    r"C:\Users\YahyaGaberTAQAHoldin\OneDrive - TAQA Arabia\AG Projects\Channel Videos"
+from core.cloud_env import resolve_cloud_path
+
+DEFAULT_CHANNEL_VIDEOS_DIR = resolve_cloud_path(
+    os.environ.get("HAWADEET_CHANNEL_VIDEOS_DIR"),
+    "media/raw_footage",
 )
 
 POSE_ARCHETYPES: Tuple[str, ...] = (

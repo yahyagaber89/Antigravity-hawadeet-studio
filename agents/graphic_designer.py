@@ -85,28 +85,15 @@ class GraphicDesignAgent:
         self.system_prompt = SYSTEM_PROMPT
 
     def _get_font(self, font_name: str, size: int) -> ImageFont.FreeTypeFont:
-        """Load preferred Windows font with fallback to default PIL font.
-        
-        Prioritizes Tahoma Bold and Arial Bold which have 100% complete Unicode
-        Presentation Forms-B mapping (zero missing glyphs / no tofu boxes).
-        """
-        candidates = [
-            f"C:\\Windows\\Fonts\\{font_name}",
-            "C:\\Windows\\Fonts\\majallab.ttf",
-            "C:\\Windows\\Fonts\\arialbd.ttf",
-            "C:\\Windows\\Fonts\\segoeuib.ttf",
-            "C:\\Windows\\Fonts\\tahomabd.ttf",
-            "C:\\Windows\\Fonts\\tahoma.ttf",
-            "C:\\Windows\\Fonts\\arial.ttf",
-            "C:\\Windows\\Fonts\\segoeui.ttf",
-        ]
-        for path in candidates:
-            if os.path.exists(path):
-                try:
-                    return ImageFont.truetype(path, size)
-                except Exception:
-                    continue
-        return ImageFont.load_default()
+        """Load preferred Arabic/Latin broadcast font across Cloud Linux and Windows."""
+        from core.cloud_env import load_pil_font
+
+        return load_pil_font(
+            size=size,
+            font_name=font_name,
+            bold="bd" in font_name.lower() or "black" in font_name.lower() or "bold" in font_name.lower(),
+            repo_root=self.repo_root,
+        )
 
     def render_master_thumbnail(
         self,

@@ -41,15 +41,9 @@ def get_arabic(text: str) -> str:
 
 
 def get_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
-    names = ["segoeuib.ttf", "arialbd.ttf", "majallab.ttf"] if bold else ["segoeui.ttf", "arial.ttf"]
-    for name in names:
-        path = f"C:/Windows/Fonts/{name}"
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size)
-            except Exception:
-                continue
-    return ImageFont.load_default()
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, bold=bold)
 
 
 def render_lower_third_frame(

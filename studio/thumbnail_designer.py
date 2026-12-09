@@ -60,19 +60,15 @@ def safe_ar(text: str) -> str:
 
 def get_bold_font(size: int) -> ImageFont.FreeTypeFont:
     """Load high-coverage bold font for crystal-clear readability."""
-    for fn in ["segoeuib.ttf", "arialbd.ttf", "majallab.ttf"]:
-        p = f"C:/Windows/Fonts/{fn}"
-        if os.path.exists(p):
-            return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, bold=True)
 
 
 def get_regular_font(size: int) -> ImageFont.FreeTypeFont:
-    for fn in ["segoeui.ttf", "arial.ttf", "majalla.ttf"]:
-        p = f"C:/Windows/Fonts/{fn}"
-        if os.path.exists(p):
-            return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, bold=False)
 
 
 # ---------------------------------------------------------

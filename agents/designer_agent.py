@@ -1490,13 +1490,10 @@ Ensure all Arabic hooks contain 2 to 4 words cleanly without quotes or decorativ
         rendered_slides: List[str] = []
         test_mode = bool(getattr(getattr(self.api_handler, "rate_limiter", None), "test_mode", False))
 
-        browser_candidates = [
-            Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-            Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
-            Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-            Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
-        ]
-        browser_exe = next((p for p in browser_candidates if p.exists()), None)
+        from core.cloud_env import find_browser_executable, install_bundled_fonts_to_user_fontconfig
+
+        install_bundled_fonts_to_user_fontconfig()
+        browser_exe = find_browser_executable()
 
         used_playwright = False
         if not test_mode and browser_exe is not None:

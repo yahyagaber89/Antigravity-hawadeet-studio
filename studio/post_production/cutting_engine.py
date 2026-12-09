@@ -15,13 +15,17 @@ import re
 import subprocess
 from pathlib import Path
 from typing import List, Optional, Tuple
-import numpy as np
+
+try:
+    import numpy as np
+except ImportError:
+    np = None  # type: ignore[assignment]
+
+from core.cloud_env import find_ffmpeg_executable
 
 logger = logging.getLogger("studio.post_production.cutting_engine")
 
-FFMPEG_BIN = "C:\\Users\\YahyaGaberTAQAHoldin\\AppData\\Local\\uv\\cache\\archive-v0\\OemFf09d9d4GQhqZ\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe"
-if not os.path.exists(FFMPEG_BIN):
-    FFMPEG_BIN = "ffmpeg"
+FFMPEG_BIN = find_ffmpeg_executable() or "ffmpeg"
 
 
 def detect_silence_segments(

@@ -18,8 +18,62 @@ import zipfile
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
-from watchdog.events import FileSystemEvent, FileSystemEventHandler
-from watchdog.observers import Observer
+import threading
+from dataclasses import dataclass
+
+try:
+    from watchdog.events import FileSystemEvent, FileSystemEventHandler
+    from watchdog.observers import Observer
+except ImportError:
+    @dataclass
+    class FileSystemEvent:  # type: ignore[no-redef]
+        src_path: str
+        is_directory: bool = False
+
+    class FileSystemEventHandler:  # type: ignore[no-redef]
+        def on_created(self, event: FileSystemEvent) -> None:
+            pass
+
+    class Observer:  # type: ignore[no-redef]
+        """Lightweight cross-platform polling observer fallback when watchdog is not installed."""
+
+        def __init__(self, poll_interval: float = 1.0) -> None:
+            self._watches: List[Tuple[Any, Path, bool]] = []
+            self._stop_event = threading.Event()
+            self._thread: Optional[threading.Thread] = None
+            self._poll_interval = poll_interval
+
+        def schedule(self, handler: Any, path: str, recursive: bool = False) -> None:
+            self._watches.append((handler, Path(path), recursive))
+
+        def start(self) -> None:
+            known = {
+                (idx, str(p)): None
+                for idx, (_, root, rec) in enumerate(self._watches)
+                if root.exists()
+                for p in (root.rglob("*") if rec else root.glob("*"))
+            }
+
+            def _loop() -> None:
+                while not self._stop_event.wait(self._poll_interval):
+                    for idx, (handler, root, rec) in enumerate(self._watches):
+                        if not root.exists():
+                            continue
+                        for p in (root.rglob("*") if rec else root.glob("*")):
+                            key = (idx, str(p))
+                            if key not in known:
+                                known[key] = None
+                                handler.on_created(FileSystemEvent(src_path=str(p), is_directory=p.is_dir()))
+
+            self._thread = threading.Thread(target=_loop, daemon=True)
+            self._thread.start()
+
+        def stop(self) -> None:
+            self._stop_event.set()
+
+        def join(self, timeout: Optional[float] = None) -> None:
+            if self._thread is not None:
+                self._thread.join(timeout=timeout)
 
 logger = logging.getLogger("studio.tools.asset_engine")
 
@@ -237,52 +291,17 @@ def start_hawadeet_raw_observer(
     return engine
 
 
-DEFAULT_READY_FOR_UPLOAD_DIR = Path(
-    r"C:\Users\YahyaGaberTAQAHoldin\OneDrive - TAQA Arabia\AG Projects\Channel Videos\Ready For Upload"
+from core.cloud_env import find_ffmpeg_executable as _cloud_find_ffmpeg, resolve_cloud_path
+
+DEFAULT_READY_FOR_UPLOAD_DIR = resolve_cloud_path(
+    os.environ.get("HAWADEET_READY_FOR_UPLOAD_DIR"),
+    "media/ready_for_upload",
 )
 
 
 def find_ffmpeg_executable() -> Optional[str]:
-    """Locate ffmpeg executable across env override, PATH, imageio_ffmpeg, and local uv cache."""
-    import glob
-
-    env_path = os.environ.get("FFMPEG_PATH")
-    if env_path and Path(env_path).exists():
-        return str(Path(env_path))
-
-    for name in ("ffmpeg", "ffmpeg.exe"):
-        found = shutil.which(name)
-        if found and Path(found).exists():
-            return found
-
-    try:
-        import imageio_ffmpeg  # type: ignore
-
-        exe = imageio_ffmpeg.get_ffmpeg_exe()
-        if exe and Path(exe).exists():
-            return exe
-    except Exception:
-        pass
-
-    uv_cache = Path.home() / "AppData" / "Local" / "uv" / "cache"
-    if uv_cache.exists():
-        fast_pattern = str(uv_cache / "archive-v0" / "*" / "Lib" / "site-packages" / "imageio_ffmpeg" / "binaries" / "ffmpeg*.exe")
-        matches = sorted(glob.glob(fast_pattern))
-        for m in matches:
-            if Path(m).exists():
-                return m
-        for p in uv_cache.rglob("ffmpeg*.exe"):
-            if p.is_file():
-                return str(p)
-
-    for candidate in (
-        Path(r"C:\ffmpeg\bin\ffmpeg.exe"),
-        Path(r"C:\Program Files\ffmpeg\bin\ffmpeg.exe"),
-    ):
-        if candidate.exists():
-            return str(candidate)
-
-    return None
+    """Locate ffmpeg executable across env override, PATH, imageio_ffmpeg, and local caches."""
+    return _cloud_find_ffmpeg()
 
 
 def extract_docx_text(docx_path: Union[str, Path]) -> str:

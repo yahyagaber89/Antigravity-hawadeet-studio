@@ -41,20 +41,10 @@ def safe_arabic(text: str) -> str:
 
 
 def get_arabic_font(size: int = 64) -> ImageFont.FreeTypeFont:
-    """Load bold Arabic font from system fonts."""
-    candidates = [
-        "C:\\Windows\\Fonts\\segoeuib.ttf",
-        "C:\\Windows\\Fonts\\arialbd.ttf",
-        "C:\\Windows\\Fonts\\tahomabd.ttf",
-        "C:\\Windows\\Fonts\\calibrib.ttf",
-    ]
-    for p in candidates:
-        if os.path.exists(p):
-            try:
-                return ImageFont.truetype(p, size=size)
-            except Exception:
-                pass
-    return ImageFont.load_default()
+    """Load bold Arabic font across Cloud Linux and Windows."""
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, bold=True)
 
 
 @dataclass

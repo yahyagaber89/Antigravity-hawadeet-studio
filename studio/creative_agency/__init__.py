@@ -11,13 +11,20 @@ Divides thumbnail production across 7 specialized micro-agents:
 7. AgencyArtCriticAgent  : Multimodal vision comparison + 168x94 mobile downscale squint test.
 """
 
-from studio.creative_agency.arabic_typographer import ArabicTypographerAgent
-from studio.creative_agency.art_critic import AgencyArtCriticAgent
-from studio.creative_agency.creative_director import CreativeDirectorAgent
-from studio.creative_agency.frame_harvester import FrameHarvesterAgent
-from studio.creative_agency.optical_compositor import OpticalCompositorAgent
-from studio.creative_agency.portrait_stylizer import PortraitStylizerAgent
-from studio.creative_agency.scene_painter import ScenePainterAgent
+from __future__ import annotations
+
+import importlib
+from typing import Any
+
+_EXPORT_MAP = {
+    "ArabicTypographerAgent": ("studio.creative_agency.arabic_typographer", "ArabicTypographerAgent"),
+    "AgencyArtCriticAgent": ("studio.creative_agency.art_critic", "AgencyArtCriticAgent"),
+    "CreativeDirectorAgent": ("studio.creative_agency.creative_director", "CreativeDirectorAgent"),
+    "FrameHarvesterAgent": ("studio.creative_agency.frame_harvester", "FrameHarvesterAgent"),
+    "OpticalCompositorAgent": ("studio.creative_agency.optical_compositor", "OpticalCompositorAgent"),
+    "PortraitStylizerAgent": ("studio.creative_agency.portrait_stylizer", "PortraitStylizerAgent"),
+    "ScenePainterAgent": ("studio.creative_agency.scene_painter", "ScenePainterAgent"),
+}
 
 __all__ = [
     "CreativeDirectorAgent",
@@ -28,3 +35,13 @@ __all__ = [
     "ArabicTypographerAgent",
     "AgencyArtCriticAgent",
 ]
+
+
+def __getattr__(name: str) -> Any:
+    if name in _EXPORT_MAP:
+        mod_name, attr_name = _EXPORT_MAP[name]
+        module = importlib.import_module(mod_name)
+        val = getattr(module, attr_name)
+        globals()[name] = val
+        return val
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -26,15 +26,9 @@ HIGHLIGHT_YELLOW = (254, 240, 138, 175)
 
 
 def get_mono_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    names = ["consolab.ttf", "courbd.ttf", "arialbd.ttf"] if bold else ["consola.ttf", "cour.ttf", "arial.ttf"]
-    for name in names:
-        path = f"C:/Windows/Fonts/{name}"
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size)
-            except Exception:
-                continue
-    return ImageFont.load_default()
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, bold=bold, mono=True)
 
 
 def render_forensic_document_frame(

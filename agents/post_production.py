@@ -27,19 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from core.api_handler import GeminiAPIHandler, ModelTier
 from core.brand_config import load_brand_identity
-from studio.post_production.chroma_keyer import (
-    despill_natural,
-    extract_alpha_matte,
-    render_keyed_frame,
-    export_transparent_alpha_frame,
-)
-from studio.post_production.color_grading import (
-    apply_3band_psf_deconvolution,
-    apply_teal_orange_split_toning,
-    apply_film_scurve_contrast,
-    apply_light_wrap,
-    grade_frame_unified,
-)
+from core.cloud_env import find_browser_executable, install_bundled_fonts_to_user_fontconfig, load_pil_font
 from studio.post_production.cutting_engine import (
     detect_silence_segments,
     compute_active_speech_intervals,
@@ -49,14 +37,31 @@ from studio.post_production.timeline_assembler import (
     FilmoraMultiTrackTimeline,
     render_master_composite_video,
 )
-from studio.post_production.broll_engine import BRollEngine, BRollClip
-from studio.motion.kinetic_captions import KineticCaptionsEngine
-from studio.motion.audio_visualizer import AudioVisualizerEngine
-from studio.post_production.el_daheeh_pipeline import (
-    ElDaheehPostProductionPipeline,
-    ElDaheehPipelineConfig,
-    align_episode_frame,
-)
+
+try:
+    from studio.post_production.chroma_keyer import (
+        despill_natural,
+        extract_alpha_matte,
+        render_keyed_frame,
+        export_transparent_alpha_frame,
+    )
+    from studio.post_production.color_grading import (
+        apply_3band_psf_deconvolution,
+        apply_teal_orange_split_toning,
+        apply_film_scurve_contrast,
+        apply_light_wrap,
+        grade_frame_unified,
+    )
+    from studio.post_production.broll_engine import BRollEngine, BRollClip
+    from studio.motion.kinetic_captions import KineticCaptionsEngine
+    from studio.motion.audio_visualizer import AudioVisualizerEngine
+    from studio.post_production.el_daheeh_pipeline import (
+        ElDaheehPostProductionPipeline,
+        ElDaheehPipelineConfig,
+        align_episode_frame,
+    )
+except ImportError:
+    pass
 
 logger = logging.getLogger("studio.agents.post_production")
 
@@ -183,15 +188,41 @@ class PostProductionAgent:
         api_handler: Optional[GeminiAPIHandler] = None,
         model: Optional[str] = None,
     ):
+        from studio.post_production.broll_engine import BRollEngine as _BRollEngine
+
         self.api_handler = api_handler or GeminiAPIHandler()
         # Strictly locked to ModelTier.PRO as requested
         self.model = model or os.getenv("POST_PRODUCTION_MODEL", ModelTier.PRO.value)
         self.system_prompt = POST_PRODUCTION_SYSTEM_PROMPT
         self.timeline_generator = FilmoraMultiTrackTimeline(fps=30)
-        self.broll_engine = BRollEngine()
-        self.captions_engine = KineticCaptionsEngine()
-        self.visualizer_engine = AudioVisualizerEngine()
-        self.el_daheeh_pipeline = ElDaheehPostProductionPipeline()
+        self.broll_engine = _BRollEngine()
+        self._captions_engine: Any = None
+        self._visualizer_engine: Any = None
+        self._el_daheeh_pipeline: Any = None
+
+    @property
+    def captions_engine(self) -> Any:
+        if self._captions_engine is None:
+            from studio.motion.kinetic_captions import KineticCaptionsEngine
+
+            self._captions_engine = KineticCaptionsEngine()
+        return self._captions_engine
+
+    @property
+    def visualizer_engine(self) -> Any:
+        if self._visualizer_engine is None:
+            from studio.motion.audio_visualizer import AudioVisualizerEngine
+
+            self._visualizer_engine = AudioVisualizerEngine()
+        return self._visualizer_engine
+
+    @property
+    def el_daheeh_pipeline(self) -> Any:
+        if self._el_daheeh_pipeline is None:
+            from studio.post_production.el_daheeh_pipeline import ElDaheehPostProductionPipeline
+
+            self._el_daheeh_pipeline = ElDaheehPostProductionPipeline()
+        return self._el_daheeh_pipeline
 
     def plan_post_production_workflow(
         self,
@@ -551,14 +582,9 @@ Output strictly valid JSON with keys:
         height: int = 1920,
         transparent: bool = False,
     ) -> bool:
-        """Render HTML5 RTL layout via Playwright Chromium/Edge (HarfBuzz native Arabic shaping)."""
-        browser_candidates = [
-            Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-            Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
-            Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-            Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
-        ]
-        browser_exe = next((p for p in browser_candidates if p.exists()), None)
+        """Render HTML5 RTL layout via Playwright Chromium/Chrome/Edge (HarfBuzz native Arabic shaping)."""
+        install_bundled_fonts_to_user_fontconfig()
+        browser_exe = find_browser_executable()
         try:
             from concurrent.futures import ThreadPoolExecutor
             from playwright.sync_api import sync_playwright
@@ -590,13 +616,8 @@ Output strictly valid JSON with keys:
 
     @staticmethod
     def _load_system_fallback_font(size: int):
-        """Fallback font loader using system OpenType fonts (never arabic_reshaper on Cairo-Black)."""
-        from PIL import ImageFont
-
-        for cand in (r"C:\Windows\Fonts\tahoma.ttf", r"C:\Windows\Fonts\segoeui.ttf"):
-            if Path(cand).exists():
-                return ImageFont.truetype(cand, size)
-        return ImageFont.load_default()
+        """Fallback font loader using cross-platform OpenType fonts."""
+        return load_pil_font(size=size, font_name="DejaVuSans.ttf", bold=False)
 
     @staticmethod
     def _parse_timestamp_seconds(ts: str) -> float:

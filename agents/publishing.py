@@ -14,7 +14,6 @@ import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from agents.designer_agent import DesignerAgent
 from studio.orchestrator.state_manager import StateManager
 from studio.utils.youtube_client import YouTubeClient
 
@@ -33,7 +32,24 @@ class PublishingAgent:
         self.state_manager = StateManager(state_file=state_file or (self.repo_root / ".specify" / "pipeline_state.json"))
         self.youtube_client = YouTubeClient()
         self.exports_dir = self.repo_root / "media" / "filmora_exports"
-        self.designer_agent = DesignerAgent()
+        self._designer_agent: Any = None
+
+    @property
+    def designer_agent(self) -> Any:
+        if self._designer_agent is None:
+            try:
+                from agents.designer_agent import DesignerAgent
+
+                self._designer_agent = DesignerAgent()
+            except ImportError:
+                from studio.orchestrator.pipeline import _HeadlessDesignerFallback
+
+                self._designer_agent = _HeadlessDesignerFallback()
+        return self._designer_agent
+
+    @designer_agent.setter
+    def designer_agent(self, value: Any) -> None:
+        self._designer_agent = value
 
     def compile_seo_payload(self, script_data: Dict[str, Any]) -> Dict[str, Any]:
         """Compile optimized title, description with dynamic narrative-act chapters, and Arabic tags."""
