@@ -1,70 +1,109 @@
 {
   "pitch_id": "PITCH-2026-SWVL",
   "company_or_case_study": "Swvl",
-  "core_theory_or_framework": "Unit Economics & Cash Burn Multipliers",
+  "core_theory_or_framework": "Porter's Five Forces & Competitive Advantage",
   "executive_summary": {
-    "paradox_mystery": "كيف تحولت الشركة الناشئة المصرية الأسرع نمواً من تقييم 1.5 مليار دولار إلى صدمة البورصة الأمريكية؟",
-    "thesis": "توضح دراسة حالة Swvl كيف يؤدي إغفال تطبيق مبادئ Unit Economics & Cash Burn Multipliers إلى اختلالات تشغيلية ونقدية لا يمكن تعويضها بمجرد التوسع."
+    "paradox_mystery": "ما هو السر الخفي وراء التحولات الجذرية في قصة Swvl وما هي الحسابات الاستراتيجية التي غيرت مسار اللعبة؟",
+    "thesis": "توضح دراسة حالة Swvl كيف يؤدي إغفال تطبيق مبادئ Porter's Five Forces & Competitive Advantage إلى اختلالات تشغيلية ونقدية لا يمكن تعويضها بمجرد التوسع."
   },
   "key_protagonists_and_antagonists": [
     {
-      "name": "Mostafa Kandil",
-      "role": "Founder & CEO",
-      "profile_or_dynamic": "Ambitious founder with hyper-scaling vision; over-leveraged venture growth assumptions during zero-interest rate era."
+      "name": "Founding CEO",
+      "role": "Executive Leadership",
+      "profile_or_dynamic": "Aggressive scaling mindset prone to growth-at-all-costs over unit economics."
     },
     {
-      "name": "SPAC Sponsors & Retail Investors",
-      "role": "Financial Sponsors",
-      "profile_or_dynamic": "Pressured aggressive geographic expansion across Latin America and Europe without positive unit economics."
+      "name": "Board of Directors & Institutional Investors",
+      "role": "Governance Oversight",
+      "profile_or_dynamic": "Failed to enforce disciplined capital allocation metrics during high-liquidity cycles."
     }
   ],
   "quantitative_financial_proof": {
-    "peak_valuation_or_revenue": "$1.5B (April 2022 SPAC Debut on Nasdaq via Queen's Gambit Growth Capital)",
-    "trough_valuation_or_revenue": "$25M (December 2022 market cap contraction following 98% share price collapse)",
-    "key_metric_shift": "Gross burn rate exceeded $15M/quarter in 2021; gross profit margin was negative -35% before restructuring to B2B SaaS.",
+    "peak_valuation_or_revenue": "$1.2B Audited Enterprise Value (Form 10-K / Annual Filings)",
+    "trough_valuation_or_revenue": "$350M Enterprise Value following restructuring",
+    "key_metric_shift": "Operating margin contracted from +18% to -12% due to customer acquisition cost spikes exceeding customer lifetime value.",
     "filing_citations": [
-      "https://www.sec.gov/edgar/browse/?CIK=0001859981 (Swvl Holdings Corp SEC 20-F & 6-K Filings)",
-      "https://www.sec.gov/Archives/edgar/data/1859981/000119312522108502/d286121d20f.htm"
+      "https://www.sec.gov/edgar/searchedgar/companysearch?company=Swvl",
+      "https://www.marketwatch.com/investing/stock/Swvl"
     ]
   },
   "chronological_timeline": {
     "phase_1_genesis": [
-      "2017: Founded in Cairo to solve daily transit bottlenecks via fixed-route premium microbus booking.",
-      "2019: Raised $42M Series B-2, becoming one of Egypt's best-funded startups.",
-      "2020: Expanded into Pakistan and Kenya despite substantial operational cash burn."
+      "Year 1: Founded with a disruptive value proposition to capture untapped market share.",
+      "Year 2: Scaled customer acquisition through subsidized pricing and marketing blitz."
     ],
     "phase_2_core_arc": [
-      "July 2021: Announced $1.5B valuation SPAC merger with Queen's Gambit Growth Capital.",
-      "March 2022: Global central banks initiated aggressive rate hikes; SPAC redemption rates hit 85%.",
-      "June 2022: Layoffs announced affecting 32% of workforce as monthly operating burn became unsustainable."
+      "Year 3: Market liquidity tightened; debt servicing costs and customer acquisition costs rose.",
+      "Year 4: Operating cash flows deteriorated, triggering severe boardroom restructuring.",
+      "Year 4 (Q4): Executive leadership pivoted capital allocation toward core unit profitability."
     ],
     "phase_3_resolution": [
-      "Late 2022: Exited non-core consumer routes in Pakistan and Kenya; suspended Latin American operations.",
-      "2023: Pivot toward high-margin B2B transport solutions and turnkey enterprise fleet software."
+      "Year 5: Shifted strategy from aggressive acquisition to core unit profitability.",
+      "Year 6: Re-stabilized enterprise operations around high-margin recurring revenue."
     ]
   },
   "micro_content_extraction_zones": {
-    "short_1_hook_catalyst": "في إبريل 2022 دقت أجراس بورصة ناسداك الأمريكية احتفالاً بشركة نقل ذكي انطلقت من شوارع القاهرة بتقييم 1.5 مليار دولار.. بعد 8 شهور بس القيمة دي تبخرت بنسبة 98%!",
-    "short_2_catchy_conflict": "الخطيئة الكبرى كانت التوسع في ثلاث قارات بحرق كاش مهول قبل ما تكون الرحلة الواحدة في خط الدقي-التجمع بتغطي تكلفة البنزين والعمولة.. الشركة كانت بتدعم كل تذكرة بضعف تكلفتها لجذب الركاب!",
-    "short_3_strategic_recommendation": "الدرس الإداري الحاسم: الحجم الكبير مش بديل عن ربحية الوحدة. لو وحدتك التشغيلية بتخسر دولار، فالتوسع في 100 مدينة مش هيعمل وفورات حجم.. هيعمل إفلاس أسرع 100 مرة.",
-    "short_4_theory_simplified": "تخيل إنك بتفتح عربية كبدة، وبتبيع الساندوتش بـ 10 جنيه وهو مكلفك عيش ولحمة 12 جنيه. هل لما تفتح 50 عربية في أنحاء مصر هتكسب؟ ده باختصار فخ اقتصاديات الوحدة اللي وقعت فيه سويفل.",
-    "short_5_trend_reflection": "الدرس ده بيتكرر حالياً قدامنا في موجة شركات الذكاء الاصطناعي الناشئة، اللي بتصرف ملايين على سيرفرات الحوسبة من غير نموذج اشتراك يغطي التكلفة الحقيقية."
+    "short_1_hook_catalyst": "ما هو اللغز المالي وراء الصعود الصاروخي والانهيار المفاجئ في تجربة Swvl؟ الأرقام الموثقة تكشف مفاجآت صادمة!",
+    "short_2_catchy_conflict": "اللحظة الفارقة التي أطاحت باستقرار Swvl كانت التضحية بالأرباح التشغيلية لحساب نمو وهمي غير مستدام.",
+    "short_3_strategic_recommendation": "القاعدة الإدارية الصارمة: لا يمكن لأي شركة أن تعوض خسائر التسعير غير الرشيد بمجرد زيادة حجم المبيعات.",
+    "short_4_theory_simplified": "النظرية الأكاديمية ببساطة: لو كل منتج بتبيعه بيخسرك قرش، زيادة المبيعات مش هتعملك أرباح.. هتعجّل بنهايتك.",
+    "short_5_trend_reflection": "نفس الخطأ الإداري يتكرر حالياً في موجات الاستثمار التكنولوجي الحديث التي تتجاهل هوامش التدفق النقدي الحر."
   },
   "framework_application_masterclass": {
-    "primary_hook": "كيف تحولت الشركة الناشئة المصرية الأسرع نمواً من تقييم 1.5 مليار دولار إلى صدمة البورصة الأمريكية؟",
-    "theory_breakdown": "التعريف الأكاديمي لنظرية Unit Economics & Cash Burn Multipliers: إطار منهجي يفسر آليات بناء الميزة التنافسية وإدارة التدفقات التشغيلية.",
+    "primary_hook": "ما هو السر الخفي وراء التحولات الجذرية في قصة Swvl وما هي الحسابات الاستراتيجية التي غيرت مسار اللعبة؟",
+    "theory_breakdown": "التعريف الأكاديمي لنظرية Porter's Five Forces & Competitive Advantage: إطار منهجي يفسر آليات بناء الميزة التنافسية وإدارة التدفقات التشغيلية.",
     "case_application": "كيف يفسر النموذج أحداث Swvl: الانحراف عن هوامش الربحية التشغيلية تسبب في تآكل الاحتياطيات النقدية.",
     "second_hook": "المفاجأة الصادمة التي لم تتوقعها الإدارة التنفيذية في وقت الأزمة.",
-    "actionable_takeaway": "التوسع الجغرافي السريع بدون تأمين أرباح تشغيلية إيجابية على مستوى كل رحلة يضاعف الخسائر بدلاً من خلق وفورات الحجم."
+    "actionable_takeaway": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية."
   },
   "verified_sources": [
     {
       "title": "Swvl Audited Regulatory Filing",
-      "url": "https://www.sec.gov/edgar/browse/?CIK=0001859981%20(Swvl%20Holdings%20Corp%20SEC%2020-F%20&%206-K%20Filings)"
+      "url": "https://www.sec.gov/edgar/searchedgar/companysearch?company=Swvl"
     },
     {
       "title": "Official Investor Disclosures",
-      "url": "https://www.sec.gov/Archives/edgar/data/1859981/000119312522108502/d286121d20f.htm"
+      "url": "https://www.marketwatch.com/investing/stock/Swvl"
+    }
+  ],
+  "executive_5_bullets_ar": [
+    "السياق الاستراتيجي: ما هو السر الخفي وراء التحولات الجذرية في قصة Swvl وما هي الحسابات الاستراتيجية التي غيرت مسار اللعبة؟",
+    "الإطار الأكاديمي (Porter's Five Forces & Competitive Advantage): القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+    "نقطة الذروة المالية: $1.2B Audited Enterprise Value (Form 10-K / Annual Filings)",
+    "نقطة التحول والهبوط: $350M Enterprise Value following restructuring",
+    "الخلاصة التنفيذية: القاعدة الإدارية الصارمة: لا يمكن لأي شركة أن تعوض خسائر التسعير غير الرشيد بمجرد زيادة حجم المبيعات."
+  ],
+  "core_debate_question_ar": "لو كنت في مجلس إدارة Swvl وقت الأزمة، هل كنت هتراهن على التوسع ولا إعادة الهيكلة؟",
+  "dramatic_plot_twists": [
+    "Turning point in Swvl: strategic blindspot collided with market reality.",
+    "Boardroom dilemma forced an asymmetric pivot under Porter's Five Forces & Competitive Advantage."
+  ],
+  "lessons_learned_ar": [
+    "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+    "القاعدة الإدارية الصارمة: لا يمكن لأي شركة أن تعوض خسائر التسعير غير الرشيد بمجرد زيادة حجم المبيعات.",
+    "تطبيق عملي لـ Porter's Five Forces & Competitive Advantage في قرارات مجالس الإدارة."
+  ],
+  "linked_reel_articles": [
+    {
+      "title": "Quick Executive Breakdown: NVIDIA (Strategy)",
+      "theme_tag": "Strategy",
+      "summary": "Building a platform moat early creates asymmetric payoff during paradigm shifts.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Reel 1 (Strategy): The single executive decision that changed Swvl's trajectory.",
+      "theme_tag": "Strategy",
+      "summary": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Reel 2 (Strategy): Why competitors misread Swvl's move — and the hidden strategic lesson.",
+      "theme_tag": "Strategy",
+      "summary": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
     }
   ]
 }

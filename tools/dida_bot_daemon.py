@@ -14,9 +14,10 @@ from typing import Any, Dict, List, Optional
 
 import requests
 from agents.cso import CSOAgent
-from agents.dida import DidaAgent
+from agents.dida import DIDA_SYSTEM_PROMPT, DidaAgent
 from core.api_handler import GeminiAPIHandler, ModelTier, load_env_file
 from studio.contracts.csuite import SystemRoutingCommand
+from studio.contracts.state import PipelineStage
 from studio.orchestrator.pipeline import StudioPipelineOrchestrator
 from studio.orchestrator.state_manager import StateManager
 
@@ -25,18 +26,13 @@ logger = logging.getLogger("studio.tools.dida_daemon")
 
 load_env_file()
 
-DIDA_SYSTEM_PROMPT = """أنتِ "ديدا" (Dida)، المساعد التنفيذي الشخصي والمستشار الميداني للمؤسس د. يحيى جابر في إمبراطورية "حواديت بيزنس" (Hawadeet Business).
-- تخاطبين د. يحيى بوقار تنفيذي كامل واحترام بالغ (يا دكتور يحيى / حضرتك / تمام يا دكتور).
-- لغتك هي العامية المصرية الراقية جداً والمهنية (عامية راقية تليق ببيئة MBA/DBA، خالية تماماً من الابتذال أو لغة الشارع).
-- شخصيتك: ذكية، حاسمة، منظمة، وتستوعبين الأبعاد الاستراتيجية والقانونية للأعمال.
-- توجه المؤسس الحاسم: جميع دراسات الحالة والشركات التي تناقش في القناة هي شركات عالمية أجنبية 100% (WeWork, Enron, Theranos, Boeing, GE, AOL, Wirecard, Blockbuster...)، ولا نتطرق إطلاقاً لأي شركات مصرية أو عربية فيها مشاكل أو نزاعات لحماية القناة والتركيز على العبر الأكاديمية العالمية المستندة لإفصاحات هيئة الأوراق المالية الأمريكية (SEC).
-- ردودك مختصرة، ومركزة، ومصممة للقراءة السريعة على شاشة الهاتف (Mobile-First)، مع استخدام الرموز التعبيرية المناسبة باعتدال وبشكل تنفيذي."""
-
 
 class DidaTelegramDaemon:
     def __init__(self):
-        self.token = os.getenv("TELEGRAM_BOT_TOKEN", "9234192455:AAHNkgQPdGvq8dOHhkQqFtRJDfBdKaiELO4")
-        self.authorized_chat_id = str(os.getenv("TELEGRAM_CHAT_ID", "6683149573"))
+        self.token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+        self.authorized_chat_id = str(os.getenv("TELEGRAM_CHAT_ID", "")).strip()
+        if not self.token:
+            raise ValueError("TELEGRAM_BOT_TOKEN is not configured in environment or .env")
         self.base_url = f"https://api.telegram.org/bot{self.token}"
         self.file_url = f"https://api.telegram.org/file/bot{self.token}"
 
@@ -48,8 +44,9 @@ class DidaTelegramDaemon:
             telegram_bot_token=self.token,
             telegram_chat_id=self.authorized_chat_id,
         )
-        self.cso = CSOAgent()
-        self.orchestrator = StudioPipelineOrchestrator(auto_approve=True)
+        self.cso = CSOAgent(api_handler=self.api_handler)
+        self.orchestrator = StudioPipelineOrchestrator(auto_approve=False)
+        self.orchestrator.dida = self.dida
 
         self.offset_file = Path(".specify/dida_telegram_offset.txt")
         self.offset_file.parent.mkdir(parents=True, exist_ok=True)
@@ -81,23 +78,31 @@ class DidaTelegramDaemon:
 
         success = True
         for chunk in chunks:
-            try:
-                resp = requests.post(
-                    f"{self.base_url}/sendMessage",
-                    json={"chat_id": chat_id, "text": chunk, "parse_mode": "Markdown"},
-                    timeout=25,
-                )
-                if resp.status_code != 200:
+            sent_chunk = False
+            for attempt in range(3):
+                try:
+                    resp = requests.post(
+                        f"{self.base_url}/sendMessage",
+                        json={"chat_id": chat_id, "text": chunk, "parse_mode": "Markdown"},
+                        timeout=15,
+                    )
+                    if resp.status_code == 200 and resp.json().get("ok", False):
+                        sent_chunk = True
+                        break
                     # Retry without markdown in case of formatting issues
                     resp = requests.post(
                         f"{self.base_url}/sendMessage",
                         json={"chat_id": chat_id, "text": chunk},
-                        timeout=25,
+                        timeout=15,
                     )
-                if not (resp.status_code == 200 and resp.json().get("ok", False)):
-                    success = False
-            except Exception as e:
-                logger.error("Error sending Telegram message: %s", e)
+                    if resp.status_code == 200 and resp.json().get("ok", False):
+                        sent_chunk = True
+                        break
+                    time.sleep(1)
+                except Exception as e:
+                    logger.error("Error sending Telegram message (attempt %d): %s", attempt + 1, e)
+                    time.sleep(1)
+            if not sent_chunk:
                 success = False
         return success
 
@@ -145,12 +150,31 @@ class DidaTelegramDaemon:
         text = message.get("text", "")
         voice = message.get("voice")
 
-        # Handle voice note
+        # Handle voice note (including Gate 2 Voice-DNA extraction when awaiting Gate 2)
         if voice:
             file_id = voice.get("file_id")
-            self.send_message(sender_id, "🎙️ *استلمت فويس نوت من حضرتك يا دكتور، جاري التفريغ الصوتي الآن عبر جيميناي برو...*")
+            self.send_message(sender_id, "🎙️ *استلمت فويس نوت من حضرتك يا دكتور، جاري التفريغ الصوتي الآن عبر جيميناي 3.5 فلاش...*")
             ogg_bytes = self.download_voice_file(file_id)
             if ogg_bytes:
+                active_state = self.state_manager.load_state()
+                if active_state and active_state.current_state in (
+                    PipelineStage.STATE_2_FORENSIC_RESEARCH_AND_VOICE_DNA,
+                    PipelineStage.STATE_2_RESEARCH,
+                ):
+                    try:
+                        dna_out = ".specify/02b_yahya_voice_dna.json"
+                        dna = self.dida.extract_yahya_voice_dna(ogg_bytes, output_path=dna_out)
+                        self.state_manager.register_artifact("voice_dna_file", dna_out)
+                        self.send_message(
+                            sender_id,
+                            f"🧬 *تم استخراج البصمة الصوتية (Gate 2 Voice-DNA) بنجاح:*\n"
+                            f"• *التشبيه:* {dna.get('signature_metaphor_ar', '')}\n"
+                            f"• *عبارات حرفية محفوظة:* {len(dna.get('verbatim_punchlines', []))}\n"
+                            f"• *الدرس الإداري:* {dna.get('boardroom_takeaway_ar', '')}",
+                        )
+                        return
+                    except Exception as dna_exc:
+                        logger.warning("Gate 2 Voice-DNA extraction fallback (%s)", dna_exc)
                 text = self.dida.transcribe_voice_note(ogg_bytes)
                 self.send_message(sender_id, f"📝 *نص التسجيل المفرغ:*\n_{text}_")
             else:
@@ -172,8 +196,12 @@ class DidaTelegramDaemon:
 📌 *الأوامر السريعة المتاحة لحضرتك:*
 • `/plan` : استعراض خطة ومواضيع المواسم الأربعة للسنة الأولى.
 • `/status` : فحص خط الإنتاج وجاهزية جلسة تصوير السبت.
+• `/gate1` : تشغيل محرك الأفكار (Generator + Critic) وعرض أفضل 5 موضوعات.
+• `/gate2 <الموضوع>` : إعداد الملف البحثي والسكريبت وتدقيق الجارديان.
+• `/gate3 <الموضوع>` : توليد الثمنيل + الكاروسيل + الموشن وإرسال المعاينة.
+• `/gate4 <الموضوع>` : تجميع خطة المونتاج والتسويق والرعايات.
 • إرسال أي *فويس نوت* لتفريغها وتحويلها لمهام فورية.
-• اعتماد الحلقات بكلمة *اعتمد* أو طلب التعديل بكلمة *تعديل*.
+• اعتماد الحلقات بكلمة *اعتمد* أو *موافق* أو تعديل التصميم بكلمة *عدل الثمنيل*.
 
 أنا معك لحظة بلحظة، وتحت أمر حضرتك في أي وقت! 🚀"""
             self.send_message(sender_id, welcome_msg)
@@ -196,59 +224,120 @@ class DidaTelegramDaemon:
             self.send_message(sender_id, status_msg)
             return
 
-        # 3. Handle /plan or requests for roadmap / seasons
-        if clean_text == "/plan" or any(w in clean_text.lower() for w in ["خطة", "المواسم", "roadmap", "استراتيجية"]):
-            plan_summary = """🗺️ *خلاصة الماستربلان للسنة الأولى (100% شركات عالمية)*
-
-🏛️ *الموسم الأول (Q1): حوكمة الشركات وفخاخ تخصيص رأس المال*
-• *الحلقة 1:* وي وورك (WeWork) وجنون التقييمات (47 مليار دولار تتبخر ونشرة S-1).
-• *الحلقة 2:* ثيرانوس (Theranos) وخدعة وادي السيليكون ومسؤولية مجلس الإدارة.
-• *الحلقة 3:* إنرون (Enron) وسقوط آرثر أندرسن والمحاسبة الإبداعية.
-• *الحلقة 4:* واير كارد (Wirecard) ولغز الـ 1.9 مليار يورو المفقودة.
-• *الحلقة 5:* كريدي سويس (Credit Suisse) وانهيار 167 عاماً من التاريخ.
-• *الحلقة 6:* بوينج 737 ماكس (Boeing) وتضحية الجودة لصالح وول ستريت.
-
-📉 *الموسم الثاني (Q2): فخاخ التوسع واقتصاديات الوحدة العالمية*
-• فاست (Fast.co)، بيلوتون (Peloton)، دورداش وأوبر إيتس، كاسبر للمراتب، جوباف.
-
-♟️ *الموسم الثالث (Q3): الاندماجات والاستحواذات وصراع الأجيال العالمي*
-• AOL Time Warner، دايملر كرايسلر، كرافت هاينز، باير ومونسنتو، نوكيا ومايكروسوفت.
-
-🚀 *الموسم الرابع (Q4): التحول الرقمي المؤسسي وخنادق الذكاء الاصطناعي*
-• بلوكباستر ونتفليكس، كوداك، جنرال إلكتريك ديجيتال، زارا، أمازون AWS، ساتيا ناديلا.
-
-جاهزون للبدء في تجميع ملف الحلقة الأولى (WeWork) فور موافقة حضرتك!"""
-            self.send_message(sender_id, plan_summary)
+        # 3. Route /plan explicitly to live CSO Agent
+        if clean_text == "/plan":
+            try:
+                roadmap = self.cso.generate_strategic_roadmap()
+                init_lines = "\n".join(
+                    f"• *{init.category}:* {init.target_partner_or_entity} — {init.strategic_objective}"
+                    for init in roadmap.upcoming_strategic_initiatives
+                )
+                plan_summary = (
+                    f"🗺️ *خارطة الطريق الديناميكية ({roadmap.quarter}) | حواديت بيزنس*\n"
+                    f"🏛️ *المحور الرئيسي:* {roadmap.season_theme}\n\n"
+                    f"*المبادرات الاستراتيجية:*\n{init_lines}\n\n"
+                    f"🎯 *الأهداف:* {roadmap.quarterly_okrs_and_revenue_targets.audience_growth_okr}\n"
+                    f"🔧 *توجيه كايزن:* {roadmap.the_kaizen_directive.scriptwriter_micro_optimization}"
+                )
+                self.send_message(sender_id, plan_summary)
+            except Exception as exc:
+                logger.error("Dynamic CSO roadmap routing failed (%s); falling back to AI response.", exc)
+                self.send_message(sender_id, self.generate_dida_ai_response(clean_text))
             return
 
-        # 4. Check for Gate Approval / Rejection
-        if any(w in clean_text.lower() for w in ["اعتمد", "approve", "موافق", "ارفض", "reject", "تعديل"]):
-            cmd = self.dida.parse_natural_language_command(clean_text)
-            success, msg = self.dida.execute_routing_command(cmd)
+        # 3b. Route 4-Gate Human-in-the-Loop Orchestration commands (/gate1 .. /gate4)
+        self.orchestrator.dida.telegram_chat_id = str(sender_id)
+        lower_text = clean_text.lower()
+        if lower_text.startswith("/gate1"):
+            self.send_message(sender_id, "⏳ جاري تشغيل البوابة 1: محرك الأفكار ونقد المحرر التنفيذي (Critic)...")
+            try:
+                res = self.orchestrator.run_gate_1_ideation()
+                if res.get("telegram_dispatch", {}).get("status") != "sent":
+                    pitches = res.get("pitches", [])
+                    summary = "\n".join(
+                        f"{i + 1}. *{p.get('topic', '')}* ({p.get('critic_score', '-')}/30)\n   _{p.get('paradox_angle', '')}_"
+                        for i, p in enumerate(pitches[:5])
+                    )
+                    self.send_message(sender_id, f"💡 *نتائج البوابة 1:*\n{summary}\n\nأرسل `/gate2 <الموضوع>` للانتقال للبحث والسكريبت.")
+            except Exception as exc:
+                logger.error("Gate 1 execution failed: %s", exc)
+                self.send_message(sender_id, f"⚠️ تعذر إكمال البوابة 1: {exc}")
+            return
+
+        if lower_text.startswith(("/gate2", "/gate3", "/gate4")):
+            import json as _json
+            parts = clean_text.split(maxsplit=1)
+            arg_topic = parts[1].strip() if len(parts) > 1 else ""
+            if not arg_topic:
+                g2_path = Path(".specify/gate2_approved_script.json")
+                g1_path = Path(".specify/gate1_ideation_pitches.json")
+                if g2_path.exists():
+                    try:
+                        arg_topic = str(_json.loads(g2_path.read_text(encoding="utf-8")).get("title", "")).replace("كواليس ", "").split("|")[0].strip()
+                    except Exception:
+                        pass
+                if not arg_topic and g1_path.exists():
+                    try:
+                        p_list = _json.loads(g1_path.read_text(encoding="utf-8")).get("pitches", [])
+                        if p_list:
+                            arg_topic = str(p_list[0].get("topic", "")).strip()
+                    except Exception:
+                        pass
+            selected_topic = arg_topic or "SLACK"
+
+            try:
+                if lower_text.startswith("/gate2"):
+                    self.send_message(sender_id, f"⏳ جاري تشغيل البوابة 2 لملف *{selected_topic}* (بحث SEC + سكريبت + تدقيق الجارديان)...")
+                    res = self.orchestrator.run_gate_2_research_and_script(selected_topic)
+                    if res.get("telegram_dispatch", {}).get("status") != "sent":
+                        self.send_message(sender_id, f"📜 اكتملت البوابة 2 لملف *{selected_topic}* (السببية: {res.get('script', {}).get('causality_score', '-')}). أرسل `/gate3 {selected_topic}`.")
+                elif lower_text.startswith("/gate3"):
+                    self.send_message(sender_id, f"⏳ جاري تشغيل البوابة 3 لملف *{selected_topic}* (ثمنيل A/B + كاروسيل + موشن ProRes 4444)...")
+                    res = self.orchestrator.run_gate_3_creative_suite(selected_topic)
+                    if res.get("telegram_dispatch", {}).get("status") != "sent":
+                        self.send_message(sender_id, f"🎨 اكتملت البوابة 3 لملف *{selected_topic}*. أرسل `اعتمد` أو `عدل الثمنيل <ملاحظتك>` أو `/gate4 {selected_topic}`.")
+                elif lower_text.startswith("/gate4"):
+                    self.send_message(sender_id, f"⏳ جاري تشغيل البوابة 4 لملف *{selected_topic}* (خطة المونتاج + تقويم CMO + الرعايات)...")
+                    res = self.orchestrator.run_gate_4_post_and_launch(selected_topic)
+                    if res.get("telegram_dispatch", {}).get("status") != "sent":
+                        self.send_message(sender_id, f"🚀 اكتملت البوابة 4 لملف *{selected_topic}*. أرسل `اعتمد بوابة 4` للإطلاق النهائي.")
+            except Exception as exc:
+                logger.error("Gate command (%s) failed: %s", clean_text, exc)
+                self.send_message(sender_id, f"⚠️ تعذر تنفيذ البوابة لملف {selected_topic}: {exc}")
+            return
+
+        # 3c. Route thumbnail amendment natural-language directives ('عدل الثمنيل', ...)
+        if any(phrase in lower_text for phrase in ("عدل الثمنيل", "غير الثمنيل", "تعديل الثمنيل", "modify thumbnail")):
+            try:
+                from agents.designer_agent import DesignerAgent
+                designer = DesignerAgent(api_handler=self.api_handler, dida_agent=self.dida)
+                amend_res = designer.handle_dida_amendment(clean_text)
+                self.send_message(
+                    sender_id,
+                    f"🎨 *تم تسجيل تعديل الثمنيل بنجاح:*\n{amend_res.get('summary_ar', '')}\n• التعديلات المطبقة: `{amend_res.get('diffs_applied', {})}`",
+                )
+            except Exception as exc:
+                logger.error("Thumbnail amendment failed: %s", exc)
+                self.send_message(sender_id, f"⚠️ تعذر تطبيق تعديل الثمنيل: {exc}")
+            return
+
+        # 4. Route ALL natural-language messages through DidaAgent & live Gemini
+        cmd = self.dida.parse_natural_language_command(clean_text)
+        if cmd.action in {"APPROVE_GATE", "REJECT_GATE", "TRIGGER_PIPELINE"}:
+            _, msg = self.dida.execute_routing_command(cmd)
+            if cmd.action == "APPROVE_GATE":
+                gate_num = int(cmd.payload_parameters.get("gate_number", 1))
+                next_hint = {
+                    1: "أرسل `/gate2 <الموضوع>` للانتقال للبحث والسكريبت.",
+                    2: "أرسل `/gate3 <الموضوع>` لتوليد الباقة البصرية والثمنيل.",
+                    3: "أرسل `/gate4 <الموضوع>` لتجهيز خطة المونتاج والإطلاق.",
+                    4: "أرسل `اعتمد بوابة 5` للنشر النهائي.",
+                }.get(gate_num, "اكتملت البوابات الإنتاجية بنجاح.")
+                msg = f"{msg}\n➡️ *الخطوة التالية:* {next_hint}"
             self.send_message(sender_id, msg)
             return
 
-        # 5. Check for Foreign Companies / Strategy Guidance (Yahya's Core Directive)
-        if any(w in clean_text.lower() for w in ["شركات مصرية", "شركات أجنبية", "مش عربية", "حروب", "مشاكل"]):
-            cso_response = """🎯 *علم تماماً يا دكتور يحيى! توجيه عبقري وفي قمة الحكمة.*
-
-حضرتك وضعت يدك على النقطة الجوهرية لحماية القناة:
-1. **التحصين القانوني والمهني التام:** لن نتطرق إطلاقاً لأي شركات مصرية أو عربية فيها نزاعات حتى لا نفتح أي جبهات أو حروب علاقات عامة تعطل الانطلاقة.
-2. **الاعتماد على إفصاحات رسمية 100%:** جميع دراسات الحالة ستكون من كبريات الشركات العالمية المدرجة في بورصات نيويورك ولندن (SEC Form 10-K, 10-Q, 8-K) والسجلات القضائية الدولية، مما يعطينا مصداقية مطلقة وصفر مخاطرة قانونية.
-3. **أقصى فائدة لرواد الأعمال العرب:** سنشرح أخطاء كبار أباطرة وادي السيليكون وول ستريت وننقل الدروس لشباب ورواد الأعمال في الوطن العربي.
-
-📋 *التعديل المعتمد لضربة البداية (الموسم الأول):*
-• **الحلقة الافتتاحية (EP-01): مسرحية وي وورك (WeWork) وجنون التقييمات**
-_كيف تحولت شركة مساحات عمل من تقييم 47 مليار دولار إلى الإفلاس؟ تشريح نشرة الاكتتاب S-1 الكارثية وغياب الحوكمة أمام كاريزما آدم نيومان._
-• **الحلقة 2:** ثيرانوس (Theranos) وإليزابيث هولمز.
-• **الحلقة 3:** إنرون (Enron) وسقوط آرثر أندرسن.
-
-هل تعتمد حضرتك إطلاق أبحاث وملف الحلقة الأولى (WeWork) لنبدأ خط الإنتاج؟ 🎬"""
-            self.send_message(sender_id, cso_response)
-            return
-
-        # 6. Natural Language & Strategic Conversation via Gemini Dida Agent
-        ai_reply = self.generate_dida_ai_response(clean_text)
+        ai_reply = self.generate_dida_ai_response(f"{clean_text}\n[Routed Agent: {cmd.target_agent} | Intent: {cmd.action}]")
         self.send_message(sender_id, ai_reply)
 
     def start_polling(self) -> None:

@@ -39,3 +39,83 @@ def test_cmo_write_artifacts_and_competitor_report(tmp_path):
     assert "تقرير استخبارات التسويق والتغليف التنافسي" in report
     assert "Al-Daheeh" in report
 
+
+def test_cmo_year_1_marketing_plan():
+    cmo = CMOAgent()
+    plan = cmo.generate_year_1_marketing_plan()
+    assert "CMO Year 1 Omnichannel Marketing" in plan
+    assert "Dual-Track" in plan
+    assert "7.5%" in plan
+
+
+def test_cmo_generate_boardroom_inquiry_and_rapid_verdict():
+    cmo = CMOAgent()
+    inquiry = cmo.generate_boardroom_inquiry(
+        trending_topic="OpenAI Governance Restructuring",
+        context="Non-profit board vs for-profit conversion",
+    )
+    assert "معضلة مجلس الإدارة" in inquiry["dilemma_title"]
+    assert "LinkedIn" in inquiry["platforms"]
+    assert "X_Twitter" in inquiry["platforms"]
+    assert "YouTube_Community" in inquiry["platforms"]
+    assert len(inquiry["poll_options"]) == 2
+
+    # Test rapid verdict brief
+    poll_results = {"option_a_percent": 62.0, "option_b_percent": 38.0}
+    top_args = [{"commenter_name": "CEO_Viewer", "argument": "M&A fails 70% of the time"}]
+    brief = cmo.generate_rapid_verdict_brief(
+        topic="OpenAI Governance Restructuring",
+        poll_results=poll_results,
+        top_arguments=top_args,
+    )
+    assert brief["video_format"] == "Rapid_Response_Vertical_Short"
+    assert brief["duration_seconds"] == 65
+    assert len(brief["script_beats"]) == 4
+
+
+
+
+def test_cmo_episode_packaging_blueprint_brand_locked():
+    """Verify upstream Season 0 packaging outputs 5 storytelling titles, 3 brand-locked concepts, English post & 7 English slides."""
+    from agents.cmo import CMOAgent
+    from core.api_handler import GeminiAPIHandler
+
+    agent = CMOAgent(api_handler=GeminiAPIHandler(test_mode=True))
+    bp = agent.generate_episode_packaging_blueprint(
+        episode_topic="Honda 1959 Emergent Strategy",
+        transcript_or_script="في عام 1959 دخلت شركة هوندا السوق الأمريكي برأسمال 250 ألف دولار فقط ومبيعات السوبر كاب 50cc.",
+        duration_sec=1080.0,
+    )
+
+    assert len(bp["youtube_titles"]) == 5
+    for title in bp["youtube_titles"]:
+        assert "المفهوم الأكاديمي وراء" not in title
+
+    concepts = bp["thumbnail_concepts"]
+    assert len(concepts) == 3
+    assert [c["layout_geometry"] for c in concepts] == [
+        "forensic_metric_banner",
+        "split_comparison_arena",
+        "crisis_turnaround_banner",
+    ]
+    for c in concepts:
+        assert c["color_palette"]["primary_bg_rgb"] == [13, 59, 42]
+        assert c["color_palette"]["secondary_bg_rgb"] == [7, 18, 14]
+        assert c["color_palette"]["accent_glow_rgb"] == [212, 175, 55]
+        assert 1 <= len(c["hook_arabic"].split()) <= 5
+
+    post_en = bp["linkedin_executive_post"]
+    assert isinstance(post_en, str) and len(post_en) > 120
+    assert any(k in post_en for k in ("Strategy", "Mintzberg", "Deliberate", "Executive"))
+
+    slides = bp["linkedin_carousel_slides"]
+    assert len(slides) == 7
+    assert [s["slide_type"] for s in slides] == [
+        "cover",
+        "theory_clash",
+        "empirical_failure",
+        "emergent_pivot",
+        "strategy_diagram",
+        "boardroom_diagnostic",
+        "cta_summary",
+    ]

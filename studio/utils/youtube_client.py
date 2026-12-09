@@ -11,6 +11,8 @@ import json
 import logging
 import os
 from pathlib import Path
+import ssl
+import time
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger("studio.utils.youtube_client")
@@ -29,6 +31,7 @@ class YouTubeClient:
         self.client_secrets_file = client_secrets_file or Path("client_secret.json")
         self.token_file = token_file or Path("token.json")
         self._service = None
+        self._creds = None
 
     def get_service(self):
         """Authenticate or return mock service if credentials not provided."""
@@ -60,12 +63,92 @@ class YouTubeClient:
                         token.write(creds.to_json())
 
             if creds:
+                self._creds = creds
                 self._service = build("youtube", "v3", credentials=creds)
                 return self._service
         except Exception as e:
             logger.warning(f"Could not initialize YouTube API client: {e}. Falling back to simulation mode.")
 
         return None
+
+    @staticmethod
+    def _fit_youtube_tags(tags: List[str], max_chars: int = 460) -> List[str]:
+        """Keep comma-joined tag payload safely under YouTube's 500-character limit."""
+        kept: List[str] = []
+        seen = set()
+        total = 0
+        for raw in tags or []:
+            t = str(raw).strip()
+            if not t or t.lower() in seen:
+                continue
+            cost = len(t) + (1 if kept else 0)
+            if total + cost > max_chars:
+                continue
+            kept.append(t)
+            seen.add(t.lower())
+            total += cost
+        return kept
+
+    def _reset_http_connections(self, request: Any) -> None:
+        """Close cached httplib2 connections so a broken TLS socket cannot be reused."""
+        http_obj = getattr(request, "http", None)
+        for target in (http_obj, getattr(http_obj, "http", None)):
+            conns = getattr(target, "connections", None)
+            if isinstance(conns, dict):
+                for conn in list(conns.values()):
+                    try:
+                        conn.close()
+                    except Exception:
+                        pass
+                conns.clear()
+
+    def _next_chunk_with_retry(self, request: Any, label: str, max_attempts: int = 12):
+        """Advance a resumable YouTube upload chunk, recovering from transient socket resets and 401/5xx."""
+        import http.client
+        from google.auth.transport.requests import Request  # type: ignore
+        from googleapiclient.errors import HttpError  # type: ignore
+        import httplib2  # type: ignore
+
+        for attempt in range(max_attempts):
+            try:
+                return request.next_chunk(num_retries=3)
+            except HttpError as exc:
+                status_code = getattr(exc.resp, "status", None)
+                if status_code == 401 and self._creds and self._creds.refresh_token:
+                    self._creds.refresh(Request())
+                    if self.token_file.exists():
+                        self.token_file.write_text(self._creds.to_json(), encoding="utf-8")
+                elif status_code not in (500, 502, 503, 504):
+                    raise
+                if attempt == max_attempts - 1:
+                    raise
+                self._reset_http_connections(request)
+                sleep_sec = min(60, 2 ** min(attempt + 1, 5))
+                print(
+                    f"    [YouTube retry] {label}: HttpError {status_code} "
+                    f"(attempt {attempt + 1}/{max_attempts}, sleeping {sleep_sec}s)",
+                    flush=True,
+                )
+                time.sleep(sleep_sec)
+            except (
+                ConnectionResetError,
+                BrokenPipeError,
+                TimeoutError,
+                ssl.SSLError,
+                http.client.HTTPException,
+                httplib2.HttpLib2Error,
+                OSError,
+            ) as exc:
+                if attempt == max_attempts - 1:
+                    raise
+                self._reset_http_connections(request)
+                sleep_sec = min(60, 2 ** min(attempt + 1, 5))
+                print(
+                    f"    [YouTube retry] {label}: {type(exc).__name__}: {exc} "
+                    f"(attempt {attempt + 1}/{max_attempts}, sleeping {sleep_sec}s)",
+                    flush=True,
+                )
+                time.sleep(sleep_sec)
 
     def upload_video(
         self,
@@ -83,15 +166,25 @@ class YouTubeClient:
         if not video_file.exists():
             raise FileNotFoundError(f"Video file not found: {video_file}")
 
+        title = (title or "").strip()
+        description = (description or "").strip()
         if is_short and "#Shorts" not in title and "#Shorts" not in description:
-            title = f"{title} #Shorts"
+            if len(title) + 8 <= 100:
+                title = f"{title} #Shorts"
+            else:
+                description = f"{description}\n\n#Shorts".strip()
+        if len(title) > 100:
+            title = title[:97].rstrip() + "..."
 
-        body = {
+        fitted_tags = self._fit_youtube_tags(tags)
+        body: Dict[str, Any] = {
             "snippet": {
                 "title": title,
                 "description": description,
-                "tags": tags,
+                "tags": fitted_tags,
                 "categoryId": category_id,
+                "defaultLanguage": "ar",
+                "defaultAudioLanguage": "ar",
             },
             "status": {
                 "privacyStatus": "private" if publish_at else "public",
@@ -100,14 +193,18 @@ class YouTubeClient:
         }
 
         if publish_at:
-            body["status"]["publishAt"] = publish_at.isoformat() + "Z"
+            if publish_at.tzinfo is not None:
+                utc_dt = publish_at.astimezone(datetime.timezone.utc)
+            else:
+                utc_dt = publish_at.replace(tzinfo=datetime.timezone.utc)
+            body["status"]["publishAt"] = utc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
         service = self.get_service()
         if service:
             try:
                 from googleapiclient.http import MediaFileUpload  # type: ignore
 
-                media = MediaFileUpload(str(video_file), chunksize=256 * 1024, resumable=True)
+                media = MediaFileUpload(str(video_file), chunksize=4 * 1024 * 1024, resumable=True)
                 request = service.videos().insert(
                     part=",".join(body.keys()),
                     body=body,
@@ -115,32 +212,58 @@ class YouTubeClient:
                 )
 
                 response = None
+                last_bucket = -1
                 while response is None:
-                    status, response = request.next_chunk()
+                    status, response = self._next_chunk_with_retry(request, video_file.name)
                     if status:
-                        logger.info(f"Uploaded {int(status.progress() * 100)}%")
+                        pct = int(status.progress() * 100)
+                        bucket = pct // 5
+                        if bucket > last_bucket:
+                            last_bucket = bucket
+                            print(f"    [YouTube upload] {video_file.name}: {pct}%", flush=True)
+                            logger.info(f"Uploaded {pct}%")
 
                 video_id = response.get("id")
+                print(f"    [YouTube upload] {video_file.name}: 100% -> https://youtu.be/{video_id}", flush=True)
                 logger.info(f"Video uploaded successfully. Video ID: {video_id}")
 
-                # Upload custom thumbnail if provided
+                thumb_status = "none"
+                thumb_error = None
                 if thumbnail_path and thumbnail_path.exists() and video_id:
-                    service.thumbnails().set(
-                        videoId=video_id,
-                        media_body=MediaFileUpload(str(thumbnail_path)),
-                    ).execute()
+                    try:
+                        service.thumbnails().set(
+                            videoId=video_id,
+                            media_body=MediaFileUpload(str(thumbnail_path)),
+                        ).execute()
+                        thumb_status = "uploaded"
+                    except Exception as texc:
+                        thumb_status = "error"
+                        thumb_error = str(texc)
+                        logger.warning(f"Thumbnail upload failed for {video_id}: {texc}")
 
-                return {
+                out_res: Dict[str, Any] = {
                     "video_id": video_id,
                     "title": title,
                     "status": "UPLOADED",
                     "url": f"https://youtu.be/{video_id}",
-                    "published_at": publish_at.isoformat() if publish_at else "IMMEDIATE",
+                    "published_at": body["status"].get("publishAt", "IMMEDIATE"),
+                    "thumbnail_status": thumb_status,
                 }
+                if thumb_error:
+                    out_res["thumbnail_error"] = thumb_error
+                return out_res
             except Exception as e:
-                logger.error(f"Live YouTube upload failed: {e}. Returning simulation payload.")
+                logger.error(f"Live YouTube upload failed: {e}")
+                return {
+                    "video_id": None,
+                    "title": title,
+                    "status": "ERROR",
+                    "error": str(e),
+                    "published_at": body["status"].get("publishAt", "IMMEDIATE"),
+                    "is_short": is_short,
+                }
 
-        # Deterministic simulation payload for testing
+        # Deterministic simulation payload only when client_secret/token is unconfigured
         sim_id = f"YOUTUBE_SIM_{abs(hash(title)) % 1000000:06d}"
         logger.info(f"[SIMULATED YOUTUBE UPLOAD] {title} -> {sim_id}")
         return {
@@ -148,6 +271,6 @@ class YouTubeClient:
             "title": title,
             "status": "SIMULATED_UPLOAD",
             "url": f"https://youtu.be/{sim_id}",
-            "published_at": publish_at.isoformat() if publish_at else "IMMEDIATE",
+            "published_at": body["status"].get("publishAt", "IMMEDIATE"),
             "is_short": is_short,
         }

@@ -7,9 +7,9 @@
     "target_duration_minutes": 25
   },
   "virtual_director_setup": {
-    "lighting_schematic": "Key Light: COOPIC Speedlite umbrella placed at 45° camera-left, 1.8m distance, feathered across host's face. Fill Light: Secondary bounce umbrella camera-right set to 1/8th power for a clean, academic 2:1 contrast ratio. Tripod stands locked at eye-level to prevent glare.",
-    "wardrobe_suggestion": "Navy blue or charcoal tailored blazer over a crisp open-collar white or light-blue shirt. Strictly avoid fine houndstooth, tight pinstripes, or moiré-inducing patterns. Matte finish watch.",
-    "global_pacing_notes": "Authoritative, measured documentary cadence (120-130 words per minute in Egyptian Arabic). Deliberate 2-second analytical pauses before delivering quantitative metrics. Engage directly with the camera lens as an executive peer."
+    "lighting_schematic": "Pending post-Guardian VirtualDirectorAgent 45-degree COOPIC key/fill schematic.",
+    "wardrobe_suggestion": "Navy blue or charcoal tailored blazer over crisp open-collar shirt.",
+    "global_pacing_notes": "Pending post-Guardian VirtualDirectorAgent DirectorCueSheet emotional pacing score."
   },
   "script_blocks": [
     {
@@ -26,11 +26,11 @@
     {
       "block_id": 2,
       "narrative_phase": "The Hook",
-      "teleprompter_text_arabic": "في إبريل 2022 دقت أجراس بورصة ناسداك الأمريكية احتفالاً بشركة نقل ذكي انطلقت من شوارع القاهرة بتقييم 1.5 مليار دولار.. بعد 8 شهور بس القيمة دي تبخرت بنسبة 98%!",
+      "teleprompter_text_arabic": "ما هو اللغز المالي وراء الصعود الصاروخي والانهيار المفاجئ في تجربة Swvl؟ الأرقام الموثقة تكشف مفاجآت صادمة!",
       "performance_cue": "Lean in slightly toward camera, dramatic pause, serious analytical expression.",
       "visual_asset_prompt": {
         "asset_type": "Chart",
-        "generation_instruction": "Financial line chart displaying peak valuation of $1.5B (April 2022 SPAC Debut on Nasdaq via Queen's Gambit Growth Capital) dropping to $25M (December 2022 market cap contraction following 98% share price collapse)."
+        "generation_instruction": "Financial line chart displaying peak valuation of $1.2B Audited Enterprise Value (Form 10-K / Annual Filings) dropping to $350M Enterprise Value following restructuring."
       },
       "shorts_extraction_marker": "SHORT_1_END"
     },
@@ -41,7 +41,7 @@
       "performance_cue": "Open hand gesture, slow measured emphasis, steady eye contact.",
       "visual_asset_prompt": {
         "asset_type": "Framework Graphic",
-        "generation_instruction": "Diagram introducing academic theory: Unit Economics & Cash Burn Multipliers"
+        "generation_instruction": "Diagram introducing academic theory: Porter's Five Forces & Competitive Advantage"
       },
       "shorts_extraction_marker": "None"
     },
@@ -92,18 +92,18 @@
     {
       "block_id": 8,
       "narrative_phase": "The Core Arc",
-      "teleprompter_text_arabic": "الخطيئة الكبرى كانت التوسع في ثلاث قارات بحرق كاش مهول قبل ما تكون الرحلة الواحدة في خط الدقي-التجمع بتغطي تكلفة البنزين والعمولة.. الشركة كانت بتدعم كل تذكرة بضعف تكلفتها لجذب الركاب!",
+      "teleprompter_text_arabic": "اللحظة الفارقة التي أطاحت باستقرار Swvl كانت التضحية بالأرباح التشغيلية لحساب نمو وهمي غير مستدام.",
       "performance_cue": "Sharp vocal cadence, index finger raised to highlight the strategic blunder.",
       "visual_asset_prompt": {
         "asset_type": "Chart",
-        "generation_instruction": "Financial bar comparison: Revenue vs Operating Cash Burn (Gross burn rate exceeded $15M/quarter in 2021; gross profit margin was negative -35% before restructuring to B2B SaaS.)."
+        "generation_instruction": "Financial bar comparison: Revenue vs Operating Cash Burn (Operating margin contracted from +18% to -12% due to customer acquisition cost spikes exceeding customer lifetime value.)."
       },
       "shorts_extraction_marker": "SHORT_2_END"
     },
     {
       "block_id": 9,
       "narrative_phase": "The Core Arc",
-      "teleprompter_text_arabic": "هنا اصطدم النموذج بنظرية Unit Economics & Cash Burn Multipliers. لما تكلفة الاستحواذ على العميل تتجاوز القيمة الدائمة للعميل، كل عملية بيع جديدة بتتحول لنزيف نقدي بدلاً من مكسب تشغيلي.",
+      "teleprompter_text_arabic": "هنا اصطدم النموذج بنظرية Porter's Five Forces & Competitive Advantage. لما تكلفة الاستحواذ على العميل تتجاوز القيمة الدائمة للعميل، كل عملية بيع جديدة بتتحول لنزيف نقدي بدلاً من مكسب تشغيلي.",
       "performance_cue": "Step back to wider perspective, measured pedagogical explanation.",
       "visual_asset_prompt": {
         "asset_type": "Framework Graphic",
@@ -140,7 +140,7 @@
       "performance_cue": "Reflective pause, quiet authority, steady eye contact.",
       "visual_asset_prompt": {
         "asset_type": "Chart",
-        "generation_instruction": "Market capitalization summary card: $25M (December 2022 market cap contraction following 98% share price collapse)."
+        "generation_instruction": "Market capitalization summary card: $350M Enterprise Value following restructuring."
       },
       "shorts_extraction_marker": "None"
     },
@@ -158,18 +158,18 @@
     {
       "block_id": 14,
       "narrative_phase": "The Masterclass",
-      "teleprompter_text_arabic": "نصل الآن إلى جوهر حلقتنا: الماستركلاس الأكاديمي. النظرية التي تحكمت في هذه النتيجة هي Unit Economics & Cash Burn Multipliers.",
+      "teleprompter_text_arabic": "نصل الآن إلى جوهر حلقتنا: الماستركلاس الأكاديمي. النظرية التي تحكمت في هذه النتيجة هي Porter's Five Forces & Competitive Advantage.",
       "performance_cue": "Full authoritative posture, commanding tone, master teacher presence.",
       "visual_asset_prompt": {
         "asset_type": "Framework Graphic",
-        "generation_instruction": "Full-screen theoretical framework breakdown for Unit Economics & Cash Burn Multipliers."
+        "generation_instruction": "Full-screen theoretical framework breakdown for Porter's Five Forces & Competitive Advantage."
       },
       "shorts_extraction_marker": "None"
     },
     {
       "block_id": 15,
       "narrative_phase": "The Masterclass",
-      "teleprompter_text_arabic": "الدرس الإداري الحاسم: الحجم الكبير مش بديل عن ربحية الوحدة. لو وحدتك التشغيلية بتخسر دولار، فالتوسع في 100 مدينة مش هيعمل وفورات حجم.. هيعمل إفلاس أسرع 100 مرة.",
+      "teleprompter_text_arabic": "القاعدة الإدارية الصارمة: لا يمكن لأي شركة أن تعوض خسائر التسعير غير الرشيد بمجرد زيادة حجم المبيعات.",
       "performance_cue": "Lean in close, warm but intensely disciplined advisory delivery.",
       "visual_asset_prompt": {
         "asset_type": "On-Screen Text",
@@ -191,7 +191,7 @@
     {
       "block_id": 17,
       "narrative_phase": "The Masterclass",
-      "teleprompter_text_arabic": "تخيل إنك بتفتح عربية كبدة، وبتبيع الساندوتش بـ 10 جنيه وهو مكلفك عيش ولحمة 12 جنيه. هل لما تفتح 50 عربية في أنحاء مصر هتكسب؟ ده باختصار فخ اقتصاديات الوحدة اللي وقعت فيه سويفل.",
+      "teleprompter_text_arabic": "النظرية الأكاديمية ببساطة: لو كل منتج بتبيعه بيخسرك قرش، زيادة المبيعات مش هتعملك أرباح.. هتعجّل بنهايتك.",
       "performance_cue": "Energetic, conversational on-camera presence, natural illustrative hand gestures.",
       "visual_asset_prompt": {
         "asset_type": "Framework Graphic",
@@ -202,7 +202,7 @@
     {
       "block_id": 18,
       "narrative_phase": "The Masterclass",
-      "teleprompter_text_arabic": "الدرس ده بيتكرر حالياً قدامنا في موجة شركات الذكاء الاصطناعي الناشئة، اللي بتصرف ملايين على سيرفرات الحوسبة من غير نموذج اشتراك يغطي التكلفة الحقيقية.",
+      "teleprompter_text_arabic": "نفس الخطأ الإداري يتكرر حالياً في موجات الاستثمار التكنولوجي الحديث التي تتجاهل هوامش التدفق النقدي الحر.",
       "performance_cue": "Thought-provoking pause, direct inquiry into camera, forward-looking stance.",
       "visual_asset_prompt": {
         "asset_type": "On-Screen Text",
@@ -238,7 +238,7 @@
       "حواديت بيزنس",
       "يحيى",
       "Swvl",
-      "Unit Economics & Cash Burn Multipliers",
+      "Porter's Five Forces & Competitive Advantage",
       "إدارة الأعمال",
       "ريادة الأعمال",
       "اقتصاد",

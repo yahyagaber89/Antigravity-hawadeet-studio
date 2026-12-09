@@ -1,0 +1,55 @@
+{
+  "studio_metrics": {
+    "source": "telemetry_store_baseline",
+    "channel_handle": "@HawadeetBusiness",
+    "ctr_percent": 8.4,
+    "avd_seconds": 915,
+    "average_percentage_viewed": 58.2,
+    "sub_conversion_per_1k": 18.5,
+    "retention_drops": [
+      {
+        "timestamp": "10:15",
+        "drop_magnitude": "12%",
+        "phase": "Framework Matrix Section",
+        "diagnosis": "Pacing slowed down during dry framework explanation before concrete case-study payoff."
+      }
+    ]
+  },
+  "competitors": [
+    {
+      "name": "Al-Daheeh",
+      "channel_id": "",
+      "monthly_views": 18000000,
+      "avg_duration_min": 22,
+      "format": "Comedic Edutainment"
+    },
+    {
+      "name": "Droos Online",
+      "channel_id": "",
+      "monthly_views": 6500000,
+      "avg_duration_min": 18,
+      "format": "Personal Development & Storytelling"
+    },
+    {
+      "name": "المخبر الإقتصادي",
+      "channel_id": "",
+      "monthly_views": 4200000,
+      "avg_duration_min": 14,
+      "format": "Macroeconomic Commentary"
+    }
+  ],
+  "comments": [
+    {
+      "comment_id": "TM-001",
+      "author": "Executive_Viewer",
+      "text": "التحليل المالي للأرقام والهوامش ممتاز، يا ريت تعمق أكتر في هيكل التمويل وتدفقات الكاش الحر في الحلقات الجاية",
+      "sentiment": "Constructive"
+    },
+    {
+      "comment_id": "TM-002",
+      "author": "Boardroom_Follower",
+      "text": "يا ريت حلقة متخصصة عن حوكمة الشركات العائلية في مصر والخليج وتحديات انتقال القيادة للجيل التاني",
+      "sentiment": "Inspired"
+    }
+  ]
+}

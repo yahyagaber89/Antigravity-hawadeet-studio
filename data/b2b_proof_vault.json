@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "phase": "PHASE_1_PURE_TRUST_MONTHS_1_TO_6",
+  "total_proof_entries": 1,
+  "proof_entries": [
+    {
+      "channel_month": 1,
+      "episode_topic": "Honda 1959 US Market Entry",
+      "strategic_theme": "Strategy",
+      "target_b2b_vertical": "Automotive, Mobility & Corporate Strategy",
+      "cdo_metrics": {
+        "ctr_target_percent": 8.0,
+        "apv_target_percent": 52.0
+      },
+      "recorded_at_utc": "2026-11-16T18:44:12.398598+00:00"
+    }
+  ]
+}

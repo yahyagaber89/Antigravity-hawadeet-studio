@@ -1,0 +1,121 @@
+{
+  "brand_name": "Hawadeet Business",
+  "brand_name_ar": "حواديت بيزنس",
+  "version": "4.0",
+  "status": "RATIFIED_BY_CEO",
+  "palette": {
+    "imperial_emerald": {
+      "hex": "#0D3B2A",
+      "rgb": [
+        13,
+        59,
+        42
+      ],
+      "cmyk": [
+        85,
+        35,
+        75,
+        60
+      ],
+      "pantone": "5535 C",
+      "role": "Primary institutional green, luxury dark plates, sovereign authority"
+    },
+    "bullion_gold": {
+      "hex": "#D4AF37",
+      "rgb": [
+        212,
+        175,
+        55
+      ],
+      "cmyk": [
+        15,
+        25,
+        90,
+        10
+      ],
+      "pantone": "7753 C",
+      "role": "Curiosity hook highlights, metallic calligraphy, rim lighting, financial metrics"
+    },
+    "financial_parchment": {
+      "hex": "#F5F2EB",
+      "rgb": [
+        245,
+        242,
+        235
+      ],
+      "cmyk": [
+        2,
+        3,
+        6,
+        0
+      ],
+      "pantone": "7527 C",
+      "role": "Editorial readability, Financial Times dockets, secondary headlines"
+    },
+    "obsidian_slate": {
+      "hex": "#091410",
+      "rgb": [
+        9,
+        20,
+        16
+      ],
+      "cmyk": [
+        75,
+        60,
+        65,
+        80
+      ],
+      "pantone": "Black 7 C",
+      "role": "Deep dark-mode canvas, volumetric shadows, high-contrast studio backdrop"
+    },
+    "market_crimson": {
+      "hex": "#C81E1E",
+      "rgb": [
+        200,
+        30,
+        30
+      ],
+      "cmyk": [
+        10,
+        100,
+        100,
+        15
+      ],
+      "pantone": "186 C",
+      "role": "Forensic audit seals, operating deficits, breaking investigative tags"
+    }
+  },
+  "typography": {
+    "primary_arabic_display": "29LT Bukra Bold / IBM Plex Sans Arabic Bold / Segoe UI Bold",
+    "english_financial_metrics": "DIN Condensed Bold / Impact / Bebas Neue",
+    "teleprompter_body": "IBM Plex Sans Arabic Regular / Segoe UI Regular"
+  },
+  "color_grading_luts": {
+    "profile_a_forensic_chiaroscuro": {
+      "use_case": "Standard YouTube Masterclass Host Footage",
+      "key_temp": "5600K Clean daylight",
+      "rim_temp": "3200K Bullion Gold (#D4AF37)",
+      "fill_tint": "Soft Cool Cyan (#38BDF8) at 2:1 key-to-fill ratio",
+      "contrast": "Filmic S-curve with deep emerald shadow tint (#0D3B2A)",
+      "grain": "1.5% monochromatic 35mm Gaussian grain"
+    },
+    "profile_b_wall_street_midnight": {
+      "use_case": "Dark-Mode Motion Graphics & Valuation Trendlines",
+      "background": "Obsidian Slate (#091410) with radial Imperial Emerald beam",
+      "accent": "Bullion Gold (#D4AF37) glowing parametric trendlines"
+    },
+    "profile_c_financial_times_archival": {
+      "use_case": "2.5D SEC Docket & Annual Report Motion Plates",
+      "background": "Financial Parchment (#F5F2EB) with 1.2% archival grain",
+      "highlighter": "Bullion Gold (#D4AF37) 45% alpha sweep"
+    }
+  },
+  "logo_variations": {
+    "master_light": "assets/brand/identity/logo_master_light_4k.png",
+    "master_dark": "assets/brand/identity/logo_master_dark_4k.png",
+    "master_gold": "assets/brand/identity/logo_master_gold_4k.png",
+    "crest_badge": "assets/brand/identity/logo_crest_badge_4k.png",
+    "corner_bug": "assets/brand/identity/logo_corner_bug_4k.png",
+    "vector_svg_dir": "assets/brand/vector/"
+  }
+}

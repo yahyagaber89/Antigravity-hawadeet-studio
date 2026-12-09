@@ -88,3 +88,27 @@ class StudioFolderWatcher:
         self.observer.stop()
         self.observer.join()
         logger.info(f"Studio watcher stopped on {self.watch_dir}")
+
+
+def trigger_state_4_on_footage(
+    video_path: Path,
+    orchestrator: Optional[object] = None,
+) -> dict:
+    """Trigger Hawadeet OS v5 STATE_4_UNIFIED_POST_AND_CREATIVE_AGENCY when shoot footage drops."""
+    from studio.orchestrator.pipeline import StudioPipelineOrchestrator
+
+    orch = orchestrator if isinstance(orchestrator, StudioPipelineOrchestrator) else StudioPipelineOrchestrator()
+    logger.info("Triggering STATE_4 post-production & creative agency for: %s", video_path)
+    return orch.run_state_4_post_and_creative_agency(video_path=Path(video_path))
+
+
+def create_raw_footage_watcher(
+    watch_dir: Optional[Path] = None,
+    orchestrator: Optional[object] = None,
+) -> StudioFolderWatcher:
+    """Create a StudioFolderWatcher bound to media/raw_footage/ -> STATE_4."""
+    target_dir = Path(watch_dir) if watch_dir else (Path(__file__).resolve().parent.parent.parent / "media" / "raw_footage")
+    return StudioFolderWatcher(
+        watch_dir=target_dir,
+        callback=lambda fp: trigger_state_4_on_footage(fp, orchestrator=orchestrator),
+    )

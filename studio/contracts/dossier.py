@@ -1,6 +1,6 @@
 """Pydantic v2 model definitions for CaseDossier and 5 micro-content zones."""
 
-from typing import List
+from typing import Any, Dict, List
 from pydantic import BaseModel, Field, HttpUrl
 
 
@@ -75,3 +75,12 @@ class CaseDossierModel(BaseModel):
     micro_content_extraction_zones: MicroContentExtractionZones
     framework_application_masterclass: FrameworkApplicationMasterclass
     verified_sources: List[VerifiedSource] = Field(..., min_length=2)
+    executive_5_bullets_ar: List[str] = Field(default_factory=list, description="5 executive Arabic bullet takeaways")
+    core_debate_question_ar: str = Field(default="", description="Socratic boardroom debate question in Arabic")
+    dramatic_plot_twists: List[str] = Field(default_factory=list, description="Key narrative turning points and plot twists")
+    lessons_learned_ar: List[str] = Field(default_factory=list, description="Executive lessons learned in Arabic")
+    linked_reel_articles: List[Dict[str, Any]] = Field(default_factory=list, description="Paired thematic reel seeds/articles")
+    human_conflict_matrix: Dict[str, str] = Field(
+        default_factory=dict,
+        description="Human protagonist, psychological blind spot, opposing rival/faction, and decisive boardroom turning point",
+    )

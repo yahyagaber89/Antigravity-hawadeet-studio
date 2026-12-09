@@ -1,0 +1,33 @@
+{
+  "brand_name": "Business حواديت",
+  "channel_name_ar": "Business حواديت",
+  "channel_name_en": "Business حواديت",
+  "host_name_ar": "يحيى جابر",
+  "host_name_en": "Yahya Gaber",
+  "humility_rule": "100% Content, 0% Self-Intro: Strip all mentions of years of experience, digital transformation background, academic titles (Dr./د., MBA, DBA), or personal biography from all Day 1, Day 2, and weekly launch posts, carousels, and Shorts unless explicitly requested. Open 100% inside the scene. Only the clean channel signature ('Business حواديت — يحيى جابر' or 'Business حواديت') appears in the footer.",
+  "sign_off_ar": "Business حواديت — يحيى جابر",
+  "sign_off_en": "Business حواديت",
+  "footer_line_1": "Business storytelling | Business حواديت",
+  "footer_line_2": "@7awadeetbusiness",
+  "short_outro_cta_ar": "شوف الحدوتة كاملة على اليوتيوب",
+  "boardroom_ammiya_replacements": {
+    "الخطة فشلت فشل ذريع والميزانية نفدت": "الخطة لبست في الحيط، والكاش كان بيتحرق والعداد بيعد على الفاضي",
+    "التمسك الأعمى بالخطة المسبقة": "عناد الإدارة لما تقفل دماغها على خطة مكتوبة على الورق في التكييف والواقع في الشارع بيقول عكس كده",
+    "الاستراتيجية الناشئة من السوق": "الفرصة اللي بتطلعلك من قلب الزبون في الشارع وإنت مش عامل حسابها",
+    "نقطة التحول الاستراتيجية": "اللحظة اللي قلبت الترابيزة وأنقذت الشركة من القفل",
+    "استراتيجية التبني من أسفل لأعلى": "دخلوا للشركة من باب الموظفين الصغيرين لحد ما الإدارة لقت نفسها مضطرة تشتري"
+  },
+  "palette": {
+    "obsidian_emerald_bg": "#050D0A",
+    "studio_emerald_surface": "#081C15",
+    "brand_emerald_accent": "#1B4D3E",
+    "bullion_gold": "#F59E0B",
+    "bullion_gold_alt": "#D4AF37",
+    "forensic_crimson": "#DC2626"
+  },
+  "logo_path": "assets/brand/Final Logo - No background.png",
+  "logo_horizontal_path": "assets/brand/identity/4k/masters/logo_horizontal_emerald_4k.png",
+  "logo_horizontal_dark_path": "assets/brand/identity/4k/masters/logo_horizontal_dark_4k.png",
+  "logo_horizontal_light_path": "assets/brand/identity/4k/masters/logo_horizontal_light_4k.png",
+  "font_path": "assets/fonts/Cairo-Black.ttf"
+}

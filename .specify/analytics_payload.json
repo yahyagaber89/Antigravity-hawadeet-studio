@@ -8,7 +8,7 @@
   },
   "retention_drop_off_diagnostics": [
     {
-      "video_id": "VID-SWVL-01",
+      "video_id": "EP-2026-10-01",
       "timestamp_marker": "10:15",
       "percentage_drop": 12.0,
       "content_phase_at_drop": "The Core Arc"
@@ -24,18 +24,24 @@
     {
       "competitor_name": "Droos Online",
       "monthly_view_velocity": 6500000,
-      "subscriber_growth_rate": 1.8,
+      "subscriber_growth_rate": 0.87,
       "format_style": "Deep-Dive Masterclass"
+    },
+    {
+      "competitor_name": "المخبر الإقتصادي",
+      "monthly_view_velocity": 4200000,
+      "subscriber_growth_rate": 0.56,
+      "format_style": "Rapid Breakdown"
     }
   ],
   "format_topic_correlations": [
     {
-      "topic_cluster": "Local Egyptian Startups",
-      "relative_retention_differential": "+14.8%"
+      "topic_cluster": "Global Corporate Governance & SEC Audits",
+      "relative_retention_differential": "+8.2% vs 50% APV target"
     },
     {
-      "topic_cluster": "Global Big Tech Monopolies",
-      "relative_retention_differential": "+9.2%"
+      "topic_cluster": "Global Antitrust & Capital Restructuring",
+      "relative_retention_differential": "+2.4% CTR vs 6.0% baseline"
     }
   ]
 }

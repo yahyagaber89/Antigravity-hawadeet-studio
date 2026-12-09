@@ -110,11 +110,15 @@ class MissionControlHandler(BaseHTTPRequestHandler):
         offset_file = SPECIFY_DIR / "dida_telegram_offset.txt"
         telegram_offset = offset_file.read_text(encoding="utf-8").strip() if offset_file.exists() else "Active"
 
+        active_episode = state_dict.get("current_episode_id") or calendar.get("main_episode_title") or "Active Pipeline"
+        active_state = state_dict.get("current_state") or "IDLE"
+        apv_val = analytics.get("channel_kpis", {}).get("average_percentage_viewed", "--")
+
         agents = [
             {
                 "name": "Dida",
                 "role": "Executive Assistant & Mobile Comms Hub",
-                "model": "Gemini 1.5 Pro / Flash",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Online",
                 "badge_color": "green",
                 "current_task": f"Active Telegram Polling (@Dida7bot, Offset: {telegram_offset})",
@@ -123,82 +127,82 @@ class MissionControlHandler(BaseHTTPRequestHandler):
             {
                 "name": "CSO Agent",
                 "role": "Chief Strategy Officer & Growth",
-                "model": "Gemini 1.5 Pro",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Ready",
                 "badge_color": "green",
-                "current_task": f"Year 1 Masterplan Active ({roadmap.get('quarter', 'Q1-2027')})",
+                "current_task": f"Masterplan Active ({roadmap.get('quarter', 'Dynamic Quarter')})",
                 "channel": "Strategic Roadmap",
             },
             {
                 "name": "Guardian Agent",
                 "role": "Chief Quality & Compliance Officer",
-                "model": "Gemini 1.5 Pro",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Guarding",
                 "badge_color": "blue",
-                "current_task": f"Status: {audit.get('compliance_status', 'Awaiting Script Audit')} (SEC Verification)",
+                "current_task": f"Audit Approved: {audit.get('approved', 'Pending Script Audit')} (SEC Verification)",
                 "channel": "Legal & Rigor Audit",
             },
             {
                 "name": "CDO Agent",
                 "role": "Chief Data Officer & Retention",
-                "model": "Gemini 1.5 Flash",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Tracking",
                 "badge_color": "green",
-                "current_task": f"APV Target: 55%+ | Active Drop-off Telemetry",
+                "current_task": f"Period {analytics.get('reporting_period', 'Current')} | APV: {apv_val}%",
                 "channel": "Analytics Scorecard",
             },
             {
                 "name": "CMO Agent",
                 "role": "Chief Marketing Officer",
-                "model": "Gemini 1.5 Flash",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Scheduled",
                 "badge_color": "green",
-                "current_task": f"4 Omnichannel Campaigns Ready ({calendar.get('target_episode_id', 'EP-01')})",
+                "current_task": f"{len(calendar.get('social_campaigns', []))} Omnichannel Campaigns ({calendar.get('campaign_week', 'Active Week')})",
                 "channel": "X/Twitter & LinkedIn",
             },
             {
                 "name": "Research Agent",
                 "role": "Senior SEC Edgar & Financial Auditor",
-                "model": "Gemini 1.5 Flash",
+                "model": "Gemini 3.5 Flash",
                 "status": "Ready",
                 "badge_color": "green",
-                "current_task": "Ingesting SEC S-1 & Form 10-K Filings for WeWork",
+                "current_task": f"SEC EDGAR & Yahoo Finance Telemetry ({active_episode})",
                 "channel": "SEC Edgar / yfinance",
             },
             {
                 "name": "Scriptwriter Agent",
                 "role": "5-Phase Story Arc & Teleprompter Writer",
-                "model": "Gemini 1.5 Pro",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Standby",
                 "badge_color": "yellow",
-                "current_task": "Awaiting Gate 2 Approval to Draft Episode 1 Script",
+                "current_task": f"Stage: {active_state} ({active_episode})",
                 "channel": "Channel Memory / ChromaDB",
             },
             {
                 "name": "Virtual Director",
                 "role": "B-roll Visual Cues & Asset Planner",
-                "model": "Gemini 1.5 Flash",
+                "model": "Gemini 3.5 Flash",
                 "status": "Standby",
                 "badge_color": "yellow",
-                "current_task": "Preparing Wikimedia Commons Public Domain Visual Cut List",
+                "current_task": f"Preparing Wikimedia Commons Archival Visual Cut List ({active_episode})",
                 "channel": "Asset Engine",
             },
             {
                 "name": "Monetization Agent",
                 "role": "Head of Business Development & Sponsorships",
-                "model": "Gemini 1.5 Flash",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Active",
                 "badge_color": "green",
-                "current_task": f"Pipeline: {len(monetization.get('prospective_sponsors', []))} B2B Partners Targeted ($250k Milestone)",
+                "current_task": f"Pipeline: {len(monetization.get('target_leads', []))} B2B Partner Archetypes",
                 "channel": "CRM & B2B Pitch",
             },
             {
                 "name": "Engagement Agent",
                 "role": "Head of Community & Executive Culture",
-                "model": "Gemini 1.5 Flash",
+                "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Monitoring",
                 "badge_color": "green",
-                "current_task": f"Sentiment Pulse: {pulse.get('overall_sentiment_score', 0.88)*100:.0f}% Positive",
+                "current_task": f"Inspired Sentiment: {pulse.get('sentiment_overview', {}).get('inspired_percent', '--')}%",
                 "channel": "YouTube Comments",
             },
         ]
@@ -244,8 +248,8 @@ class MissionControlHandler(BaseHTTPRequestHandler):
         <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
         <span class="text-gray-300 font-semibold" id="daemon-status">بوت ديدا: متصل بالتيليجرام</span>
       </div>
-      <a href="https://notion.so" target="_blank" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs text-gray-200 border border-gray-700 flex items-center gap-1.5 transition">
-        <i class="fa-solid fa-cube text-amber-400"></i> مواءمة مع Notion
+      <a href="https://app.notion.com/p/7Bs-Workflow-40b48bb1ec9880efa721fab549463ec9" target="_blank" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs text-gray-200 border border-gray-700 flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-cube text-amber-400"></i> لوحة Notion (7Bs-Workflow)
       </a>
       <button onclick="fetchData()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow transition flex items-center gap-1.5">
         <i class="fa-solid fa-arrows-rotate"></i> تحديث
@@ -261,7 +265,7 @@ class MissionControlHandler(BaseHTTPRequestHandler):
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">تدفق العمل المباشر (The Pipeline Workflow)</span>
-          <h2 class="text-2xl font-black text-white mt-1" id="active-episode-title">الحلقة الحالية: مسرحية وي وورك (WeWork) وجنون التقييمات</h2>
+          <h2 class="text-2xl font-black text-white mt-1" id="active-episode-title">الحلقة الحالية: قيد التشغيل الديناميكي</h2>
           <p class="text-xs text-gray-400 mt-1">تتبع رحلة الحلقة من الفكرة والتدقيق المالي لدى هيئة SEC وحتى إعداد شريط فيلمورا واليوتيوب</p>
         </div>
         <div class="flex items-center gap-2" id="gate-controls">
@@ -517,6 +521,10 @@ class MissionControlHandler(BaseHTTPRequestHandler):
 
       // 2. Render Pipeline Stepper
       const state = data.pipeline_state || {};
+      const epTitleEl = document.getElementById('active-episode-title');
+      if (epTitleEl && state.current_episode_id) {
+        epTitleEl.textContent = `الحلقة الحالية: ${state.current_episode_id} (${state.current_state || 'ACTIVE'})`;
+      }
       const approvals = state.gate_approvals || {};
 
       updateStep(1, approvals.gate_1_pitch_approved, 'الفكرة معتمدة ✅');
@@ -533,7 +541,7 @@ class MissionControlHandler(BaseHTTPRequestHandler):
       if (!approvals.gate_1_pitch_approved) {
         controls.innerHTML += `
           <button onclick="triggerGate(1, 'approve')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-lg shadow-emerald-600/20 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-check"></i> اعتماد البوابة 1 (فكرة WeWork)
+            <i class="fa-solid fa-check"></i> اعتماد البوابة 1 (فكرة الحلقة)
           </button>
         `;
       } else if (!approvals.gate_2_dossier_approved) {

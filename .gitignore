@@ -50,4 +50,26 @@ filmora_exports/
 *.wav
 *.m4a
 
+# Vector Databases & Embeddings Caches
+.specify/memory/chromadb_cso/
+.specify/memory/*.sqlite3
+
+# OAuth Secrets, Live Tokens & Credentials (NEVER COMMIT)
+client_secret.json
+config/client_secret.json
+*client_secret*.json
+config/*token*.json
+*.pem
+*.p12
+
+# Test Caches & Additional Raw Media
+.pytest_cache/
+Hawadeet Raw/
+*.MP4
+*.MOV
+*.WAV
+*.M4A
+
+
+
 

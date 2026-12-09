@@ -2,27 +2,227 @@
   "schema_version": "1.1",
   "channel": "Hawadeet Business",
   "season_theme": "Schools of Strategic Management",
-  "delivery_date": "2026-11-01",
+  "delivery_date": "2026-11-16",
   "proposed_pitches": [
     {
       "pitch_id": "PITCH-2026-SWVL",
       "company_or_case_study": "Swvl",
       "outcome_type": "Strategic Pivot",
-      "the_hook_mystery": "كيف تحولت الشركة الناشئة المصرية الأسرع نمواً من تقييم 1.5 مليار دولار إلى صدمة البورصة الأمريكية؟",
-      "core_theory_or_framework": "Unit Economics & Cash Burn Multipliers",
-      "core_business_lesson": "التوسع الجغرافي السريع بدون تأمين أرباح تشغيلية إيجابية على مستوى كل رحلة يضاعف الخسائر بدلاً من خلق وفورات الحجم.",
+      "strategic_theme": "Strategy",
+      "the_hook_mystery": "ما هو السر الخفي وراء التحولات الجذرية في قصة Swvl وما هي الحسابات الاستراتيجية التي غيرت مسار اللعبة؟",
+      "core_theory_or_framework": "Porter's Five Forces & Competitive Advantage",
+      "core_business_lesson": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
       "narrative_arc_summary": {
-        "genesis": "انطلقت Swvl من القاهرة بحلم إعادة ابتكار النقل الجماعي الذكي في الأسواق الناشئة وتوسعت في كينيا وباكستان.",
-        "core_conflict": "الاندفاع نحو الاكتتاب عبر شركة شيك على بياض (SPAC) في وول ستريت تزامن مع رفع الفائدة العالمية وتجفيف سيولة المخاطر.",
-        "resolution": "تقليص العمليات غير المربحة والتركيز على نموذج الشركات B2B لإنقاذ السيولة."
+        "genesis": "انطلقت فكرة Swvl كاستجابة مباشرة لتغيرات متسارعة في سلوك المستهلك واحتياجات السوق.",
+        "core_conflict": "اصطدمت خطط التوسع بعقبات تمويلية وتشغيلية فرضت إعادة ترتيب الأولويات بصورة عاجلة.",
+        "resolution": "إعادة هيكلة نموذج الربحية وتثبيت الحصة السوقية بدلاً من الاستنزاف التوسعي غير المحسوب."
       },
       "thumbnail_concept": {
-        "background_visual_prompt": "A split visual of Cairo crowded microbuses turning into digital Nasdaq stock ticker graph plunging into red candles",
-        "host_expression_required": "Shocked",
-        "arabic_text_hook": "لغز انهيار سويفل"
+        "background_visual_prompt": "Dramatic cinematic boardroom meeting reviewing Swvl corporate strategy diagrams on dark background",
+        "host_expression_required": "Analytical",
+        "arabic_text_hook": "أسرار Swvl"
       },
-      "search_trend_score": 79,
-      "research_data_availability": "High"
+      "search_trend_score": 96,
+      "research_data_availability": "High",
+      "linked_weekly_reel_seeds": [
+        {
+          "title": "Quick Executive Breakdown: NVIDIA (Strategy)",
+          "theme_tag": "Strategy",
+          "summary": "Building a platform moat early creates asymmetric payoff during paradigm shifts.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 1 (Strategy): The single executive decision that changed Swvl's trajectory.",
+          "theme_tag": "Strategy",
+          "summary": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 2 (Strategy): Why competitors misread Swvl's move — and the hidden strategic lesson.",
+          "theme_tag": "Strategy",
+          "summary": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        }
+      ]
+    },
+    {
+      "pitch_id": "PITCH-2026-NETFLIX_VS_BLOCKBUSTER",
+      "company_or_case_study": "Netflix vs. Blockbuster",
+      "outcome_type": "Epic Success",
+      "strategic_theme": "Strategy",
+      "the_hook_mystery": "لماذا رفضت بلوكباستر شراء نتفليكس بـ 50 مليون دولار لتنهار بعد 10 سنوات وتصل نتفليكس إلى 300 مليار؟",
+      "core_theory_or_framework": "Christensen's Disruptive Innovation & Asymmetry",
+      "core_business_lesson": "الشركات المهيمنة تخسر أمام الابتكار التخريبي لأنها تحمي هوامش أرباحها الحالية (غرامات التأخير) بدلاً من إعادة ابتكار نموذج القيمة.",
+      "narrative_arc_summary": {
+        "genesis": "بدأت نتفليكس كخدمة تأجير أقراص DVD بالبريد بدون غرامات تأخير في مواجهة إمبراطورية بلوكباستر ذات الـ 9,000 فرع.",
+        "core_conflict": "سخرت إدارة بلوكباستر من عرض الشراء عام 2000 واعتبرت البث الرقمي تهديداً هامشياً لنموذج الفروع التقليدي.",
+        "resolution": "أعلنت بلوكباستر إفلاسها عام 2010 بينما تحولت نتفليكس إلى عملاق البث العالمي."
+      },
+      "thumbnail_concept": {
+        "background_visual_prompt": "Shattered blue and yellow video rental store sign next to glowing crimson streaming play button",
+        "host_expression_required": "Shocked",
+        "arabic_text_hook": "رفضوا 50 مليون!"
+      },
+      "search_trend_score": 76,
+      "research_data_availability": "High",
+      "linked_weekly_reel_seeds": [
+        {
+          "title": "Quick Executive Breakdown: NVIDIA (Strategy)",
+          "theme_tag": "Strategy",
+          "summary": "Building a platform moat early creates asymmetric payoff during paradigm shifts.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 1 (Strategy): The single executive decision that changed Netflix vs. Blockbuster's trajectory.",
+          "theme_tag": "Strategy",
+          "summary": "الشركات المهيمنة تخسر أمام الابتكار التخريبي لأنها تحمي هوامش أرباحها الحالية (غرامات التأخير) بدلاً من إعادة ابتكار نموذج القيمة.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 2 (Strategy): Why competitors misread Netflix vs. Blockbuster's move — and the hidden strategic lesson.",
+          "theme_tag": "Strategy",
+          "summary": "الشركات المهيمنة تخسر أمام الابتكار التخريبي لأنها تحمي هوامش أرباحها الحالية (غرامات التأخير) بدلاً من إعادة ابتكار نموذج القيمة.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        }
+      ]
+    },
+    {
+      "pitch_id": "PITCH-2026-SONY_VS_NINTENDO",
+      "company_or_case_study": "Sony vs. Nintendo",
+      "outcome_type": "Strategic Pivot",
+      "strategic_theme": "Marketing Wars",
+      "the_hook_mystery": "كيف تحولت خيانة علنية على مسرح معرض CES إلى أكبر انتقام استراتيجي في تاريخ صناعة الألعاب؟",
+      "core_theory_or_framework": "Platform Ecosystem Strategy & Co-opetition",
+      "core_business_lesson": "احتكار الموردين أو إهانة الشركاء الاستراتيجيين قد يدفعهم لبناء منصة منافسة تلتهم حصتك السوقية بالكامل.",
+      "narrative_arc_summary": {
+        "genesis": "اتفق كين كوتاراجي في سوني مع نينتندو على تطوير مشغل أقراص مدمجة لجهاز SNES تحت شراكة سرية.",
+        "core_conflict": "في صباح إعلان الشراكة عام 1991، فاجأت نينتندو الجميع بإلغاء الاتفاق والتحالف مع فيليبس على المسرح.",
+        "resolution": "قررت سوني إطلاق جهاز PlayStation منفردة لتكسر هيمنة نينتندو وتسيطر على جيل كامل من الألعاب."
+      },
+      "thumbnail_concept": {
+        "background_visual_prompt": "Dramatic split stage spotlight showing retro 90s game controller colliding with silver CD-ROM disc",
+        "host_expression_required": "Smirking",
+        "arabic_text_hook": "انتقام سوني التاريخي"
+      },
+      "search_trend_score": 76,
+      "research_data_availability": "High",
+      "linked_weekly_reel_seeds": [
+        {
+          "title": "Quick Executive Breakdown: Coca-Cola / PepsiCo (Marketing Wars)",
+          "theme_tag": "Marketing Wars",
+          "summary": "Brand equity is emotional memory, not just product chemistry.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 1 (Marketing Wars): The single executive decision that changed Sony vs. Nintendo's trajectory.",
+          "theme_tag": "Marketing Wars",
+          "summary": "احتكار الموردين أو إهانة الشركاء الاستراتيجيين قد يدفعهم لبناء منصة منافسة تلتهم حصتك السوقية بالكامل.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 2 (Marketing Wars): Why competitors misread Sony vs. Nintendo's move — and the hidden strategic lesson.",
+          "theme_tag": "Marketing Wars",
+          "summary": "احتكار الموردين أو إهانة الشركاء الاستراتيجيين قد يدفعهم لبناء منصة منافسة تلتهم حصتك السوقية بالكامل.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        }
+      ]
+    },
+    {
+      "pitch_id": "PITCH-2026-LEGO_GROUP",
+      "company_or_case_study": "LEGO Group",
+      "outcome_type": "Epic Success",
+      "strategic_theme": "Turnarounds",
+      "the_hook_mystery": "كيف أنقذت ليجو نفسها من ديون بـ 800 مليون دولار بقرار واحد صادم: تقليص 50% من قطعها ومنتجاتها؟",
+      "core_theory_or_framework": "Core Competency Discipline & SKU Rationalization",
+      "core_business_lesson": "التنويع العشوائي خارج الكفاءة الجوهرية يدمر هوامش التشغيل؛ والعودة الصارمة للمنتج الأساسي تصنع التعافي.",
+      "narrative_arc_summary": {
+        "genesis": "توسعت ليجو في أواخر التسعينيات في حدائق الملاهي وألعاب الفيديو والملابس بعيداً عن المكعبات الكلاسيكية.",
+        "core_conflict": "ارتفع عدد القطع الفريدة إلى 14,000 قطعة مما فجر تكاليف التصنيع وسلاسل الإمداد ووضع الشركة على حافة الإفلاس عام 2003.",
+        "resolution": "قاد يورجن فيج كنودستورب خطة إنقاذ باعت الحدائق وأعادت التركيز على المكعب الكلاسيكي وشراكات الأفلام."
+      },
+      "thumbnail_concept": {
+        "background_visual_prompt": "Stack of colorful interlocking plastic bricks balancing over a red corporate debt ledger",
+        "host_expression_required": "Analytical",
+        "arabic_text_hook": "إنقاذ إمبراطورية ليجو"
+      },
+      "search_trend_score": 75,
+      "research_data_availability": "High",
+      "linked_weekly_reel_seeds": [
+        {
+          "title": "Quick Executive Breakdown: LEGO Group (Turnarounds)",
+          "theme_tag": "Turnarounds",
+          "summary": "Core-competency discipline beats reckless brand extension.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 1 (Turnarounds): The single executive decision that changed LEGO Group's trajectory.",
+          "theme_tag": "Turnarounds",
+          "summary": "التنويع العشوائي خارج الكفاءة الجوهرية يدمر هوامش التشغيل؛ والعودة الصارمة للمنتج الأساسي تصنع التعافي.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        },
+        {
+          "title": "Reel 2 (Turnarounds): Why competitors misread LEGO Group's move — and the hidden strategic lesson.",
+          "theme_tag": "Turnarounds",
+          "summary": "التنويع العشوائي خارج الكفاءة الجوهرية يدمر هوامش التشغيل؛ والعودة الصارمة للمنتج الأساسي تصنع التعافي.",
+          "link": "",
+          "tier": "Tier B (Thematic Weekly Reel)"
+        }
+      ]
+    }
+  ],
+  "linked_weekly_reel_seeds": [
+    {
+      "title": "Quick Executive Breakdown: NVIDIA (Strategy)",
+      "theme_tag": "Strategy",
+      "summary": "Building a platform moat early creates asymmetric payoff during paradigm shifts.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Reel 1 (Strategy): The single executive decision that changed Swvl's trajectory.",
+      "theme_tag": "Strategy",
+      "summary": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Reel 2 (Strategy): Why competitors misread Swvl's move — and the hidden strategic lesson.",
+      "theme_tag": "Strategy",
+      "summary": "القرارات الإدارية في أوقات التحول تتطلب إعادة تقييم مصفوفة المخاطر التشغيلية والتدفقات النقدية الصافية.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Quick Executive Breakdown: NVIDIA (Strategy)",
+      "theme_tag": "Strategy",
+      "summary": "Building a platform moat early creates asymmetric payoff during paradigm shifts.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Reel 1 (Strategy): The single executive decision that changed Netflix vs. Blockbuster's trajectory.",
+      "theme_tag": "Strategy",
+      "summary": "الشركات المهيمنة تخسر أمام الابتكار التخريبي لأنها تحمي هوامش أرباحها الحالية (غرامات التأخير) بدلاً من إعادة ابتكار نموذج القيمة.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
+    },
+    {
+      "title": "Reel 2 (Strategy): Why competitors misread Netflix vs. Blockbuster's move — and the hidden strategic lesson.",
+      "theme_tag": "Strategy",
+      "summary": "الشركات المهيمنة تخسر أمام الابتكار التخريبي لأنها تحمي هوامش أرباحها الحالية (غرامات التأخير) بدلاً من إعادة ابتكار نموذج القيمة.",
+      "link": "",
+      "tier": "Tier B (Thematic Weekly Reel)"
     }
   ]
 }

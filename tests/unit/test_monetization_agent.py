@@ -38,3 +38,11 @@ def test_monetization_write_campaign_artifact(tmp_path):
     assert Path(saved).exists()
     assert Path(saved).stat().st_size > 0
 
+
+def test_monetization_year_1_plan():
+    agent = MonetizationAgent()
+    plan = agent.generate_year_1_monetization_plan()
+    assert "Head of Business Development" in plan
+    assert "Advisory" in plan
+    assert "Phase 1" in plan
+

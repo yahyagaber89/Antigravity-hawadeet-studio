@@ -59,3 +59,43 @@ def test_guardian_approves_rigorous_compliant_script(tmp_path):
     assert report.societal_value_passed is True
     assert len(report.defamation_flags) == 0
 
+
+def test_guardian_blocks_pillar_4_regional_violation():
+    guardian = GuardianAgent()
+    regional_script = {
+        "blocks": [
+            {
+                "block_id": 1,
+                "text": "تحليل أزمة حوكمة الشركات في شركة مصرية ناشئة وفق نموذج اقتصاديات الوحدة.",
+                "visual_prompt": "Wikimedia Commons archive photo",
+            }
+        ]
+    }
+    report = guardian.audit_production_script(regional_script, script_id="SCRIPT-PILLAR4-01")
+    assert report.approved is False
+    assert any("Pillar 4 Violation" in e for e in report.mandatory_edits)
+
+
+def test_guardian_blocks_street_slang_dialect_violation():
+    guardian = GuardianAgent()
+    slang_script = {
+        "blocks": [
+            {
+                "block_id": 1,
+                "text": "يا أسطى المؤسس ده هبد كلام مش مظبوط في اقتصاديات الوحدة.",
+                "visual_prompt": "Wikimedia Commons archive photo",
+            }
+        ]
+    }
+    report = guardian.audit_production_script(slang_script, script_id="SCRIPT-SLANG-01")
+    assert report.approved is False
+    assert any("Forbidden street slang" in e for e in report.mandatory_edits)
+
+
+def test_guardian_year_1_compliance_plan():
+    guardian = GuardianAgent()
+    plan = guardian.generate_year_1_compliance_plan()
+    assert "The Guardian Year 1 Quality" in plan
+    assert "Defamation" in plan
+    assert "Fair Use" in plan
+

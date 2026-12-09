@@ -1,6 +1,12 @@
 """Tools package for Hawadeet Business automation studio."""
 
 from tools.asset_engine import AssetEngineObserver, start_hawadeet_raw_observer
+from tools.design_studio import (
+    apply_finishing_touches,
+    nanobanana_generate,
+    nanobanana_reference_edit,
+    render_arabic_typography,
+)
 from tools.skills import (
     fetch_google_trends,
     fetch_stock_history,
@@ -25,6 +31,10 @@ from tools.skills import (
 __all__ = [
     "AssetEngineObserver",
     "start_hawadeet_raw_observer",
+    "nanobanana_generate",
+    "nanobanana_reference_edit",
+    "render_arabic_typography",
+    "apply_finishing_touches",
     "fetch_google_trends",
     "fetch_stock_history",
     "fetch_youtube_comments",

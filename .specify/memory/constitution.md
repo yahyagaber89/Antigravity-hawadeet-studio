@@ -1,97 +1,76 @@
 <!--
 Sync Impact Report:
-- Version change: v1.2.0 -> v1.3.0
-- Ratified from: The Founder Constitution.docx
+- Version change: v1.3.0 -> v5.0.0
+- Ratified from: Hawadeet OS v5 Architecture (specs/hawadeet_v5_architecture.md) & The 7 Master Creator Strategies (strategy_master/)
 - Principles modified/added:
-  - Formally codified the Founder's Five Laws into the studio's governance:
-    - Law 1: The Agile MVP Release (Phased 3-month rollout focusing on the Core Triad: Ideation, Research, and Scriptwriter before scaling Asset Engine and CSO).
-    - Law 2: The Open-Source & Static Visual Mandate (Exclusively open-source/Wikimedia Commons B-roll; commercial stock platforms like Shutterstock are strictly forbidden; personal founder images must be presented strictly as static slideshows with artificial animation strictly forbidden).
-    - Law 3: The Empirical Rigor Standard (Advanced research methodology, audited SEC/EGX filings, and zero unverified narrative assumptions).
-    - Law 4: The Unbreakable Cadence (Non-negotiable weekly physical recording block; studio consistency treated like a 7:00 AM, 4-day training split).
-    - Law 5: The Human-in-the-Loop (HITL) Veto (Executive Producer holds absolute veto; mandatory gates at episode_pitch.json and final Filmora render).
-  - Maintained full alignment with Schema Strictness, 25-30m Masterclass Narrative DNA, 3+2 Dual-Source Micro-Content (with strict non-duplication), and Virtual Director physical hardware constraints.
-- Quality Gates updated:
-  - Explicitly aligned with Founder Laws 1, 2, 3, 4, and 5.
+  - Ratified Articles I–V of Hawadeet OS v5 into SpecKit's supreme Project Constitution:
+    - Article I: Single Source of Truth Architecture (16 canonical agents in `agents/`, backwards-compatible shim in `studio/agents/__init__.py`, 9 `.agents/skills/` playbooks).
+    - Article II: The 5-State Packaging-First, Voice-DNA & Sequential Director Pipeline (`STATE_0` -> `STATE_5`, Gates 1–4).
+    - Article III: The Global Artist vs. Deterministic Brush Principle (`ModelTier.PRO` / `gemini-4-argon` critical thinking vs. deterministic Python execution brushes).
+    - Article IV: The 100% Non-Arab Global Business Case Mandate & 60/20/20 + 3+2 Content Ecosystem (2-Tier Evidence Protocol, Cairo/Riyadh/Dubai boardroom mirror).
+    - Article V: The 7 Master Creator Strategies Constitutional Binding (`strategy_master/01` through `07`).
+  - Preserved the Founder's Five Laws (Agile MVP, Open-Source & Static Visual Mandate, Empirical Rigor, Unbreakable Cadence, HITL Veto) and Identity/Tone constraints.
 - Follow-up TODOs: None
 -->
 
-# Hawadeet Business (حواديت بيزنس) Automated Studio Constitution
+# Hawadeet Business (حواديت بيزنس) Automated Studio Constitution (v5.0.0)
 
-## The Founder's Laws & Core Principles
+## Preamble & Supremacy
 
-### I. The Agile MVP Release (Law 1: Phased Architectural Strategy)
-The studio MUST apply a phased releasing strategy to the Antigravity architecture. The studio MUST NOT delay publishing its first production-ready video while waiting for all seven agents to achieve complete autonomy. Pre-production throughput MUST achieve a production-ready Minimum Viable Product (MVP) within the first three months, driven by the Core Triad: Ideation Agent, Research Agent, and Scriptwriter Agent. Automated Asset Engine and Chief Strategy Officer (CSO) agents are phased in incrementally as the production foundation matures.
+This Constitution is the supreme governance law of **Hawadeet Business (حواديت بيزنس)** by Dr. Yahya Gaber (MBA, DBA Candidate). All future SpecKit specifications, implementation plans, tasks, agent prompts, schemas, and automated pipelines MUST conform to these Articles and the Founder's Laws. This document supersedes all ad-hoc agent prompts, scripts, and default behaviors across the workspace.
 
-### II. The Open-Source & Static Visual Mandate (Law 2: Asset Engine Constraints)
-The Asset Engine and video assembly pipelines MUST operate under strict ethical and licensing asset constraints:
-- **Open-Source Sourcing Exclusivity**: All supplementary visual assets, historical footage, and B-roll MUST be sourced exclusively from open-source and public-domain repositories (e.g., Wikimedia Commons, CC0 public archives). Commercial stock platforms (e.g., Shutterstock, Getty Images) are strictly FORBIDDEN.
-- **Static Personal Imagery Mandate**: Any personal photographs or portrait images of the founder (Yahya) utilized in video edits, motion sequences, or thumbnails MUST be presented strictly as static images or slideshow sequences. Artificial animation, deepfakes, AI video puppetry, or synthetic facial manipulation of the founder's personal likeness is strictly FORBIDDEN.
+---
 
-### III. The Empirical Rigor Standard & Truth Grounding (Law 3: Zero Hallucination)
-The content pipeline MUST treat all research with the exact rigor of an advanced academic research methodology project. The Research Agent MUST NOT rely on narrative assumptions, conventional internet wisdom, or unchecked LLM parametric memory. Every business case study, historical event, financial valuation, and strategic breakdown MUST be grounded in empirical data (audited SEC EDGAR filings, EGX regulatory disclosures, or verified company financial releases) before it reaches the Scriptwriter. Speculative or analytical deductions must be explicitly cited as strategic analysis.
+## The Five Constitutional Articles of Hawadeet OS v5
 
-### IV. The Unbreakable Cadence (Law 4: Physical Production Discipline)
-Algorithmic growth and audience trust demand the ruthless consistency of a 7:00 AM, four-day-a-week physical training split. While automated software agents operate 24/7, the ultimate studio throughput is governed by physical recording sessions. The founder MUST lock in a non-negotiable weekly time block dedicated strictly to recording on set in front of the lighting umbrellas and the teleprompter.
+### Article I — Single Source of Truth Architecture
+1. **Canonical Agent Registry (`agents/`):** All **16 canonical studio agents** reside strictly in `agents/` (`cdo.py`, `cso.py`, `ideation.py`, `research.py`, `dida.py`, `scriptwriter.py`, `guardian.py`, `virtual_director.py`, `post_production.py`, `asset_engine.py`, `cmo.py`, `designer_agent.py`, `engagement.py`, `monetization.py`, `publishing.py`, and `studio_orchestrator.py` / `studio/orchestrator/`).
+2. **Backwards-Compatible Shim:** `studio/agents/__init__.py` MUST remain a clean backwards-compatible re-export shim; duplicate agent implementations outside `agents/` are strictly forbidden.
+3. **Domain Skill Playbooks (`.agents/skills/`):** Agent capabilities are grounded in the **9 `.agents/skills/` playbooks** (`global-business-case-routing`, `forensic-and-historical-research`, `voice-dna-and-artistic-directing`, `dramatic-scriptwriting`, `graphic-design-studio`, `motion-graphics-engine`, `forensic-infographics-engine`, `post-production-studio`, `community-debate-and-b2b-crm`).
 
-### V. The Human-in-the-Loop (HITL) Veto (Law 5: Absolute Strategic Veto)
-While the Executive Orchestrator coordinates the pipeline graph, the founder (Yahya) holds the keys to brand authority. The workflow MUST ALWAYS pause execution at defined checkpoints for explicit manual sign-off:
-- **Gate 1**: Mandatory approval of candidate pitches in `episode_pitch.json` before triggering empirical research.
-- **Gate 2**: Audited sign-off on the empirical financial proofs in `case_dossier.md`.
-- **Gate 3**: Teleprompter script and dialect approval in `production_script.json`.
-- **Gate 4**: Final review of the pre-assembled Filmora XML timeline and exported video render before public syndication.
-AI agents scale production throughput, but the founder's strategic judgment guarantees the brand's intellectual authority.
+### Article II — The 5-State Packaging-First, Voice-DNA & Sequential Director Pipeline
+Every episode MUST execute the deterministic 5-State pipeline with mandatory Human-in-the-Loop (HITL) Gates:
+1. **`STATE_0_TELEMETRY`:** `CDOAgent` (`kaizen_directives.json`) + `CSOAgent` (`strategic_roadmap.json`) + `EngagementAgent` (`community_pulse.json`). Enforces the 2-Tier Kaizen Confidence Law (`N=1` `ADVISORY_OBSERVATION` vs. `N>=3` `MANDATORY_STRUCTURAL_DIRECTIVE`).
+2. **`STATE_1_PACKAGING_FIRST` (Gate 1):** `IdeationAgent` + `CMOAgent` + `DesignerAgent` lock the packaging promise, Arabic CTR titles, and 3 compositional thumbnail concepts *before* research begins (`01_packaging_pitches.json` -> Gate 1 -> `01_approved_packaging.json`).
+3. **`STATE_2_FORENSIC_RESEARCH_AND_VOICE_DNA` (Gate 2):** `ResearchAgent` compiles the dual-verified dossier (`02_case_dossier.json`), and `DidaAgent` captures Dr. Yahya's verbatim `.ogg` voice notes into `02b_yahya_voice_dna.json`.
+4. **`STATE_3_SCRIPT_GUARDIAN_AND_DIRECTOR` (Gate 3):**
+   - `ScriptwriterAgent` runs the 3-Lens Writers' Room and **South Park "Therefore/But" Causality Engine** (`CausalityLinter`).
+   - `GuardianAgent` runs an autonomous self-healing audit loop (max 2 retries) enforcing Pillar 4 and *عامية المثقفين*.
+   - **Sequential Execution:** `VirtualDirectorAgent` runs *strictly after* `GuardianAgent` approval to generate `03b_director_cues_and_callsheet.json` (`DirectorCueSheet`), including `teleprompter_rig_spec` and `batch_shoot_bundle`.
+5. **`STATE_4_UNIFIED_POST_AND_CREATIVE_AGENCY` (Gate 4):** `StudioAssetEngine` (`detect_and_prune_retakes`, `verify_and_materialize_v3_assets`, Filmora XML) + `PostProductionAgent` (`-14.0 LUFS` 3-stem audio, 3-Band PSF, Teal-Orange) + `DesignerAgent` / `CMOAgent` (`04_launch_kit.json`, V2 thumbnails, 7-slide LinkedIn carousel, 2-Page Executive Tear-Sheet).
+6. **`STATE_5_OMNICHANNEL_LAUNCH`:** `PublishingAgent` + `MonetizationAgent` + `EngagementAgent` execute Sunday 16:9 launch, 3+2 weekday reels, 3-Scenario Launch Triage (`diagnose_launch_triage`), and Church-and-State B2B monetization.
 
-### VI. Schema Strictness & Contract-First Inter-Agent Architecture
-All communication between studio agents (CSO, Ideation, Research, Scriptwriter, Virtual Director, Asset Engine, and Publishing) MUST pass through rigid, validated Draft-07 JSON schemas. No unstructured or unvalidated state passing is permitted across pipeline boundaries. Any artifact that fails schema validation MUST halt pipeline progression immediately.
+### Article III — The Global Artist vs. Deterministic Brush Principle
+1. **The Global Artist (`ModelTier.PRO` / `gemini-4-argon`):** Critical thinking, divergent ideation, narrative tension, visual metaphor selection, Socratic boardroom debate framing, and cinematic directing decisions MUST be driven by `ModelTier.PRO` reasoning.
+2. **The Deterministic Brush:** Python deterministic code (`ffmpeg`, Playwright, `rembg`, `CausalityLinter`, `DialectLinter`, `VisualAuditor`, Filmora FCP-7 XML) serves strictly as the high-precision execution brush and automated quality gate—never as a substitute for editorial creativity.
 
-### VII. Narrative DNA & Flexible Pacing (25–30 Minute Masterclass)
-Episodes MUST sustain high viewer retention (25–30 minutes) without adopting a rigid, copy-paste feel. The narrative organically adapts to the business story while respecting the 5-phase educational arc:
-1. **The Hook (0:00 - 2:00)**: Opening counter-intuitive paradox or high-stakes business mystery.
-2. **The Genesis (2:00 - 8:00)**: Founder psychology, early market conditions, and initial scaling.
-3. **The Core Arc (8:00 - 22:00)**: Friction of scale, peak success, or strategic blind spots; MUST seamlessly integrate academic business models (e.g., Porter, Blue Ocean, Christensen's Disruption, Unit Economics) relevant to the seasonal theme.
-4. **The Resolution (22:00 - 27:00)**: The ultimate outcome—turnaround, acquisition, or collapse.
-5. **The Masterclass (27:00 - 30:00)**: Robust, actionable strategic takeaways and managerial principles for modern Arab professionals and entrepreneurs.
+### Article IV — The 100% Non-Arab Global Business Case Mandate & 60/20/20 + 3+2 Content Ecosystem
+1. **Pillar 4 — 100% Non-Arab Global Business Case Studies:** Every documentary editorial episode (`Acts 1–5`) MUST examine a **100% Non-Arab global business case study** (US, European, Asian, or global market leaders) across Strategy, Marketing Wars, Supply Chain, Leadership, Innovation, M&A, Turnarounds, or Corporate Drama. Regional Arab companies are strictly forbidden as editorial case subjects (`GuardianAgent` hard veto), though approved regional B2B partners may appear exclusively inside isolated `sponsor_bridge` blocks (`audit_sponsor_bridge`).
+2. **Global Case, Local Boardroom Mirror:** Every global case MUST be mirrored to the operational realities of Cairo, Riyadh, and Dubai executive boardrooms.
+3. **2-Tier Evidence Protocol:** Quantitative claims require primary filings (SEC EDGAR, court dockets, HBR cases); human drama and boardroom tension are grounded in attributed journalism and executive biographies.
+4. **60/20/20 Long-Form Cadence & 3+2 Weekly Short-Form Ecosystem:** Long-form episodes follow a rolling **60% Hub / 20% Hero / 20% Evergreen Help** portfolio mix, paired every week with **3 In-Episode Extractions + 2 Bespoke On-Set 9:16 Reels** (`3+2` non-duplication mandate).
 
-### VIII. Embedded Micro-Content Pipeline (3+2 Dual-Source Architecture)
-Short-form content is an intrinsic derivative of the weekly production cycle, delivering exactly 5 vertical videos scheduled one per weekday across TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts:
-- **Group A: 3 In-Episode Extractions (Extracted from 25–30 min Masterclass)**:
-  1. *Short 1 (The Hook & Catalyst)*: Opening paradox or dramatic metric shift (`[SHORT_1]`).
-  2. *Short 2 (The Catchy Dramatic Conflict)*: Boardroom dispute, catastrophic blunder, or cash burn crisis (`[SHORT_2]`).
-  3. *Short 3 (The Strategic Recommendation)*: Distilled actionable managerial takeaway (`[SHORT_3]`).
-- **Group B: 2 Bespoke Standalone Shorts (Filmed on Set on the Same Shoot Day)**:
-  4. *Short 4 (Theory in Simple Language)*: Standalone 45–60s explainer translating the academic framework into plain Egyptian Arabic with an intuitive, everyday metaphor (`[SHORT_4]`).
-  5. *Short 5 (Current Trend Reflection)*: Standalone 45–60s reflection connecting the case study framework to an active modern business trend or market event (`[SHORT_5]`).
-- **Strict Non-Duplication Mandate (NON-NEGOTIABLE)**:
-  The Scriptwriter and Executive Producer MUST guarantee that none of the 5 shorts contain overlapping, repetitive, or duplicate dialogue, examples, or takeaways. The host must never repeat himself across the week; each short must stand alone with a fresh hook and distinct value proposition.
+### Article V — The 7 Master Creator Strategies Constitutional Binding
+The following 7 Master Strategy Playbooks in `strategy_master/` (generated via `tools/generate_7_strategies.py`) are constitutionally binding operational law for every agent and human operator:
+1. [01_brand_and_positioning_strategy.md](../../strategy_master/01_brand_and_positioning_strategy.md) (`CSOAgent` + `GuardianAgent`)
+2. [02_content_and_story_strategy.md](../../strategy_master/02_content_and_story_strategy.md) (`IdeationAgent` + `ResearchAgent` + `ScriptwriterAgent`)
+3. [03_packaging_and_distribution_strategy.md](../../strategy_master/03_packaging_and_distribution_strategy.md) (`CMOAgent` + `DesignerAgent` + `studio/creative_agency/`)
+4. [04_audience_and_community_strategy.md](../../strategy_master/04_audience_and_community_strategy.md) (`EngagementAgent` + `DidaAgent`)
+5. [05_monetization_and_b2b_strategy.md](../../strategy_master/05_monetization_and_b2b_strategy.md) (`MonetizationAgent` + `GuardianAgent`)
+6. [06_operations_and_production_strategy.md](../../strategy_master/06_operations_and_production_strategy.md) (`VirtualDirectorAgent` + `PostProductionAgent` + `StudioAssetEngine`)
+7. [07_data_analytics_and_kaizen_strategy.md](../../strategy_master/07_data_analytics_and_kaizen_strategy.md) (`CDOAgent` + `CSOAgent`)
 
-### IX. Virtual Director & Physical Studio Alignment
-All production instructions, camera cueing, and set guidance MUST align strictly with the physical studio hardware:
-- **Lighting**: Speedlite flash umbrellas mounted on tripod light stands (COOPIC) set to a 45° key bounce and soft fill.
-- **Audio**: Dual-channel wireless microphone system (JOUNIVO) clipped 18cm below the chin, recorded as pristine external `.wav` at unity gain with a secondary -6dB safety track.
-- **Framing & Camera**: Solo host (Yahya) on a fixed 4K A-camera. Dynamic energy and pacing are driven in post-production via digital punch-ins (1.0x master context to 1.15x dramatic focus) and on-screen educational graphic overlays (charts, matrices, frameworks).
-- **Session Workflow**: On Saturday shoot days, Yahya records the full 25–30 minute masterclass, followed immediately by raw takes for Bespoke Shorts 4 and 5 in the exact same studio setup.
+---
 
-## Production Constraints & Identity
+## The Founder's Five Laws & Identity Constraints (Preserved from v1.3.0)
 
-### Identity & Tone of Voice
-- **Channel**: حواديت بيزنس (Hawadeet Business)
-- **Host / Persona**: Yahya — positioned as a respected, authoritative business teacher and strategist (MBA, ongoing DBA, 15 years enterprise digital transformation).
-- **Language**: Professional, smart, entrepreneurial Egyptian Arabic (عامية المثقفين ورجال الأعمال). The tone must be authoritative, intellectually engaging, and educational without being dry.
-- **Strict Prohibition**: Heavy street slang (e.g., *يا أسطى*, *طحن*, *روش*, *هبد*, *سرسجي*) or overly casual colloquialisms that could undermine the host's credibility as a sophisticated educator are strictly forbidden.
+1. **Law 1 — Agile MVP & Iterative Throughput:** Never stall production throughput waiting for perfection; maintain the **2-Episode Evergreen Buffer Vault (`media/buffer_vault/`)**.
+2. **Law 2 — Open-Source & Static Personal Visual Mandate:** Exclusively Wikimedia Commons / CC0 / public-domain archival assets (zero Shutterstock/Getty); personal photographs of Dr. Yahya MUST remain static (zero AI video puppetry or deepfakes).
+3. **Law 3 — Empirical Rigor & Zero Hallucination:** Zero unverified financial or historical claims; all contracts validated via Pydantic / Draft-07 JSON schemas.
+4. **Law 4 — The Unbreakable Cadence:** Weekly **90-Minute Saturday 1+3 Batch Shoot** (1 Main `16:9` Episode + 3 Thematic `9:16` Reels) with COOPIC 45° lighting, JOUNIVO dual-channel audio (`-6dB` safety), and `35%` center-column teleprompter at `2.2m`.
+5. **Law 5 — Human-in-the-Loop (HITL) Veto:** Dr. Yahya holds absolute veto at **Gates 1, 2, 3, and 4**.
+6. **Identity & Dialect (*عامية المثقفين*):** Refined, authoritative Egyptian Arabic of an executive strategist (MBA, DBA). Street slang (*يا أسطى، طحن، روش، هبد، سرسجي*) is strictly forbidden.
 
-### Strategic Direction & The North Star
-- **The Societal Value Test**: Every strategic decision, show concept, and seasonal theme must pass the Societal Value Test: *Does this educate Arab youth, broaden their horizons, and equip them for the modern business and technology landscape?*
-- **Originality First**: The content direction must set the intellectual agenda through original, research-backed business media rather than reactive trend-chasing.
+---
 
-## Governance & Quality Gates
-
-1. **Supremacy**: This Constitution supersedes all ad-hoc agent prompts, scripts, and default behaviors across the workspace.
-2. **Quality Gates**:
-   - **Gate 1**: Pitch Selection (`episode_pitch.json` approved by Yahya).
-   - **Gate 2**: Empirical Dossier Audit (`case_dossier.md` verified against SEC/EGX sources).
-   - **Gate 3**: Production Script Sign-Off (25-min teleprompter prose + 5 non-overlapping shorts tags approved by Yahya).
-   - **Gate 4**: Assembly & Editorial Approval (~15-minute review of Filmora XML timeline).
-   - **Gate 5**: Distribution Sign-Off (Friday 3:00 PM long-form + 5 weekday shorts uploaded to YouTube).
-3. **Amendment Process**: Amendments require formal documentation, version increments, and Executive Producer sign-off.
-
-**Version**: 1.3.0 | **Ratified**: 2026-10-29 | **Last Amended**: 2026-10-31
+**Version**: 5.0.0 | **Ratified**: 2026-11-16 | **Supersedes**: v1.3.0 (2026-10-31)

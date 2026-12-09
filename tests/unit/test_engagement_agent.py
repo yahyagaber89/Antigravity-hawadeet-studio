@@ -32,3 +32,26 @@ def test_engagement_write_pulse_artifact(tmp_path):
     assert Path(saved).exists()
     assert Path(saved).stat().st_size > 0
 
+
+def test_engagement_mine_debate_arguments():
+    agent = EngagementAgent()
+    comments = [
+        {"commenter_name": "Ahmed_Founder", "text": "أنا مع الاستحواذ السريع M&A لكسب الحصة السوقية"},
+        {"commenter_name": "Sara_CFO", "text": "النمو العضوي R&D أفضل بكثير من مخاطر الاندماج"},
+        {"commenter_name": "Troll", "text": "كذابين ونصابين"},
+        {"commenter_name": "Mohamed_Director", "text": "إعادة شراء الأسهم buyback هو القرار السليم للحفاظ على الكاش"},
+    ]
+    mined = agent.mine_debate_arguments(comments, topic="Capital Allocation Crisis")
+    assert mined["total_analyzed_comments"] == 3  # Troll filtered
+    assert "voting_split" in mined
+    assert len(mined["top_community_arguments"]) <= 3
+    assert "rapid_response_hook" in mined
+
+
+def test_engagement_year_1_plan():
+    agent = EngagementAgent()
+    plan = agent.generate_year_1_engagement_plan()
+    assert "Head of Community & Culture" in plan
+    assert "Audience Cultivation" in plan
+    assert "Boardroom Debate" in plan
+

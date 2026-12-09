@@ -13,8 +13,8 @@ import json
 from pathlib import Path
 import pytest
 
-from studio.agents.asset_engine import StudioAssetEngine
-from studio.agents.publishing import PublishingAgent
+from agents.asset_engine import StudioAssetEngine
+from agents.publishing import PublishingAgent
 from studio.contracts.state import PipelineStage
 from studio.contracts.validator import SchemaValidator
 from studio.orchestrator.pipeline import StudioPipelineOrchestrator

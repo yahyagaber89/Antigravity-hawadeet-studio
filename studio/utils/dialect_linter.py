@@ -30,12 +30,37 @@ RECOMMENDED_REPLACEMENTS = {
     "بيفتي": "يتحدث دون استناد لأرقام وتقارير رسمية",
 }
 
+# Canonical Egyptian "Boardroom Ammiya" (لغة القعدة التنفيذية) upgrades for stiff translated English
+BOARDROOM_AMMIYA_REPLACEMENTS = {
+    "الخطة فشلت فشل ذريع والميزانية نفدت": "الخطة لبست في الحيط، والكاش كان بيتحرق والعداد بيعد على الفاضي",
+    "التمسك الأعمى بالخطة المسبقة": "عناد الإدارة لما تقفل دماغها على خطة مكتوبة على الورق في التكييف والواقع في الشارع بيقول عكس كده",
+    "الاستراتيجية الناشئة من السوق": "الفرصة اللي بتطلعلك من قلب الزبون في الشارع وإنت مش عامل حسابها",
+    "نقطة التحول الاستراتيجية": "اللحظة اللي قلبت الترابيزة وأنقذت الشركة من القفل",
+    "استراتيجية التبني من أسفل لأعلى": "دخلوا للشركة من باب الموظفين الصغيرين لحد ما الإدارة لقت نفسها مضطرة تشتري",
+}
+
+STIFF_TRANSLATED_BUSINESS_PHRASES = (
+    "فشل ذريع",
+    "التمسك الأعمى بالخطة",
+    "الاستراتيجية الناشئة من السوق",
+    "نقطة التحول الاستراتيجية",
+    "التبني من أسفل لأعلى",
+)
+
 
 class DialectLinter:
     def __init__(self, custom_blacklist: List[str] = None):
         self.blacklist = FORBIDDEN_STREET_SLANG.copy()
         if custom_blacklist:
             self.blacklist.extend(custom_blacklist)
+
+    @staticmethod
+    def upgrade_to_boardroom_ammiya(text: str) -> str:
+        """Replace stiff translated Arabic business phrases with authentic Egyptian Boardroom Ammiya."""
+        upgraded = text or ""
+        for stiff, authentic in BOARDROOM_AMMIYA_REPLACEMENTS.items():
+            upgraded = upgraded.replace(stiff, authentic)
+        return upgraded
 
     def scan_text(self, text: str) -> List[Tuple[str, str]]:
         """Scans text for prohibited slang words.

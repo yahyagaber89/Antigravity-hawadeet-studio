@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "channel": "Hawadeet Business (حواديت BUSINESS)",
+  "competitor_benchmarks": [
+    {
+      "name": "Al-Daheeh (الدحيح)",
+      "visual_signature": "Single dramatic narrative scene or symbolic object on left with clean frameless Arabic hook stacked at bottom-left, wide English tracking metadata, zero UI widget clutter.",
+      "storytelling_edge": "Opens with an intimate human anecdote or absurd contradiction before zooming into systemic mechanics."
+    },
+    {
+      "name": "Al-Mokhbir Al-Eqtisady (المخبر الاقتصادي)",
+      "visual_signature": "Cinematic forensic scene blending crisis atmosphere, dark obsidian vignette, host on right with natural rim shadow, 2-3 word mystery Arabic hook.",
+      "storytelling_edge": "Follows the exact cash trail, hidden SEC footnote, and balance-sheet pressure."
+    },
+    {
+      "name": "Atheer (أثير)",
+      "visual_signature": "High-contrast filmic documentary still on left, unencumbered breathing space, restrained editorial typography.",
+      "storytelling_edge": "Human psychology & geopolitical/market irony without comedic dilution."
+    },
+    {
+      "name": "El-Ghandour (الغندور)",
+      "visual_signature": "Dramatic photorealistic storytelling scene on left + frameless 2-line Cairo-Black Arabic hook with deep drop shadow + wide-tracked English subtitle below.",
+      "storytelling_edge": "Treats corporate survival like a thriller where minutes and cash reserves decide fate."
+    },
+    {
+      "name": "El-Sharq El-Awsat El-Gadeed",
+      "visual_signature": "Borderless skewed crimson parallelogram (#D9381E, skewX(-11deg)) behind white Line 1 tightly overlapping giant frameless Line 2 below.",
+      "storytelling_edge": "Immediate ideological or strategic collision framed in two crisp visual beats."
+    },
+    {
+      "name": "Fath El-Hadara (فتح الحضارة)",
+      "visual_signature": "Tactile tilted 4-edge ragged torn archival newspaper slab (#F3EAD8) anchored bottom-left with distressed charcoal & crimson ink.",
+      "storytelling_edge": "Debunks official historical consensus using ignored archival records."
+    },
+    {
+      "name": "Hubert Rhomberg",
+      "visual_signature": "Executive architectural poise, industrial/engineering depth on left, zero clickbait stickers, clean dark negative space.",
+      "storytelling_edge": "Strategic construction, capital discipline, and asymmetric operating innovation."
+    }
+  ],
+  "good_viral_arabic_title_patterns": [
+    "من شقة بـ 80 دولار وأكل سردين على الأرض.. كيف ابتلعت 'لعبة أطفال' 50% من سوق أمريكا؟ | حواديت بيزنس",
+    "خطة هوندا المثالية كانت هتعلن إفلاسها في أمريكا.. إزاي غلطة غير مقصودة أنقذت الشركة؟ | حدوتة Honda",
+    "الشركة اللي رفضت شيك بـ 100 مليون دولار عشان تخسر 90% من قيمتها في 48 ساعة!",
+    "وثيقة سرية من 4 صفحات كشفت كذبة أكبر شركة استشارات في العالم.. الحكاية الحقيقية لـ Honda",
+    "المهندس اللي اتطرد من مكتبه الصبح فأسس منافس باع بـ 27.7 مليار دولار!",
+    "ليه شركة نوكيا كانت عارفة إن الآيفون هيدمرها سنة 2007.. ورغم كده ما عملتش حاجة؟",
+    "طيارتان ونص طائرة في التكساس.. كيف هزمت شركة مفلسة عمالقة الطيران بـ 10 دقائق فقط؟",
+    "غلطة في إيميل برمجي بـ 300 مليون دولار أنقذت شركة ألعاب مفلسة وحولتها لإمبراطورية Slack!",
+    "المدير العام نزل الشارع بموتوسيكل بـ 250 دولار.. اللحظة اللي قلبت تاريخ التجارة اليابانية!",
+    "الرقم المدفون في الهامش رقم 14: كيف تحول 250 ألف دولار في لوس أنجلوس إلى احتكار بـ 50%؟"
+  ],
+  "banned_textbook_cliches": [
+    "سقوط الخطة المثالية",
+    "تشريح إداري ومالي لشركة",
+    "المفهوم الأكاديمي وراء نجاح",
+    "دراسة حالة شاملة حول استراتيجية",
+    "5 دروس مستفادة في الإدارة الاستراتيجية من",
+    "التحليل الاستراتيجي لنمو وتوسع شركة",
+    "مقارنة بين التخطيط الاستراتيجي والإدارة المرنة",
+    "رحلة نجاح الشركة من التأسيس إلى القمة",
+    "أهم أسباب تفوق الشركة في السوق العالمي",
+    "ملخص كتاب ونظريات الإدارة في تجربة"
+  ],
+  "clean_benchmark_visual_rules": [
+    "RULE 1 (RULE OF 2 VISUAL MASSES): NEVER put both a cutout object AND a giant floating number ('1959' / '50CC' / '$250K') colliding in the sky at the same time. Compose strictly with Dr. Yahya on the right + ONE unified dramatic AI/archival scene on the left + ONE bold Arabic hook at bottom-left.",
+    "RULE 2 (NO FAKE YELLOW STICKER OUTLINE): NEVER draw a fake yellow CSS sticker outline (drop-shadow(-4px -2px 0px #FACC15)) around Dr. Yahya's black t-shirt. Blend him using a natural deep ambient dark shadow and subtle upper-head rim light.",
+    "RULE 3 (AUTHENTIC BENCHMARK TYPOGRAPHY LOCKUPS): Exclusively use one of the three master lockups at bottom-left: (a) El-Ghandour / Al-Daheeh frameless giant hook + wide-tracked bottom subtitle, (b) El-Sharq borderless skewed crimson parallelogram behind Line 1 + giant frameless Line 2, or (c) Fath El-Hadara ragged 4-edge torn vintage newspaper slab."
+  ],
+  "narrative_hook_benchmarks": [
+    "Open with an irreconcilable concrete contradiction within the first 25 seconds (e.g., $250K FX cap vs US giants; 3-hour lunch crisis vs trillion-dollar pivot).",
+    "Drive every scene transition via South Park causality ('وبالتالي / لذلك' consequence or 'لكن / المفاجأة' conflict), never linear chronology ('وبعدين / ثم').",
+    "Embed a primary archival document, cash figure, or eyewitness boardroom detail in every act before revealing the academic framework as the Trojan Horse insight."
+  ]
+}

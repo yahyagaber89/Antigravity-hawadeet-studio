@@ -33,15 +33,15 @@ def test_state_manager_gate_approvals(tmp_path):
     state_file = tmp_path / "pipeline_state.json"
     mgr = StateManager(state_file=state_file)
     state = mgr.initialize_episode("EPISODE-TEST-01")
-    assert state.current_state == PipelineStage.STATE_1_IDEATION
+    assert state.current_state == PipelineStage.STATE_1_PACKAGING_FIRST
     assert not state.gate_approvals.gate_1_pitch_approved
 
     # Approve Gate 1
     updated = mgr.approve_gate(1)
     assert updated.gate_approvals.gate_1_pitch_approved
-    assert updated.current_state == PipelineStage.STATE_2_RESEARCH
+    assert updated.current_state == PipelineStage.STATE_2_FORENSIC_RESEARCH_AND_VOICE_DNA
 
     # Approve Gate 2
     updated = mgr.approve_gate(2)
     assert updated.gate_approvals.gate_2_dossier_approved
-    assert updated.current_state == PipelineStage.STATE_3_PRODUCTION
+    assert updated.current_state == PipelineStage.STATE_3_SCRIPT_GUARDIAN_AND_DIRECTOR

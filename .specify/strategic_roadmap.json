@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "quarter": "Q1-2027",
-  "season_theme": "Corporate Governance & Capital Allocation Fractures",
+  "season_theme": "Global Corporate Governance & SEC Audits (Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf)",
   "societal_value_assessment": {
-    "north_star_educational_thesis": "Educating Arab youth on capital discipline and enterprise board governance.",
+    "north_star_educational_thesis": "Equipping Arab executives and builders with forensic governance insights grounded in Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf.",
     "target_skills_developed": [
-      "Financial Statement Analysis",
-      "Corporate Governance Audit",
-      "Unit Economics Modeling"
+      "Applied Organisation Theory And Design.Pdf",
+      "Capital Allocation Rigor",
+      "Unit Economics Auditing"
     ]
   },
   "upcoming_strategic_initiatives": [
@@ -15,33 +15,39 @@
       "initiative_id": "INIT-2027-THNDR",
       "category": "Strategic Partnership",
       "target_partner_or_entity": "Thndr",
-      "strategic_objective": "Co-branded financial literacy series for retail Arab investors."
+      "strategic_objective": "Co-branded corporate governance & unit-economics series aligned with Thndr (Co-branded financial literacy and investment diligence masterclass series.)."
     },
     {
-      "initiative_id": "INIT-2027-AUC",
+      "initiative_id": "INIT-2027-EXECFORUM",
       "category": "Offline/Educational Expansion",
-      "target_partner_or_entity": "American University in Cairo",
-      "strategic_objective": "Interactive university masterclass tour on digital transformation."
+      "target_partner_or_entity": "MENA Executive Case Lab (Organisation Theory And Design.Pdf)",
+      "strategic_objective": "Interactive boardroom workshop dissecting global SEC filings via Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf."
+    },
+    {
+      "initiative_id": "INIT-2027-FORMAT",
+      "category": "Format Innovation",
+      "target_partner_or_entity": "Hawadeet Business Documentary Lab",
+      "strategic_objective": "Pacing upgrade adopting 'Long-Form Deep Dive Primacy' and forensic primary-document callouts."
     }
   ],
   "quarterly_okrs_and_revenue_targets": {
-    "audience_growth_okr": "Reach 35,000 to 50,000 executive subscribers and maintain 50% Average Percentage Viewed.",
-    "societal_reach_okr": "Empower 10,000 Arab entrepreneurs through MBA-level case breakdowns.",
-    "annual_revenue_target_usd": 35000.0
+    "audience_growth_okr": "Achieve projected retention lift +4.0% while scaling executive subscribers.",
+    "societal_reach_okr": "Deliver Q1-2027 forensic case breakdowns grounded in Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf, Organisation Theory And Design.Pdf.",
+    "annual_revenue_target_usd": 36063.51
   },
   "the_kaizen_directive": {
-    "diagnosed_retention_issue": "Drop-off of 12.0% at minute 10:15 during The Core Arc in VID-SWVL-01.",
-    "scriptwriter_micro_optimization": "Introduce the academic theory using a dramatic boardroom crisis anecdote before displaying matrices.",
-    "director_asset_optimization": "Trigger 1.15x digital punch-in and dark high-contrast graphic card at minute 10:00."
+    "diagnosed_retention_issue": "Drop-off of 12.0% at minute 10:15 during The Core Arc in EP-2026-10-01.",
+    "scriptwriter_micro_optimization": "Anchor analytical frameworks inside a high-stakes boardroom dilemma; target lift +4.0%.",
+    "director_asset_optimization": "Deploy pattern-interrupt SEC callouts aligned with 'Long-Form Deep Dive Primacy'."
   },
   "the_differentiation_play": {
-    "macro_competitor_evaluated": "Al-Daheeh",
-    "observed_format_limitation": "Competitors focus heavily on comedic skits; leave business executives underserved.",
-    "our_blue_ocean_advantage": "Hawadeet Business delivers MBA/DBA executive rigor with zero street slang."
+    "macro_competitor_evaluated": "Regional Infotainment Leaders",
+    "observed_format_limitation": "High entertainment energy often omits audited financial statements and capital allocation rigour.",
+    "our_blue_ocean_advantage": "Hawadeet Business fuses documentary suspense with MBA/DBA primary-filing discipline."
   },
   "innovation_experiment": {
-    "experiment_name": "Interactive Live Balance Sheet Breakdown",
-    "hypothesis": "Live audience auditing of a real MENA balance sheet will boost average retention by 15%.",
-    "execution_parameters": "Test in week 4 episode as a special 5-minute interactive segment."
+    "experiment_name": "Q1-2027 Live Filing Audit Pilot",
+    "hypothesis": "Integrating 'Long-Form Deep Dive Primacy' into Act 3 will lift session depth and achieve +4.0% retention gain.",
+    "execution_parameters": "Run structured 5-minute primary filing teardown in flagship quarter episode and track APV delta."
   }
 }

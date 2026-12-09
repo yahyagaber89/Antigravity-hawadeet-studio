@@ -27,3 +27,29 @@ def test_cdo_write_and_format_dashboard(tmp_path):
     assert "لوحة القيادة الرقمية والأداء التحليلي" in dashboard
     assert "Al-Daheeh" in dashboard
 
+
+def test_cdo_diagnose_retention_and_kaizen_memo():
+    cdo = CDOAgent()
+    retention_points = [
+        {"timestamp": "01:00", "phase": "The Hook", "retention_percent": 68.0},  # Under 72
+        {"timestamp": "04:30", "phase": "The Genesis", "retention_percent": 65.0},  # OK (target 64)
+        {"timestamp": "10:15", "phase": "The Core Arc", "retention_percent": 46.0},  # Under 52
+    ]
+    diagnosis = cdo.diagnose_retention_curve(retention_points)
+    assert diagnosis["total_audit_points"] == 3
+    assert diagnosis["underperforming_points"] == 2
+    assert diagnosis["overall_health"] == "KAIZEN_REQUIRED"
+
+    memo = cdo.generate_kaizen_feedback_memo("VID-LEGO-01", retention_points)
+    assert "VID-LEGO-01" in memo
+    assert "KAIZEN_REQUIRED" in memo
+    assert "The Core Arc" in memo
+
+
+def test_cdo_year_1_data_plan():
+    cdo = CDOAgent()
+    plan = cdo.generate_year_1_data_plan()
+    assert "CDO Year 1 Operational Telemetry" in plan
+    assert "Kaizen" in plan
+    assert "7.5%" in plan
+
