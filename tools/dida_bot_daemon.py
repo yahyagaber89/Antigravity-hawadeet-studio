@@ -10,13 +10,13 @@ import logging
 import os
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 import requests
+
 from agents.cso import CSOAgent
 from agents.dida import DIDA_SYSTEM_PROMPT, DidaAgent
 from core.api_handler import GeminiAPIHandler, ModelTier, load_env_file
-from studio.contracts.csuite import SystemRoutingCommand
 from studio.contracts.state import PipelineStage
 from studio.orchestrator.pipeline import StudioPipelineOrchestrator
 from studio.orchestrator.state_manager import StateManager
@@ -340,36 +340,32 @@ class DidaTelegramDaemon:
         ai_reply = self.generate_dida_ai_response(f"{clean_text}\n[Routed Agent: {cmd.target_agent} | Intent: {cmd.action}]")
         self.send_message(sender_id, ai_reply)
 
+    def handle_webhook_update(self, update: Dict[str, Any]) -> Dict[str, Any]:
+        """Process a single Telegram update pushed via webhook (never calls getUpdates)."""
+        up_id = update.get("update_id")
+        if isinstance(up_id, int) and up_id > self.last_update_id:
+            self.last_update_id = up_id
+            self._save_last_offset(up_id)
+        msg = update.get("message")
+        if msg:
+            self.process_message(msg)
+            return {"status": "processed", "update_id": up_id}
+        return {"status": "ignored", "update_id": up_id}
+
     def start_polling(self) -> None:
-        """Run continuous long-polling loop."""
-        logger.info("🚀 Dida Telegram Daemon started. Listening for Yahya on chat %s (offset: %d)...", self.authorized_chat_id, self.last_update_id)
-        while True:
-            try:
-                url = f"{self.base_url}/getUpdates?offset={self.last_update_id + 1}&timeout=20"
-                resp = requests.get(url, timeout=30)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    for update in data.get("result", []):
-                        up_id = update["update_id"]
-                        self.last_update_id = up_id
-                        self._save_last_offset(up_id)
-                        msg = update.get("message")
-                        if msg:
-                            self.process_message(msg)
-                elif resp.status_code == 409:
-                    logger.warning("Telegram conflict (another instance running?), waiting 5s...")
-                    time.sleep(5)
-                else:
-                    logger.warning("Telegram API error status: %s", resp.status_code)
-                    time.sleep(3)
-            except Exception as e:
-                logger.error("Polling exception: %s", e)
-                time.sleep(3)
+        """Inbound Telegram polling is permanently disabled to protect the active webhook."""
+        raise RuntimeError(
+            "Inbound Telegram polling is permanently disabled on Dida's bot token to prevent "
+            "breaking your active Telegram webhook. Use outbound notifications (sendMessage/sendPhoto) "
+            "or push inbound webhook payloads to handle_webhook_update()."
+        )
 
 
 def main():
-    daemon = DidaTelegramDaemon()
-    daemon.start_polling()
+    logger.warning(
+        "Dida inbound Telegram polling is permanently disabled to protect your active Telegram webhook. "
+        "Outbound briefings (sendMessage/sendPhoto) remain enabled."
+    )
 
 
 if __name__ == "__main__":

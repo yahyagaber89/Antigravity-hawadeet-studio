@@ -9,16 +9,15 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from typing import Any, Dict, Optional
-from urllib.parse import urlparse, parse_qs
+from typing import Any, Dict
+from urllib.parse import urlparse
 
 from core.api_handler import load_env_file
 from studio.orchestrator.state_manager import StateManager
@@ -107,9 +106,6 @@ class MissionControlHandler(BaseHTTPRequestHandler):
         audit = load_json_safely("compliance_audit_report.json")
         monetization = load_json_safely("monetization_campaign.json")
 
-        offset_file = SPECIFY_DIR / "dida_telegram_offset.txt"
-        telegram_offset = offset_file.read_text(encoding="utf-8").strip() if offset_file.exists() else "Active"
-
         active_episode = state_dict.get("current_episode_id") or calendar.get("main_episode_title") or "Active Pipeline"
         active_state = state_dict.get("current_state") or "IDLE"
         apv_val = analytics.get("channel_kpis", {}).get("average_percentage_viewed", "--")
@@ -121,7 +117,7 @@ class MissionControlHandler(BaseHTTPRequestHandler):
                 "model": "Gemini 4 Hydrogen / 3.5 Flash",
                 "status": "Online",
                 "badge_color": "green",
-                "current_task": f"Active Telegram Polling (@Dida7bot, Offset: {telegram_offset})",
+                "current_task": "Webhook / Outbound Briefings Only (@Dida7bot — Inbound Polling Disabled)",
                 "channel": "Telegram Bot",
             },
             {
@@ -592,9 +588,9 @@ def run_server(port: int = 8085):
     server_address = ("", port)
     httpd = HTTPServer(server_address, MissionControlHandler)
     logger.info("Hawadeet Business Mission Control running at http://localhost:%d", port)
-    print(f"\n=======================================================")
+    print("\n=======================================================")
     print(f"[LIVE] Mission Control: http://localhost:{port}")
-    print(f"=======================================================\n")
+    print("=======================================================\n")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

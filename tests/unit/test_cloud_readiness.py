@@ -105,3 +105,51 @@ def test_cloud_mission_control_telemetry():
     assert len(data["agents"]) >= 8
     html = handler.render_dashboard_html()
     assert "Mission Control" in html or "حواديت" in html
+
+
+def test_telegram_inbound_polling_permanently_disabled():
+    """Verify the studio never calls Telegram getUpdates or deleteWebhook on Dida's bot token."""
+    import pytest
+
+    from tools.dida_bot_daemon import DidaTelegramDaemon
+
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    for folder in ("agents", "core", "studio", "tools"):
+        for py_file in (repo_root / folder).rglob("*.py"):
+            content = py_file.read_text(encoding="utf-8", errors="ignore")
+            assert "/getUpdates" not in content, f"Forbidden Telegram getUpdates call found in {py_file}"
+            assert "/deleteWebhook" not in content, f"Forbidden Telegram deleteWebhook call found in {py_file}"
+
+    daemon = DidaTelegramDaemon.__new__(DidaTelegramDaemon)
+    with pytest.raises(RuntimeError, match="webhook"):
+        daemon.start_polling()
+
+
+def test_gemini_25_flash_upgraded_to_35_flash_lite(monkeypatch):
+    """Verify any legacy gemini-2.5-flash call upgrades to gemini-3.5-flash-lite and never calls 2.5-flash."""
+    from unittest.mock import MagicMock
+
+    import requests
+
+    from core.api_handler import GeminiAPIHandler
+
+    called_urls: list[str] = []
+
+    def fake_post(url, json=None, timeout=60):
+        called_urls.append(url)
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.raise_for_status.return_value = None
+        resp.json.return_value = {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+        return resp
+
+    monkeypatch.setattr(requests, "post", fake_post)
+    handler = GeminiAPIHandler(api_key="test-key", test_mode=True)
+    out = handler.call_gemini("ping", model="gemini-2.5-flash")
+    assert out == "ok"
+    assert called_urls and "gemini-3.5-flash-lite:generateContent" in called_urls[0]
+    assert all("gemini-2.5-flash" not in u for u in called_urls)
+
+    image_cands = GeminiAPIHandler._build_image_candidates("gemini-2.5-flash-image")
+    assert all("2.5" not in c for c in image_cands)
+

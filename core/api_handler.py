@@ -2,11 +2,11 @@
 
 Features:
 - Live Model Candidate Fallback:
-  * Pro tier: gemini-2.5-pro -> gemini-1.5-pro-latest -> gemini-2.0-flash
-  * Flash tier: gemini-2.5-flash -> gemini-2.0-flash -> gemini-1.5-flash-latest
+  * Pro tier: gemini-4-hydrogen -> gemini-3.5-flash -> gemini-4-argon -> gemini-4-carbon -> gemini-3.1-pro-preview
+  * Flash tier: gemini-3.5-flash -> gemini-4-hydrogen -> gemini-3.5-flash-lite
+  * Legacy `gemini-2.5-flash` requests automatically upgrade to `gemini-3.5-flash-lite`.
 - Dual-Engine Image Generation:
-  * gemini-2.0-flash-exp-image-generation (responseModalities: ["TEXT", "IMAGE"])
-  * imagen-3.0-generate-002 fallback
+  * Nano Banana Pro (`gemini-3-pro-image`) / `gemini-nano-banana-2.1` / `gemini-3.1-flash-image`
 - Production error handling with automatic failover across candidate models.
 """
 
@@ -141,10 +141,14 @@ class GeminiAPIHandler:
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is not configured in environment or .env")
 
-        # 1. Enforce free-tier rate-limit pacer (min 12s between Pro/Hydrogen calls)
+        # 1. Upgrade deprecated gemini-2.5-flash callers to gemini-3.5-flash-lite
+        if model and model.strip().lower() == "gemini-2.5-flash":
+            model = "gemini-3.5-flash-lite"
+
+        # 2. Enforce free-tier rate-limit pacer (min 12s between Pro/Hydrogen calls)
         self.rate_limiter.enforce_rate_limit(model)
 
-        # 2. Define live model candidate fallback list
+        # 3. Define live model candidate fallback list
         is_high_tier = any(k in model.lower() for k in ("pro", "argon", "carbon", "hydrogen"))
         if is_high_tier:
             raw_candidates = [
@@ -154,11 +158,17 @@ class GeminiAPIHandler:
                 "gemini-4-carbon",
                 "gemini-3.1-pro-preview",
             ]
+        elif "flash-lite" in model.lower():
+            raw_candidates = [
+                "gemini-3.5-flash-lite",
+                "gemini-3.5-flash",
+                "gemini-4-hydrogen",
+            ]
         else:
             raw_candidates = [
                 "gemini-3.5-flash",
-                "gemini-4-hydrogen",
                 "gemini-3.5-flash-lite",
+                "gemini-4-hydrogen",
             ]
         candidates = list(dict.fromkeys(raw_candidates))
 
@@ -273,7 +283,6 @@ class GeminiAPIHandler:
             "nano-banana-pro-preview",
             "gemini-3.1-flash-image-preview",
             "gemini-3.1-flash-lite-image",
-            "gemini-2.5-flash-image",
         ]
         filtered: List[str] = []
         seen: set[str] = set()
@@ -282,7 +291,7 @@ class GeminiAPIHandler:
                 continue
             normalized = item.removeprefix("models/")
             low = normalized.lower()
-            if any(legacy in low for legacy in ("imagen", "2.0", "1.5")):
+            if any(legacy in low for legacy in ("imagen", "2.5", "2.0", "1.5")):
                 continue
             if normalized not in seen:
                 seen.add(normalized)
