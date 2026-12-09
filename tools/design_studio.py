@@ -92,31 +92,16 @@ def get_system_font(
     size: int = 72,
     fallback_fonts: Optional[List[str]] = None,
 ) -> ImageFont.FreeTypeFont:
-    font_dir = _ensure_broadcast_arabic_fonts()
-    name_map = {
-        "segoeuib.ttf": "Cairo-Black.ttf",
-        "tahomabd.ttf": "Cairo-Bold.ttf",
-        "tahoma.ttf": "Cairo-Bold.ttf",
-    }
-    mapped_primary = name_map.get(font_name.lower(), font_name)
-    fallbacks = fallback_fonts or [
-        "Cairo-Black.ttf",
-        "Cairo-Bold.ttf",
-        "segoeuib.ttf",
-        "tahomabd.ttf",
-        "arialbd.ttf",
-    ]
-    search_paths = [font_dir, Path("C:/Windows/Fonts")]
-    candidates = [mapped_primary] + [f for f in fallbacks if f != mapped_primary]
-    for candidate in candidates:
-        for base in search_paths:
-            fp = base / candidate
-            if fp.exists():
-                try:
-                    return ImageFont.truetype(str(fp), size)
-                except Exception:
-                    pass
-    return ImageFont.load_default()
+    from core.cloud_env import load_pil_font
+
+    _ensure_broadcast_arabic_fonts()
+    is_bold = any(k in (font_name or "").lower() for k in ("black", "bold", "bd"))
+    return load_pil_font(
+        size=size,
+        font_name=font_name,
+        bold=is_bold,
+        fallback_fonts=fallback_fonts,
+    )
 
 
 # ==============================================================================
@@ -2741,16 +2726,13 @@ atexit.register(_close_shared_playwright)
 
 
 def _render_thumbnail_with_playwright(html_doc: str, output_png: Path) -> bool:
-    """Render 1920x1080 HTML5/CSS thumbnail via shared headless Edge/Chrome Playwright session."""
+    """Render 1920x1080 HTML5/CSS thumbnail via shared headless Chrome/Chromium/Edge Playwright session."""
     if os.environ.get("PYTEST_CURRENT_TEST"):
         return False
-    browser_candidates = [
-        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
-    ]
-    browser_exe = next((p for p in browser_candidates if p.exists()), None)
+    from core.cloud_env import find_browser_executable, install_bundled_fonts_to_user_fontconfig
+
+    install_bundled_fonts_to_user_fontconfig()
+    browser_exe = find_browser_executable()
     if browser_exe is None:
         return False
 

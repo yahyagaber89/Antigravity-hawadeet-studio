@@ -35,10 +35,12 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from core.cloud_env import find_browser_executable, resolve_cloud_path
+
 # Ensure offline rembg cache points to the verified workspace/scratch onnx model before importing rembg
 _REMBG_CANDS = [
     ROOT_DIR / "assets" / ".rembg_cache",
-    Path(r"C:\Users\YahyaGaberTAQAHoldin\.gemini\antigravity\brain\5ff435d0-0054-45b7-a7d5-8a2265e3cd1a\scratch\rembg_home"),
+    resolve_cloud_path(None, "artifacts/scratch/rembg_home"),
 ]
 for _cand in _REMBG_CANDS:
     if (_cand / "models" / "u2net_human_seg" / "u2net_human_seg.onnx").exists():
@@ -56,9 +58,7 @@ SHORTS_DIR = ROOT_DIR / "media" / "season0_launch" / "ep1_honda" / "shorts"
 RAW_DIR = SHORTS_DIR / "Raw shorts"
 AUDIT_JSON = SHORTS_DIR / "phase1_audit_data.json"
 ENDSCREEN_MP4 = SHORTS_DIR / "branded_endscreen.mp4"
-SCRATCH_RENDER = Path(
-    r"C:\Users\YahyaGaberTAQAHoldin\.gemini\antigravity\brain\5ff435d0-0054-45b7-a7d5-8a2265e3cd1a\scratch\phase2_render"
-)
+SCRATCH_RENDER = resolve_cloud_path(None, "artifacts/scratch/phase2_render")
 
 OUT_W, OUT_H, FPS = 1080, 1920, 30
 SRC_W, SRC_H = 2160, 3840
@@ -472,15 +472,7 @@ def _stitch_and_master_audio(
 
 
 def _find_browser_exe() -> Optional[Path]:
-    for c in (
-        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
-    ):
-        if c.exists():
-            return c
-    return None
+    return find_browser_executable()
 
 
 def _build_overlay_html(font_css: str, body_html: str) -> str:

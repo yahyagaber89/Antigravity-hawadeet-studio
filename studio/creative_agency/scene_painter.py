@@ -454,7 +454,9 @@ class ScenePainterAgent:
 
         # Optional auto-probe in workspace Channel Videos sibling inserts folder if topic matches
         try:
-            cv_root = Path(r"C:\Users\YahyaGaberTAQAHoldin\OneDrive - TAQA Arabia\AG Projects\Channel Videos")
+            from core.cloud_env import resolve_cloud_path
+
+            cv_root = resolve_cloud_path(os.environ.get("HAWADEET_CHANNEL_VIDEOS_DIR"), "media/raw_footage")
             if episode_topic and cv_root.exists():
                 tok = next((w.lower() for w in episode_topic.split() if len(w) >= 4 and w.isascii()), "")
                 if tok:
@@ -648,16 +650,9 @@ class ScenePainterAgent:
             s_draw = ImageDraw.Draw(stamp_layer)
             s_draw.rounded_rectangle([8, 8, 352, 102], radius=10, outline=(220, 32, 32, 215), width=6)
             s_draw.rounded_rectangle([16, 16, 344, 94], radius=6, outline=(220, 32, 32, 165), width=2)
-            font_obj: Any = None
-            for fp in (r"C:\Windows\Fonts\impact.ttf", r"C:\Windows\Fonts\arialbd.ttf"):
-                if Path(fp).exists():
-                    try:
-                        font_obj = ImageFont.truetype(fp, 40)
-                        break
-                    except OSError:
-                        pass
-            if font_obj is None:
-                font_obj = ImageFont.load_default()
+            from core.cloud_env import load_pil_font
+
+            font_obj = load_pil_font(size=40, font_name="Cairo-Black.ttf", bold=True)
             clean_stamp = (stamp_text or "CONFIDENTIAL").strip()[:16].upper()
             bbox = s_draw.textbbox((0, 0), clean_stamp, font=font_obj)
             tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]

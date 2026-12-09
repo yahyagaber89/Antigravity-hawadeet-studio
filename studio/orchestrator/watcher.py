@@ -7,12 +7,15 @@ and media/filmora_exports/ for finalized video renders (State 5 -> State 6).
 from __future__ import annotations
 
 import logging
-import os
 import time
 from pathlib import Path
 from typing import Callable, Optional, Set
-from watchdog.events import FileSystemEventHandler
-from watchdog.observers import Observer
+
+try:
+    from watchdog.events import FileSystemEventHandler
+    from watchdog.observers import Observer
+except ImportError:
+    from tools.asset_engine import FileSystemEventHandler, Observer
 
 logger = logging.getLogger("studio.orchestrator.watcher")
 

@@ -49,15 +49,11 @@ HONDA_CLEAN_PLATE = ROOT_DIR / "assets" / "archival" / "honda_1959_warehouse_305
 FONT_BLACK = ROOT_DIR / "assets" / "fonts" / "Cairo-Black.ttf"
 FONT_BOLD = ROOT_DIR / "assets" / "fonts" / "Cairo-Bold.ttf"
 
-SCRATCH_V2_PROOF = Path(
-    r"C:\Users\YahyaGaberTAQAHoldin\.gemini\antigravity\brain\5ff435d0-0054-45b7-a7d5-8a2265e3cd1a\scratch\phase2_v2_proof"
-)
-SCRATCH_V2_RENDER = Path(
-    r"C:\Users\YahyaGaberTAQAHoldin\.gemini\antigravity\brain\5ff435d0-0054-45b7-a7d5-8a2265e3cd1a\scratch\phase2_v2_render"
-)
-LEGACY_VOICE_ROOT = Path(
-    r"C:\Users\YahyaGaberTAQAHoldin\.gemini\antigravity\brain\5ff435d0-0054-45b7-a7d5-8a2265e3cd1a\scratch\phase2_render"
-)
+from core.cloud_env import find_browser_executable, resolve_cloud_path
+
+SCRATCH_V2_PROOF = resolve_cloud_path(None, "artifacts/scratch/phase2_v2_proof")
+SCRATCH_V2_RENDER = resolve_cloud_path(None, "artifacts/scratch/phase2_v2_render")
+LEGACY_VOICE_ROOT = resolve_cloud_path(None, "artifacts/scratch/phase2_render")
 
 PROOF_MP4 = SHORTS_DIR / "phase2_fx_proof_30s.mp4"
 
@@ -151,15 +147,7 @@ def _find_ffmpeg() -> str:
 
 
 def _find_browser_exe() -> Optional[Path]:
-    for cand in (
-        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
-    ):
-        if cand.exists():
-            return cand
-    return None
+    return find_browser_executable()
 
 
 def _file_to_data_uri(path: Path, mime: str = "font/ttf") -> str:

@@ -24,11 +24,11 @@ from studio.motion.motion_renderer import render_motion_clip
 
 logger = logging.getLogger("studio.motion.audio_visualizer")
 
+from core.cloud_env import find_ffmpeg_executable
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
-FFMPEG_BIN = "C:\\Users\\YahyaGaberTAQAHoldin\\AppData\\Local\\uv\\cache\\archive-v0\\OemFf09d9d4GQhqZ\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe"
-if not os.path.exists(FFMPEG_BIN):
-    FFMPEG_BIN = "ffmpeg"
+FFMPEG_BIN = find_ffmpeg_executable() or "ffmpeg"
 
 
 def load_audio_pcm(audio_path: Path, sample_rate: int = 22050) -> np.ndarray:

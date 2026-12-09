@@ -22,11 +22,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from core.cloud_env import find_ffmpeg_executable
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-FFMPEG = "C:\\Users\\YahyaGaberTAQAHoldin\\AppData\\Local\\uv\\cache\\archive-v0\\OemFf09d9d4GQhqZ\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe"
-if not os.path.exists(FFMPEG):
-    FFMPEG = "ffmpeg"
+FFMPEG = find_ffmpeg_executable() or "ffmpeg"
 
 K3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
 K5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))

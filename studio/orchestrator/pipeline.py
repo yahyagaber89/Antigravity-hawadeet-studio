@@ -24,23 +24,65 @@ from agents.asset_engine import StudioAssetEngine
 from agents.cdo import CDOAgent
 from agents.cmo import CMOAgent
 from agents.cso import CSOAgent
-from agents.designer_agent import DesignerAgent
 from agents.dida import DidaAgent
 from agents.engagement import EngagementAgent
 from agents.guardian import GuardianAgent
-from agents.monetization import MonetizationAgent
 from agents.ideation import IdeationAgent
+from agents.monetization import MonetizationAgent
 from agents.post_production import PostProductionAgent
 from agents.publishing import PublishingAgent
 from agents.research import ResearchAgent
 from agents.scriptwriter import ScriptwriterAgent
 from agents.virtual_director import VirtualDirectorAgent
-from studio.contracts.state import PipelineStage, PipelineStateModel
+from studio.contracts.state import PipelineStage
 from studio.contracts.validator import SchemaValidator
 from studio.orchestrator.state_manager import StateManager
 from studio.storytelling.causality_linter import CausalityLinter
 
 logger = logging.getLogger("studio.orchestrator.pipeline")
+
+
+class _HeadlessDesignerFallback:
+    """Lightweight pre-shoot packaging fallback when OpenCV raster dependencies are not installed yet."""
+
+    def __init__(self) -> None:
+        from core.api_handler import GeminiAPIHandler
+        from studio.creative_agency.creative_director import CreativeDirectorAgent
+
+        self.creative_director = CreativeDirectorAgent(api_handler=GeminiAPIHandler())
+
+    def draft_pre_shoot_concepts(
+        self,
+        pitch: Dict[str, Any],
+        cmo_hook: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        topic = str(
+            pitch.get("company_or_case_study")
+            or pitch.get("topic")
+            or "Global Corporate Strategy"
+        ).strip()
+        summary = " ".join(
+            [
+                str(pitch.get("the_hook_mystery") or ""),
+                str(pitch.get("core_business_lesson") or ""),
+                str((cmo_hook or {}).get("hook_arabic") or (cmo_hook or {}).get("title_ar") or ""),
+            ]
+        ).strip()
+        metaphor_pack = self.creative_director.brainstorm_bespoke_visual_metaphors(
+            episode_topic=topic,
+            script_summary=summary,
+        )
+        concepts = metaphor_pack.get("symbolic_concepts", [])
+        if cmo_hook and concepts:
+            hook_ar = str(cmo_hook.get("hook_arabic") or cmo_hook.get("hook_ar") or "").strip()
+            if hook_ar:
+                concepts[0]["cmo_paired_hook_ar"] = hook_ar
+        return {
+            "stage": "STATE_1_PRE_SHOOT",
+            "episode_topic": topic,
+            "concepts": concepts,
+            "narrative_paradox_extraction": metaphor_pack.get("narrative_paradox_extraction", {}),
+        }
 
 
 class StudioPipelineOrchestrator:
@@ -71,11 +113,27 @@ class StudioPipelineOrchestrator:
         self.cmo = CMOAgent(validator=self.validator)
         self.engagement = EngagementAgent(validator=self.validator)
         self.monetization = MonetizationAgent(validator=self.validator)
-        self.designer = DesignerAgent()
+        self._designer: Any = None
         self.post_production = PostProductionAgent()
         self.asset_engine = StudioAssetEngine(repo_root=self.repo_root)
         self.publishing = PublishingAgent(repo_root=self.repo_root)
         self.causality_linter = CausalityLinter()
+
+    @property
+    def designer(self) -> Any:
+        if self._designer is None:
+            try:
+                from agents.designer_agent import DesignerAgent
+
+                self._designer = DesignerAgent()
+            except ImportError as exc:
+                logger.warning("Full DesignerAgent CV runtime unavailable (%s); using headless CreativeDirector fallback.", exc)
+                self._designer = _HeadlessDesignerFallback()
+        return self._designer
+
+    @designer.setter
+    def designer(self, value: Any) -> None:
+        self._designer = value
 
     # ==========================================================================
     # HAWADEET OS v5: RE-SEQUENCED 5-STATE PIPELINE (+ STATE_0 TELEMETRY)

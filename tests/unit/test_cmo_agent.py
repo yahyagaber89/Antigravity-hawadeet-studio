@@ -1,6 +1,7 @@
 """Unit tests for CMO Agent (Atomization, Short synchronization, Competitor report)."""
 
 from pathlib import Path
+
 from agents.cmo import CMOAgent
 
 
@@ -111,6 +112,22 @@ def test_cmo_episode_packaging_blueprint_brand_locked():
     slides = bp["linkedin_carousel_slides"]
     assert len(slides) == 7
     assert [s["slide_type"] for s in slides] == [
+        "cover",
+        "theory_clash",
+        "empirical_failure",
+        "theory_clash",
+        "emergent_pivot",
+        "boardroom_diagnostic",
+        "cta_summary",
+    ]
+
+    # Also verify non-Honda topics emit the standard 7-slide Mintzberg diagram sequence
+    bp_generic = agent.generate_episode_packaging_blueprint(
+        episode_topic="Sony Betamax Strategy",
+        transcript_or_script="تحليل استراتيجي لصراع سوني في سوق الفيديو المنزلي.",
+        duration_sec=1080.0,
+    )
+    assert [s["slide_type"] for s in bp_generic["linkedin_carousel_slides"]] == [
         "cover",
         "theory_clash",
         "empirical_failure",

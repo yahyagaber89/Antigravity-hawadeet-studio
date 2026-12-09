@@ -46,17 +46,10 @@ K7 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
 
 
 def get_ffmpeg_binary() -> str:
-    """Find local ffmpeg binary."""
-    ff = shutil.which("ffmpeg")
-    if ff:
-        return ff
-    uv_cache = os.path.expandvars(r"%LOCALAPPDATA%\uv\cache")
-    if os.path.exists(uv_cache):
-        for root, _, files in os.walk(uv_cache):
-            for f in files:
-                if f.lower().startswith("ffmpeg") and f.lower().endswith(".exe"):
-                    return os.path.join(root, f)
-    return "ffmpeg"
+    """Find local or cloud ffmpeg binary."""
+    from core.cloud_env import find_ffmpeg_executable
+
+    return find_ffmpeg_executable() or "ffmpeg"
 
 
 @dataclass

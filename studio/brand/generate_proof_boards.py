@@ -43,15 +43,10 @@ def safe_arabic(text: str) -> str:
 
 
 def get_font(name: str = "segoeuib.ttf", size: int = 72) -> ImageFont.FreeTypeFont:
-    """Load TrueType font with fallbacks."""
-    for base in [Path("C:/Windows/Fonts"), Path("./assets/fonts")]:
-        fp = base / name
-        if fp.exists():
-            try:
-                return ImageFont.truetype(str(fp), size)
-            except Exception:
-                pass
-    return ImageFont.load_default()
+    """Load TrueType font with cross-platform Cloud & Windows fallbacks."""
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, font_name=name, bold="b" in name.lower())
 
 
 def inject_grain(img: np.ndarray, strength: float = 0.012) -> np.ndarray:

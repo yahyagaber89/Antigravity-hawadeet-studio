@@ -5,6 +5,11 @@ Provides cinema-grade programmatic animation, kinetic typography,
 word-level kinetic captions, and audio-reactive spectrum visualizers.
 """
 
+from __future__ import annotations
+
+import importlib
+from typing import Any
+
 from studio.motion.easing import (
     ease_in_cubic,
     ease_in_out_cubic,
@@ -18,12 +23,15 @@ from studio.motion.easing import (
     interpolate,
     linear,
 )
-from studio.motion.lower_thirds import render_lower_third_frame
-from studio.motion.document_animator import render_forensic_document_frame
-from studio.motion.chart_animator import render_stock_plunge_frame
-from studio.motion.motion_renderer import render_motion_clip
-from studio.motion.kinetic_captions import KineticCaptionsEngine
-from studio.motion.audio_visualizer import AudioVisualizerEngine
+
+_EXPORT_MAP = {
+    "render_lower_third_frame": ("studio.motion.lower_thirds", "render_lower_third_frame"),
+    "render_forensic_document_frame": ("studio.motion.document_animator", "render_forensic_document_frame"),
+    "render_stock_plunge_frame": ("studio.motion.chart_animator", "render_stock_plunge_frame"),
+    "render_motion_clip": ("studio.motion.motion_renderer", "render_motion_clip"),
+    "KineticCaptionsEngine": ("studio.motion.kinetic_captions", "KineticCaptionsEngine"),
+    "AudioVisualizerEngine": ("studio.motion.audio_visualizer", "AudioVisualizerEngine"),
+}
 
 __all__ = [
     "linear",
@@ -44,3 +52,13 @@ __all__ = [
     "KineticCaptionsEngine",
     "AudioVisualizerEngine",
 ]
+
+
+def __getattr__(name: str) -> Any:
+    if name in _EXPORT_MAP:
+        mod_name, attr_name = _EXPORT_MAP[name]
+        module = importlib.import_module(mod_name)
+        val = getattr(module, attr_name)
+        globals()[name] = val
+        return val
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

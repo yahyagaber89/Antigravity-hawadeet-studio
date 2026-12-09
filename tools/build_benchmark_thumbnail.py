@@ -35,16 +35,10 @@ def get_arabic_text(text: str) -> str:
 
 
 def get_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
-    """Load high-coverage Windows font with zero missing glyphs."""
-    names = ["segoeuib.ttf", "majallab.ttf", "arialbd.ttf", "tahomabd.ttf"] if bold else ["segoeui.ttf", "arial.ttf"]
-    for name in names:
-        path = f"C:/Windows/Fonts/{name}"
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size)
-            except Exception:
-                continue
-    return ImageFont.load_default()
+    """Load high-coverage Arabic/Latin font with zero missing glyphs."""
+    from core.cloud_env import load_pil_font
+
+    return load_pil_font(size=size, bold=bold)
 
 
 def render_benchmark_thumbnail(

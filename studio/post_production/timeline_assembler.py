@@ -18,20 +18,24 @@ import os
 import subprocess
 import time
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
-import cv2
-import numpy as np
 
-from studio.post_production.chroma_keyer import despill_natural, extract_alpha_matte, render_keyed_frame
-from studio.post_production.color_grading import grade_frame_unified, apply_light_wrap
+try:
+    import cv2
+    import numpy as np
+    from studio.post_production.chroma_keyer import despill_natural, extract_alpha_matte, render_keyed_frame
+    from studio.post_production.color_grading import grade_frame_unified, apply_light_wrap
+except ImportError:
+    cv2 = None  # type: ignore[assignment]
+    np = None  # type: ignore[assignment]
+
+from core.cloud_env import find_ffmpeg_executable
 
 logger = logging.getLogger("studio.post_production.timeline_assembler")
 
-FFMPEG_BIN = "C:\\Users\\YahyaGaberTAQAHoldin\\AppData\\Local\\uv\\cache\\archive-v0\\OemFf09d9d4GQhqZ\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe"
-if not os.path.exists(FFMPEG_BIN):
-    FFMPEG_BIN = "ffmpeg"
+FFMPEG_BIN = find_ffmpeg_executable() or "ffmpeg"
 
 
 class FilmoraMultiTrackTimeline:

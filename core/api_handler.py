@@ -22,23 +22,20 @@ import re
 import time
 import urllib.parse
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 import requests
-from tenacity import (
-    retry,
-    retry_if_exception,
-    stop_after_attempt,
-    wait_exponential,
-    before_sleep_log,
-)
 
 logger = logging.getLogger("studio.core.api_handler")
 
 
 def load_env_file(env_path: Optional[str] = None) -> None:
     """Load key-value pairs from .env into os.environ if present."""
-    path = Path(env_path or ".env")
+    path = Path(env_path) if env_path else Path(".env")
+    if not path.exists() and not env_path:
+        repo_env = Path(__file__).resolve().parent.parent / ".env"
+        if repo_env.exists():
+            path = repo_env
     if not path.exists():
         return
     with open(path, "r", encoding="utf-8") as f:

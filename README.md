@@ -1,6 +1,6 @@
-# 🎬 Automated Video Production Studio — حواديت بيزنس (Hawadeet Business)
+# 🎬 Antigravity-hawadeet-studio — حواديت بيزنس (Hawadeet Business)
 
-An autonomous, data-contract-driven content pipeline built for **حواديت بيزنس (Hawadeet Business)**, hosted by **Yahya** (Business Teacher & Corporate Strategist). 
+An autonomous, cloud-native, data-contract-driven content & executive studio built for **حواديت بيزنس (Hawadeet Business)**, hosted by **Dr. Yahya Gaber** (Business Teacher & Corporate Strategist). 
 
 The studio transforms market intelligence into high-caliber, empirical 25–30 minute business documentary masterclasses paired with a **3+2 dual-source micro-content distribution engine** (5 weekday shorts with zero content overlap).
 
@@ -48,44 +48,49 @@ flowchart LR
 | **State 1: Scheduled Ideation** | Google Trends & MENA financial RSS scanner $\rightarrow$ `.specify/episode_pitch.json` | **Gate 1**: Yahya selects 1 of 3–5 pitches |
 | **State 2: Empirical Research** | SEC EDGAR & EGX disclosure scraper $\rightarrow$ `.specify/case_dossier.md` & `.json` | **Gate 2**: Yahya audits financial proofs |
 | **State 3: Parallel Production** | Scriptwriter & Virtual Director concurrent dispatch $\rightarrow$ `.specify/production_script.json` | **Gate 3**: Yahya signs off on teleprompter prose |
-| **State 4: Physical Studio Shoot** | Yahya films Saturday shoot; drops raw `.mp4` into `media/raw_footage/` | Folder watcher triggers State 5 |
+| **State 4: Physical Studio Shoot** | Yahya films Saturday shoot; drops raw `.mp4` into `media/raw_footage/` (or Google Drive) | Folder watcher triggers State 5 |
 | **State 5: Automated Assembly** | Dual-system audio sync, Whisper speech alignment, 5 shorts slicing $\rightarrow$ Filmora XML | **Gate 4**: Yahya spends ~15 mins in Filmora |
 | **State 6: Publishing** | YouTube Data API v3: Friday 3:00 PM long-form upload + 5 weekday shorts | **Gate 5**: Autonomous syndication & completion |
 
 ---
 
-## ⚡ Quickstart & Installation
+## ☁️ Antigravity Cloud & Local Quickstart
 
-### 1. Environment Setup
-```powershell
-# Create Python 3.11 virtual environment
-uv venv --python 3.11
+### 1. Cloud Environment Setup (Linux / Antigravity VM)
+Antigravity Cloud automatically executes [`.agents/environment.json`](.agents/environment.json) (`bash scripts/cloud_setup.sh`) on VM startup:
+```bash
+# Bootstrap fonts, directories, ffmpeg, and Python dependencies
+bash scripts/cloud_setup.sh
 
-# Install core studio dependencies
-uv pip install pydantic jsonschema pytest pyyaml requests watchdog feedparser pillow
+# Run test suite
+python3 -m pytest tests/
 ```
 
-### 2. Run All Tests
+### 2. Local Workstation Setup (Windows PowerShell)
 ```powershell
+uv venv --python 3.11
+uv pip install -e ".[dev,audio,ai]"
 $env:PYTHONPATH="." ; $env:PYTHONIOENCODING="utf-8"
 .venv\Scripts\pytest tests/
 ```
-*Executes all 11 contract, unit, and end-to-end integration tests.*
 
 ---
 
 ## 💻 Studio Operational CLI Runbook
 
-### Full Pipeline Orchestration (States 1–3)
-```powershell
-# Interactive run with human approval gates:
-.venv\Scripts\python -m studio.orchestrator.pipeline
+### Full Pipeline Orchestration (States 1–3 & C-Suite)
+```bash
+# Interactive run with human approval gates (Linux Cloud):
+python3 -m studio.orchestrator.pipeline
 
-# On-demand trending topic execution (e.g., Swvl, Fawry, B.TECH):
-.venv\Scripts\python -m studio.orchestrator.pipeline --topic "Swvl"
+# On-demand topic execution:
+python3 -m studio.orchestrator.pipeline --topic "Swvl"
 
 # Automated continuous run (auto-approves gates for testing):
-.venv\Scripts\python -m studio.orchestrator.pipeline --auto-approve --topic "Swvl"
+python3 -m studio.orchestrator.pipeline --auto-approve --topic "Swvl"
+
+# Launch Mission Control Web Dashboard (port 8085):
+python3 tools/mission_control.py
 ```
 
 ### Running Individual Agents
