@@ -122,7 +122,11 @@ class GeminiAPIHandler:
         pro_cooldown_seconds: float = 12.0,
         test_mode: bool = False,
     ):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY", "")
+        self.api_key = (
+            api_key
+            or os.getenv("HAWADEET_GEMINI_API_KEY", "").strip()
+            or os.getenv("GEMINI_API_KEY", "").strip()
+        )
         self.rate_limiter = RateLimiter(
             pro_cooldown_seconds=pro_cooldown_seconds,
             test_mode=test_mode or (os.getenv("STUDIO_TEST_MODE", "0") == "1"),
