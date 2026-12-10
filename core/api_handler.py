@@ -200,9 +200,14 @@ class GeminiAPIHandler:
         for pass_idx in range(max_passes):
             saw_transient_quota = False
             for candidate in candidates:
-                endpoint = f"{self.base_url}/{candidate}:generateContent?key={self.api_key}"
+                endpoint = f"{self.base_url}/{candidate}:generateContent"
                 try:
-                    response = requests.post(endpoint, json=payload, timeout=req_timeout)
+                    response = requests.post(
+                        endpoint,
+                        headers={"x-goog-api-key": self.api_key},
+                        json=payload,
+                        timeout=req_timeout,
+                    )
                     if response.status_code == 404:
                         logger.warning(
                             "Candidate model '%s' returned HTTP 404, falling back to next candidate",
@@ -464,9 +469,14 @@ class GeminiAPIHandler:
 
         rate_limited_429: set[str] = set()
         for cand in image_candidates:
-            endpoint = f"{self.base_url}/{cand}:generateContent?key={self.api_key}"
+            endpoint = f"{self.base_url}/{cand}:generateContent"
             try:
-                resp = requests.post(endpoint, json=payload, timeout=60)
+                resp = requests.post(
+                    endpoint,
+                    headers={"x-goog-api-key": self.api_key},
+                    json=payload,
+                    timeout=60,
+                )
                 if resp.status_code in (404, 429):
                     logger.warning(
                         "Image candidate '%s' returned HTTP %d, falling back to next candidate",

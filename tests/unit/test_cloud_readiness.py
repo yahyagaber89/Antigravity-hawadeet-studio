@@ -135,8 +135,9 @@ def test_gemini_25_flash_upgraded_to_35_flash_lite(monkeypatch):
 
     called_urls: list[str] = []
 
-    def fake_post(url, json=None, timeout=60):
+    def fake_post(url, json=None, headers=None, timeout=60):
         called_urls.append(url)
+        assert headers and headers.get("x-goog-api-key") == "test-key"
         resp = MagicMock()
         resp.status_code = 200
         resp.raise_for_status.return_value = None
