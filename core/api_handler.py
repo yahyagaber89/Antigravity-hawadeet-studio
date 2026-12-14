@@ -2,11 +2,11 @@
 
 Features:
 - Live Model Candidate Fallback:
-  * Pro tier: gemini-2.5-pro -> gemini-1.5-pro-latest -> gemini-2.0-flash
-  * Flash tier: gemini-2.5-flash -> gemini-2.0-flash -> gemini-1.5-flash-latest
+  * Pro tier: gemini-4-hydrogen -> gemini-3.5-flash -> gemini-4-argon -> gemini-4-carbon -> gemini-3.1-pro-preview
+  * Flash tier: gemini-3.5-flash -> gemini-4-hydrogen -> gemini-3.5-flash-lite
+  * Legacy `gemini-2.5-flash` requests automatically upgrade to `gemini-3.5-flash-lite`.
 - Dual-Engine Image Generation:
-  * gemini-2.0-flash-exp-image-generation (responseModalities: ["TEXT", "IMAGE"])
-  * imagen-3.0-generate-002 fallback
+  * Nano Banana Pro (`gemini-3-pro-image`) / `gemini-nano-banana-2.1` / `gemini-3.1-flash-image`
 - Production error handling with automatic failover across candidate models.
 """
 
@@ -122,7 +122,11 @@ class GeminiAPIHandler:
         pro_cooldown_seconds: float = 12.0,
         test_mode: bool = False,
     ):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY", "")
+        self.api_key = (
+            api_key
+            or os.getenv("HAWADEET_GEMINI_API_KEY", "").strip()
+            or os.getenv("GEMINI_API_KEY", "").strip()
+        )
         self.rate_limiter = RateLimiter(
             pro_cooldown_seconds=pro_cooldown_seconds,
             test_mode=test_mode or (os.getenv("STUDIO_TEST_MODE", "0") == "1"),
@@ -141,10 +145,14 @@ class GeminiAPIHandler:
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is not configured in environment or .env")
 
-        # 1. Enforce free-tier rate-limit pacer (min 12s between Pro/Hydrogen calls)
+        # 1. Upgrade deprecated gemini-2.5-flash callers to gemini-3.5-flash-lite
+        if model and model.strip().lower() == "gemini-2.5-flash":
+            model = "gemini-3.5-flash-lite"
+
+        # 2. Enforce free-tier rate-limit pacer (min 12s between Pro/Hydrogen calls)
         self.rate_limiter.enforce_rate_limit(model)
 
-        # 2. Define live model candidate fallback list
+        # 3. Define live model candidate fallback list
         is_high_tier = any(k in model.lower() for k in ("pro", "argon", "carbon", "hydrogen"))
         if is_high_tier:
             raw_candidates = [
@@ -154,11 +162,17 @@ class GeminiAPIHandler:
                 "gemini-4-carbon",
                 "gemini-3.1-pro-preview",
             ]
+        elif "flash-lite" in model.lower():
+            raw_candidates = [
+                "gemini-3.5-flash-lite",
+                "gemini-3.5-flash",
+                "gemini-4-hydrogen",
+            ]
         else:
             raw_candidates = [
                 "gemini-3.5-flash",
-                "gemini-4-hydrogen",
                 "gemini-3.5-flash-lite",
+                "gemini-4-hydrogen",
             ]
         candidates = list(dict.fromkeys(raw_candidates))
 
@@ -186,13 +200,68 @@ class GeminiAPIHandler:
         )
         max_passes = (1 + len(retry_waits)) if allow_retry_sleep else 1
 
+        # Cloud HTTP-secret proxies swap Authorization: Bearer tokens transparently.
+        use_bearer_transport = (
+            bool(self.api_key)
+            and not self.api_key.startswith("AIza")
+            and len(self.api_key) > 64
+            and not is_mocked_post
+        )
+        openai_url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+
+        def _build_openai_payload(candidate_model: str) -> Dict[str, Any]:
+            messages: List[Dict[str, Any]] = []
+            if system_instruction:
+                messages.append({"role": "system", "content": system_instruction})
+            if multimodal_parts:
+                content_items: List[Dict[str, Any]] = [{"type": "text", "text": prompt}]
+                for part in multimodal_parts:
+                    inline = part.get("inlineData") or part.get("inline_data")
+                    if isinstance(inline, dict) and inline.get("data"):
+                        mime = str(inline.get("mimeType") or inline.get("mime_type") or "image/jpeg")
+                        b64_data = str(inline["data"])
+                        if mime.startswith("audio/"):
+                            fmt = mime.split("/", 1)[-1].split(";")[0]
+                            content_items.append({"type": "input_audio", "input_audio": {"data": b64_data, "format": fmt}})
+                        else:
+                            content_items.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64_data}"}})
+                messages.append({"role": "user", "content": content_items})
+            else:
+                messages.append({"role": "user", "content": prompt})
+            body: Dict[str, Any] = {"model": candidate_model, "messages": messages}
+            if generation_config:
+                if "temperature" in generation_config:
+                    body["temperature"] = generation_config["temperature"]
+                if "maxOutputTokens" in generation_config:
+                    body["max_tokens"] = generation_config["maxOutputTokens"]
+                if generation_config.get("responseMimeType") == "application/json":
+                    body["response_format"] = {"type": "json_object"}
+            return body
+
         last_error: Optional[Exception] = None
         for pass_idx in range(max_passes):
             saw_transient_quota = False
             for candidate in candidates:
-                endpoint = f"{self.base_url}/{candidate}:generateContent?key={self.api_key}"
                 try:
-                    response = requests.post(endpoint, json=payload, timeout=req_timeout)
+                    if use_bearer_transport:
+                        response = requests.post(
+                            openai_url,
+                            headers={
+                                "Authorization": f"Bearer {self.api_key}",
+                                "Content-Type": "application/json",
+                            },
+                            json=_build_openai_payload(candidate),
+                            timeout=req_timeout,
+                        )
+                    else:
+                        endpoint = f"{self.base_url}/{candidate}:generateContent"
+                        response = requests.post(
+                            endpoint,
+                            headers={"x-goog-api-key": self.api_key},
+                            json=payload,
+                            timeout=req_timeout,
+                        )
+
                     if response.status_code == 404:
                         logger.warning(
                             "Candidate model '%s' returned HTTP 404, falling back to next candidate",
@@ -213,6 +282,12 @@ class GeminiAPIHandler:
 
                     response.raise_for_status()
                     data = response.json()
+                    if use_bearer_transport:
+                        choices = data.get("choices", []) if isinstance(data, dict) else []
+                        if choices:
+                            msg_content = choices[0].get("message", {}).get("content", "")
+                            return str(msg_content) if msg_content is not None else ""
+                        return ""
                     candidates_list = data.get("candidates", [])
                     if candidates_list:
                         parts_out = candidates_list[0].get("content", {}).get("parts", [])
@@ -273,7 +348,6 @@ class GeminiAPIHandler:
             "nano-banana-pro-preview",
             "gemini-3.1-flash-image-preview",
             "gemini-3.1-flash-lite-image",
-            "gemini-2.5-flash-image",
         ]
         filtered: List[str] = []
         seen: set[str] = set()
@@ -282,7 +356,7 @@ class GeminiAPIHandler:
                 continue
             normalized = item.removeprefix("models/")
             low = normalized.lower()
-            if any(legacy in low for legacy in ("imagen", "2.0", "1.5")):
+            if any(legacy in low for legacy in ("imagen", "2.5", "2.0", "1.5")):
                 continue
             if normalized not in seen:
                 seen.add(normalized)
@@ -455,9 +529,14 @@ class GeminiAPIHandler:
 
         rate_limited_429: set[str] = set()
         for cand in image_candidates:
-            endpoint = f"{self.base_url}/{cand}:generateContent?key={self.api_key}"
+            endpoint = f"{self.base_url}/{cand}:generateContent"
             try:
-                resp = requests.post(endpoint, json=payload, timeout=60)
+                resp = requests.post(
+                    endpoint,
+                    headers={"x-goog-api-key": self.api_key},
+                    json=payload,
+                    timeout=60,
+                )
                 if resp.status_code in (404, 429):
                     logger.warning(
                         "Image candidate '%s' returned HTTP %d, falling back to next candidate",
